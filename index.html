@@ -813,6 +813,28 @@ details.dq p { padding: 0 14px 12px 40px; font-size: 0.93rem; color: var(--muted
 .sc-go { border-top: 5px solid var(--appr); }
 .sc-no { border-top: 5px solid var(--u2); }
 @media (max-width: 760px) { .sc-head { display: none; } .sc-row { grid-template-columns: 1fr; } .sc-arr { transform: rotate(90deg); } }
+/* v3.1: team meeting page */
+.agenda { display: grid; gap: 8px; }
+.ag-row { display: grid; grid-template-columns: 34px 70px 1fr auto; gap: 12px; align-items: center; background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 10px 14px; }
+.ag-row .n { width: 30px; height: 30px; border-radius: 50%; border: 3px solid var(--line); display: grid; place-items: center; font-family: var(--display); font-weight: 800; font-size: 0.85rem; }
+.ag-row .min { font-family: var(--display); font-weight: 800; color: var(--line); }
+.ag-row p { margin: 0; } .ag-row p span { display: block; color: var(--muted); font-size: 0.9rem; }
+.ag-go { font: inherit; font-weight: 700; font-size: 0.9rem; color: var(--line); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: none; white-space: nowrap; }
+.ag-go:hover { text-decoration: underline; }
+@media (max-width: 640px) { .ag-row { grid-template-columns: 34px 1fr; } .ag-row .min { grid-column: 2; } .ag-row p, .ag-row .ag-go { grid-column: 2; } }
+.d6grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); align-items: start; }
+.d6 { background: var(--surface); border: 1px solid var(--rule); border-top: 6px solid var(--u2); border-radius: 12px; padding: 14px 16px; display: grid; gap: 8px; align-content: start; }
+.d6 h3 { display: flex; gap: 10px; align-items: center; margin: 0; }
+.d6 h3 i { font-style: normal; flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--u2); color: var(--on-solid); display: grid; place-items: center; font-size: 0.85rem; }
+.d6 .who6 { font-size: 0.85rem; font-weight: 700; color: var(--muted); }
+.d6 .sug { border-left: 4px solid var(--appr); padding-left: 10px; }
+.d6 .sug b { color: var(--appr); }
+.d6 .why6 { font-size: 0.9rem; color: var(--muted); }
+.d6 .out6 { border: 2px dashed var(--rule); border-radius: 8px; padding: 6px 10px; font-size: 0.88rem; color: var(--muted); }
+.d6 .out6.ok { border: 2px solid var(--appr); color: var(--ink); }
+.qlist { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.qlist > div { background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; padding: 12px 16px; display: grid; gap: 6px; align-content: start; }
+.qlist ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
 </style>
 </head>
 <body>
@@ -825,14 +847,14 @@ details.dq p { padding: 0 14px 12px 40px; font-size: 0.93rem; color: var(--muted
 </header>
 <main id="main" tabindex="-1"></main>
 <footer><div class="wrap">
-  <p>Draft proposal for the delivery team. Version 3.0, updated 27 November 2026. Nothing here is agreed until it appears under Decisions as agreed.</p>
+  <p>Draft proposal for the delivery team. Version 3.2, updated 1 December 2026. Nothing here is agreed until it appears under Decisions as agreed.</p>
   <p>Sources: Skills England ST1512 AI and Automation Practitioner (duties and KSBs as published in version 2.0; version 2.1 changed only the assessment plan); Pearson BTEC Higher Nationals in Digital Technologies for England specification, Issue 3, August 2026 (Units 2 and 15 are the same units in the 2021 version); Barnsley College 24-week duty planner; Jonathan's planner and materials (shared 19 November 2026); DSIT's requirement that all 15 duties are covered (November 2026); Microsoft Learn (Azure AI Fundamentals).</p>
 </div></footer>
 
 <script>
 /* ---------- DATA ---------- */
 const BASE_TITLE = "AI Career Launchpad Staff Portal";
-const UPDATED = "27 November 2026";
+const UPDATED = "1 December 2026";
 
 const CRIT = {
   "U2 P1": {u:"u2", s:"Innovation vs invention", t:"Explain digital innovation and determine its importance to organisations in comparison with digital inventions."},
@@ -1172,7 +1194,7 @@ const DECISIONS = {
   ["24 teaching weeks","The full 24 weeks will be delivered, possibly including holiday periods."],
   ["Final hand-in at week 22","Report 6, the last one, is handed in at week 22. Weeks 23 and 24 are for feedback, resubmissions and catch-up."],
   ["One duty per apprenticeship session","Each of the 15 duties gets its own introduction week. Seven more sessions take a duty to its next stage, and two are tutorials. The full plan is on the Week by week page."],
-  ["Who plans the course and writes the briefs","David, Lilly and Reece plan the course and write every brief. Lilly writes the AI, tools and build sections (15 of the 28 report sections) and Reece the business, process and people sections (13 of 28). Jonathan's pack is borrowed from where it helps, but nothing waits on it. Jonathan delivers his weekly introductions and records the duty evidence. The assessment map is on the Assessment page."],
+  ["Who plans the course and drafts the briefs","David, Lilly and Reece plan the course together. David drafts all four briefs, and Lilly and Reece check and adjust the sections for their own units: Lilly the AI, tools and build sections (15 of the 28 report sections) and Reece the business, process and people sections (13 of 28). That keeps the writing load off the two lecturers, who are teaching 7.5 hours a week each. Jonathan's pack is borrowed from where it helps, but nothing waits on it. Jonathan delivers his weekly introductions."],
   ["Jonathan's delivery and the order of the introductions","Jonathan has agreed to deliver the weekly duty introductions as planned: one duty per session, following the project rather than Duties 1 to 15 (every week is on the Week by week page). The content of his presentations changes little, only when it is taught. Agreed 26 November 2026."],
   ["How the teaching works","Jonathan introduces each duty in the first session of the week, using his own materials. Lilly and Reece build the course around those introductions, with David's support: the lessons, activities, project tasks and briefs."]
  ],
@@ -1181,17 +1203,19 @@ const DECISIONS = {
   ["Handover from introductions to lessons","He shares his slides for each duty at least a week before he teaches it, so Lilly and Reece can plan their lessons around it. Agree where they are shared, for example a folder in the Teams channel.","team"],
   ["One report for both the duties and the HNC","Each report evidences its lead duty, its supporting duties and its HNC Pass criteria, so learners write one document, not two. Check with the internal verifier that one piece of work can be assessed for both.","assess"],
   ["What each hand-in looks like","Each report is an evidence pack, not a long essay: fill-in templates, tables, diagrams, screenshots and short recordings, with short written answers where a criterion asks learners to explain or discuss, instead of 1,500 to 2,000 words for every report. Tables for those criteria need a \"why\" column and a row for each element the criterion names, so they explain rather than list. Reports 5 and 6 carry most of the Unit 2 explain criteria, so they will need a little more writing than the others. Pearson sets no word count: an assignment can take a variety of forms, practical and written (specification, section 7.1.1). Check two things with the internal verifier: that the short written answers give enough detail for criteria that ask learners to explain, discuss or investigate, and that pitches and demos used as evidence are recorded or have an observation record. The Discover brief already works this way.","assess"],
-  ["How the briefs are structured","One brief per block, written by Lilly and Reece with David's support, borrowing from Jonathan's materials where they help. Discover and Build have one part each; Design and Launch have two parts with separate hand-in dates, which Pearson allows. That is four briefs to write and verify for six reports.","assess"],
+  ["How the briefs are structured","One brief per block, drafted by David and checked by Lilly and Reece, borrowing from Jonathan's materials where they help. Discover and Build have one part each; Design and Launch have two parts with separate hand-in dates, which Pearson allows. That is four briefs to write and verify for six reports.","assess"],
   ["Learning outcomes split across reports","Two Unit 2 learning outcomes are assessed in two different reports: LO1 (P1 in Report 1, P2 in Report 6) and LO3 (P5 in Report 1, P4 in Report 6). Check this with the internal verifier. Every Unit 15 learning outcome sits within a single report.","assess"],
   ["Unit 2 P6 (intellectual property)","No duty covers IP well. Plan 2 or 3 extra Unit 2 sessions in week 18.","assess"],
-  ["How the build is done","Lilly to recommend the tool. The plan assumes a low/no-code tool with a cloud AI service. Jonathan's example project uses Python with AI code generation instead. Both fit the Unit 15 criteria: pick one, or offer Python as a stretch route. Choose before the Christmas break so IT can set up accounts, and Microsoft Foundry would double as Azure exam practice.","team"],
+  ["How the build is done","Lilly recommends the tool, and David puts in the IT request and chases the accounts. The plan assumes a low/no-code tool with a cloud AI service. Jonathan's example project uses Python with AI code generation instead. Both fit the Unit 15 criteria: pick one, or offer Python as a stretch route. Choose before the Christmas break so IT can set up accounts, and Microsoft Foundry would double as Azure exam practice.","team"],
   ["Industry speakers and an industry day","Olivia (AI agents in practice, and tips on standing out in recruitment) is pencilled in for week 9, w/c 15 March, in Lilly's Unit 15 lesson on comparing tools. Decide whether to add an industry day with other experts, and when, before July.","team"],
   ["Azure exam: week and set-up","Confirm the sitting: week 23 is suggested, with week 24 as a backup. Agree how the free exams are booked and whether learners sit them online or on site. The exam is AI-901: all questions, no live lab, but they are about building in Microsoft Foundry and reading simple Python. Decide whether the build uses Foundry (practice built in) or learners practise in Foundry in weeks 20 to 22, and how they get Azure access (see Assessment).","team"],
-  ["The evaluation framework","Lilly's Kirkpatrick framework covers all four levels. Agree who leads it, who observes, and whether to take the lighter options on the Evaluation page.","team"],
+  ["The evaluation framework","Suggested: David coordinates the evaluation, using Lilly's Kirkpatrick framework, and carries the admin. Lilly checks the set-up, writes the Unit 15 quiz questions, launches the pulse check in her workshops every other week, and reviews the findings with David at week 12 and the end: about six hours across the course. Reece writes the Unit 2 quiz questions. Still to agree: who observes (someone who does not teach the group), and whether to take the lighter options. See Who does what on the Evaluation page.","team"],
   ["Placement projects","If every learner has a paid placement, the process they automate should come from it, so the Level 4 KPIs and the reports measure the same work. The project bank becomes a fallback.","team"],
   ["Pre-course work","Suggested: Cisco's Introduction to Modern AI (free, about 6 hours, with a badge) and a 30-minute \"spot a process\" note, sent with the offer letter. Optional: Microsoft Learn's Introduction to AI concepts or an AI Skills Hub course. Not assessed. It means Lilly's week 1 baseline quiz would measure learners after the pre-course work: either run the quiz at enrolment, or accept the higher starting point. See the Discover page.","team"],
   ["Engagement activities","Agree the activities on each block page and who leads them: the day-one build, the week 4 pitch panel, the Friday demos, break your own bot and launch day. Each runs in time already timetabled. The launch day date (Thursday 15 or Friday 16 July) can wait until the spring: invitations go out by week 18.","team"],
-  ["SudoCyber labs in the Safe and fair block (Lilly to decide)","Barnsley College has SudoRange licences. SudoCyber's published labs are general cyber security, but they say they map the range to a course and build bespoke exercises. The suggested fit is three short solo labs in Lilly's workshops in weeks 15 to 17: attacking an AI assistant with prompt injection; finding the weaknesses in an automation, such as exposed API keys, too much access or data leakage; and reading an AI system's logs to spot failures or misuse. Each one feeds a section learners already write: the risk and impact assessment (U15 P8, Duty 14) and the upkeep plan (U15 P9, Duty 12), with U15 M4 as an optional extension. They could also supply or strengthen break your own bot in weeks 15 and 16. The marked write-up is the evidence, not the platform score. It is only worth doing if SudoCyber can offer AI-specific labs at beginner level; general cyber labs on their own add little, and would at most become optional extension work. No new hours are needed. Lilly decides by week 10 (w/c 22 March), once SudoCyber has replied, so the labs can be written into the Launch brief. The mapping diagram is on the Launch block page.","team"],
+  ["SudoCyber labs in the Safe and fair block (David to decide, with Lilly)","Barnsley College has SudoRange licences. SudoCyber's published labs are general cyber security, but they say they map the range to a course and build bespoke exercises. The suggested fit is three short solo labs in Lilly's workshops in weeks 15 to 17: attacking an AI assistant with prompt injection; finding the weaknesses in an automation, such as exposed API keys, too much access or data leakage; and reading an AI system's logs to spot failures or misuse. Each one feeds a section learners already write: the risk and impact assessment (U15 P8, Duty 14) and the upkeep plan (U15 P9, Duty 12), with U15 M4 as an optional extension. They could also supply or strengthen break your own bot in weeks 15 and 16. The marked write-up is the evidence, not the platform score. It is only worth doing if SudoCyber can offer AI-specific labs at beginner level; general cyber labs on their own add little, and would at most become optional extension work. No new hours are needed. David decides by week 10 (w/c 22 March), after a short chat with Lilly, once SudoCyber has replied, so the labs can be written into the Launch brief. The mapping diagram is on the Launch block page.","team"],
+  ["Rules on AI use in assessed work","Suggested: learners may use AI to research, explain ideas and check spelling and grammar, and the build itself uses AI tools. They must not hand in AI-written answers as their own. Every hand-in ends with a short note of the AI tools used and what for, and the signed declaration covers it. Goes into the Discover brief and the week 1 induction.","assess"],
+  ["Who records the duty evidence","Suggested: Lilly and Reece tick off the five duty sections (Duties 4, 6, 8, 9 and 10) as they mark, because the other ten duties are evidenced by the HNC criteria themselves. Jonathan checks the record at his week 18 and week 23 tutorials, which are already evidence checks.","team"],
   ["Work placement evidence","Agree how placement evidence for the supporting duties (the discovery session, stakeholder updates, training) is collected. The classroom versions on the block pages are the fallback for learners without a placement.","team"]
  ]
 };
@@ -1205,7 +1229,7 @@ const READINESS = [
   ["Draft the engagement plan","David","Done","done","Activities on each block page, from the day-one build to launch day.",false]
  ]},
  { group:"Now", when:"By Friday 4 December 2026", items:[
-  ["Share the plan with the team and book a meeting to agree it","David","This week","todo","Lilly, Reece and Jonathan, with Danny and Gill copied in for information. Their sign-off comes later. Record what is agreed on the Decisions page.",false],
+  ["Share the plan with the team and book a meeting to agree it","David","Tuesday 1 December","doing","Meeting booked for Tuesday 1 December at 4.15 with Lilly, Reece, Jonathan, Danny and Gill. The agenda is on the Team meeting page. Danny and Gill's sign-off comes later. Record what is agreed on the Decisions page.",false],
   ["Agree the plan with Jonathan","David","Done","done","Agreed 26 November: Jonathan delivers the weekly duty introductions as planned, one duty per session in project order.",false],
   ["Ask Jonathan which of his presentations exist, and for his portfolio tracker","David","By 4 December","todo","So his introductions line up with the briefs, and the duty evidence record can be built from his tracker. Nothing waits on it.",false],
   ["Ask DSIT what evidence they need for the 15 duties","David","Done","done","DSIT left it to us: the duties are evidenced through the HNC criteria, with short duty sections completing Duties 4, 6, 8, 9 and 10.",false],
@@ -1217,18 +1241,19 @@ const READINESS = [
  { group:"Before the Christmas break", when:"December 2026", items:[
   ["Finish interviews and offer the 20 places","David","Before the break","todo","Use the agreed entry requirements and skills check.",false],
   ["Agree how learners are registered with Pearson, and what they receive for two units","David, with the exams office","Before the break","todo","Learners can only be assessed on a qualification they are registered on. Units 2 and 15 are the same in both versions, so the plan works with either; the briefs just need the right qualification title and number.",true],
-  ["Choose the low/no-code tool and cloud AI service, and put the request in to IT","Lilly, with David","Before the break","todo","IT needs time to set up accounts and licences. If the build uses Microsoft Foundry, it doubles as practice for the Azure exam.",false],
+  ["Choose the build tool and cloud AI service","Lilly","Before the break","todo","Her recommendation, so David can put the IT request in before Christmas.",false],
+  ["Put in the IT request for the build tool, cloud AI service and learner accounts","David","Before the break","todo","IT needs time to set up accounts and licences. If the build uses Microsoft Foundry, it doubles as practice for the Azure exam.",false],
   ["Send the timetable request: three days a week, with Jonathan's session first","David, with timetabling","Before the break","todo","The same pattern every week: Jonathan 3h, Lilly 7.5h and Reece 7.5h. Monday 3 May and Monday 31 May are bank holidays. If Monday is a teaching day, the sessions in weeks 15 and 19 need another slot.",false],
   ["Start the placements: arrangements, projects and KPIs with each employer","David, with the placements team","Start before the break","todo","Each learner's process should come from their placement. Employers commit to the ratings and get the support checklist.",false],
   ["Start the project bank of real processes to automate","David","Start before the break","todo","A fallback for any learner whose placement cannot supply a suitable process. Needed by week 3.",false],
-  ["Draft the Discover brief (Report 1)","Lilly and Reece, with David","Before the break","doing","First draft written on 26 November: Jonathan's Duty 1 assignment, pointed at a placement or project bank process, with the four Pass criteria, Duties 15 and 13 and optional Merit tasks built in. Part B is now a fill-in evidence pack, with about 400 words of writing in the whole brief. Lilly and Reece to review it, then agree the AI use rules and the Task 3 case study.",false],
+  ["Draft the Discover brief (Report 1)","David, checked by Lilly and Reece","Before the break","doing","First draft written on 26 November: Jonathan's Duty 1 assignment, pointed at a placement or project bank process, with the four Pass criteria, Duties 15 and 13 and optional Merit tasks built in. Part B is now a fill-in evidence pack, with about 400 words of writing in the whole brief. Lilly and Reece to review it, then agree the AI use rules and the Task 3 case study.",false],
   ["Agree the pre-course work and send it with the offer letters","David","Before the break","todo","Cisco's Introduction to Modern AI and a 30-minute spot-a-process note. Optional extras for anyone keen. See the Discover page.",false],
   ["Agree the rules on AI use in assessed work","David, with Lilly and Reece","Before the break","todo","Learners also sign a declaration that each assessment is their own work, as Pearson requires.",false]
  ]},
  { group:"Early January", when:"By Friday 15 January 2027", items:[
   ["Confirm Olivia's industry session for week 9 (w/c 15 March)","David","By 15 January","todo","AI agents in practice, and tips on standing out in recruitment. It uses Lilly's Unit 15 lesson that week (comparing tools and techniques), so agree it with Lilly.",false],
   ["Book the week 4 pitch panel: one placement employer and one senior manager","David","By 15 January","todo","Learners pitch their business case in week 4 (w/c 8 February). See the Discover page.",false],
-  ["Get the course tool ready for the day-one build","Lilly, with IT","By 15 January","todo","Every learner builds a simple chatbot or automation in their first workshop, so accounts must work on day one.",false],
+  ["Get the course tool ready for the day-one build","David, with IT; Lilly tests it","By 15 January","todo","Every learner builds a simple chatbot or automation in their first workshop, so accounts must work on day one.",false],
   ["Set up the shared Teams folder for introductions and lesson plans","David","By 4 January","todo","Where Jonathan's slides and Lilly and Reece's lesson plans live.",false],
   ["Share the slides for the first two introductions (Duty 1 and Duty 15)","Jonathan","By Monday 11 January","todo","A week ahead, so Lilly and Reece can plan around them.",false],
   ["Build the Discover lessons and project tasks (weeks 1 to 4)","Lilly and Reece, with David","By 15 January","todo","Built around Jonathan's introductions. The Week by week page has the topic for each week.",false],
@@ -1236,7 +1261,8 @@ const READINESS = [
   ["Write the assessment plan spreadsheet","David","By 15 January","todo","Hand-in dates, the internal verifier and verification date for each brief, sampling and resubmission scheduling.",true],
   ["Book the assessment board for after Friday 16 July","David","By 15 January","todo","A formal Pearson requirement for every Higher National programme.",true],
   ["Finish the programme specification and the staff and student handbooks","David","Before enrolment","todo","This portal can serve as the staff handbook.",true],
-  ["Set up the evaluation: quiz bank, forms and shared spreadsheet","Evaluation lead","By 15 January","todo","Map the quiz questions to the Pass criteria and the behaviour items to the duty KSBs. Assign quiz nicknames linked to learner IDs.",false],
+  ["Write the quiz questions on the Pass criteria, and check the set-up against the framework","Lilly (Unit 15) and Reece (Unit 2)","By 15 January","todo","A short Wayground quiz, written from the lessons they are already planning. The baseline runs at enrolment, before the pre-course work, if that is agreed.",false],
+  ["Set up the evaluation: forms, shared spreadsheet and quiz nicknames","David","By 15 January","todo","Map the quiz questions to the Pass criteria and the behaviour items to the duty KSBs. Assign quiz nicknames linked to learner IDs.",false],
   ["Collect follow-up consent at enrolment","David","At enrolment","todo","Needed for the career survey after the course.",false],
   ["Hold the week 0 expectations meeting with BIST and employers","David","By 15 January","todo","Agree what success looks like for the pilot, the targets for each indicator and what counts as a positive outcome.",false],
   ["Ask SudoCyber what AI security labs they can offer","David","By 15 January","todo","Can they build three or four beginner labs on securing AI and automation (prompt injection, data leakage, exposed API keys, reading an AI system's logs)? Also ask whether our licence covers bespoke content and Launchpad learners, what progress reports tutors can export, the lead time, and whether one lab could be piloted in February. Pass the answers to Lilly for her decision.",false],
@@ -1245,22 +1271,23 @@ const READINESS = [
  { group:"First four weeks", when:"Weeks 1 to 4: 18 January to 12 February 2027", items:[
   ["Set the data rules for learner projects and prepare sample data","Lilly","Before week 3 (w/c 1 February)","todo","No real personal data in learners' automations.",false],
   ["Have the project bank ready","David","Before week 3 (w/c 1 February)","todo","Learners choose their process in week 3.",false],
-  ["Write and verify the Design brief (Reports 2 and 3)","Lilly and Reece, with David","By week 3 (w/c 1 February)","todo","Two weeks before Design starts, leaving time for verification. Check whether Pearson's Authorised Assignment Briefs cover either unit.",true],
+  ["Write and verify the Design brief (Reports 2 and 3)","David drafts; Lilly and Reece check their sections","By week 3 (w/c 1 February)","todo","Two weeks before Design starts, leaving time for verification. Check whether Pearson's Authorised Assignment Briefs cover either unit.",true],
   ["Register learners with Pearson","Exams office","Before Report 1 is handed in (w/c 8 February)","todo","",true],
   ["Standardise assessment and internal verification across the team","David","Before week 4 (w/c 8 February)","todo","Pearson expects time for this in the assessment plan.",true],
   ["Set up the duty evidence record for the six reports","Jonathan, with David","Before week 4 (w/c 8 February)","todo","Most duties are recorded through the HNC assessment decisions, so this maps each duty to its criteria and report sections. Only the sections for Duties 4, 6, 8, 9 and 10 need checking separately. Adapted from Jonathan's portfolio tracker; staff fill it in, so learners do no extra paperwork.",false]
  ]},
  { group:"During the course", when:"Weeks 5 to 24", items:[
   ["Have learner accounts and licences working","College IT","By week 8 (w/c 8 March)","todo","Learners research tools in week 8 and build from week 11.",false],
-  ["Train staff on the build tools","Lilly","By week 8 (w/c 8 March)","todo","Including Microsoft Foundry if the Azure option goes ahead.",false],
+  ["Arrange staff training on the build tools","David, with IT or the supplier","By week 8 (w/c 8 March)","todo","Including Microsoft Foundry if the Azure option goes ahead.",false],
   ["Confirm how the free Azure exams work: who issues them, how they are booked, and whether learners sit them online or on site","David, with the exams office","By week 8 (w/c 8 March)","todo","Free through the deal with Microsoft. Also ask whether the deal includes Azure access for practice, and check that AI-901 is out of beta. Microsoft's free practice assessment is now on AI Skills Navigator.",false],
-  ["Decide whether SudoCyber labs go into Report 5","Lilly","By week 10 (w/c 22 March)","todo","Based on SudoCyber's reply. If they go in, write them into the Launch brief (verified by week 13) and check the approach with the internal verifier.",false],
-  ["Write and verify the Build brief (Report 4)","Lilly and Reece, with David","By week 9 (w/c 15 March)","todo","Two weeks before Build starts.",true],
-  ["Write and verify the Launch brief (Reports 5 and 6)","Lilly and Reece, with David","By week 13 (w/c 19 April)","todo","Two weeks before Launch starts.",true],
+  ["Decide whether SudoCyber labs go into Report 5","David, after a chat with Lilly","By week 10 (w/c 22 March)","todo","Based on SudoCyber's reply. If they go in, write them into the Launch brief (verified by week 13) and check the approach with the internal verifier.",false],
+  ["Write and verify the Build brief (Report 4)","David drafts; Lilly and Reece check their sections","By week 9 (w/c 15 March)","todo","Two weeks before Build starts.",true],
+  ["Write and verify the Launch brief (Reports 5 and 6)","David drafts; Lilly and Reece check their sections","By week 13 (w/c 19 April)","todo","Two weeks before Launch starts.",true],
+  ["Review the evaluation findings at the midpoint","David and Lilly","Week 12 (w/c 12 April)","todo","Decide what to change for the rest of the course. A second review follows at the end of the course.",false],
   ["Book the Azure exam sittings for learners who opt in","David, with the exams office","By week 20 (w/c 7 June)","todo","Main sitting in week 23 (w/c 5 July), backup in week 24 (w/c 12 July).",false],
   ["Run Azure exam preparation, ending with a practice exam","Lilly","Weeks 20 to 22 (w/c 7, 14 and 21 June)","todo","In Lilly's Unit 15 lesson time, once the Unit 15 Pass criteria are finished in week 18. Useful for everyone, whether or not they sit the exam.",false],
   ["Set up three tools for tool tasting","Lilly","By week 8 (w/c 8 March)","todo","Learners try all three on the same small task, then score them for Report 3.",false],
-  ["Write the prompt list for break your own bot","Lilly, with David","By week 14 (w/c 26 April)","todo","Prompt injection, biased and unexpected inputs for weeks 15 and 16.",false],
+  ["Write the prompt list for break your own bot","David, checked by Lilly","By week 14 (w/c 26 April)","todo","Prompt injection, biased and unexpected inputs for weeks 15 and 16.",false],
   ["Book the launch day room and send the invitations: employers, BIST and college managers","David","By week 18 (w/c 24 May)","todo","Launch day showcase in week 24, Thursday 15 or Friday 16 July.",false],
   ["Share each introduction's slides a week ahead","Jonathan","Every week","todo","The Week by week page lists every introduction.",false],
   ["Build each block's lessons and project tasks before it starts","Lilly and Reece, with David","Before each block","todo","Design from week 5, Build from week 11, Launch from week 15.",false]
@@ -1294,10 +1321,10 @@ const ENG_WEEKLY = [
  ["Badges along the way","Cisco's Introduction to Modern AI before the course starts, then the optional Azure AI Fundamentals exam in week 23."]
 ];
 const ENG_NEEDS = [
- ["The course tool working for the day-one build","Week 1 (accounts requested before Christmas)","Lilly, with IT"],
+ ["The course tool working for the day-one build","Week 1 (accounts requested before Christmas)","David, with IT; Lilly tests it"],
  ["A panel for the week 4 pitches: one employer and one senior manager","Booked by mid-January","David"],
  ["Three tools set up for tool tasting","Week 8","Lilly"],
- ["A prompt list for \"break your own bot\"","Week 14","Lilly, with David"],
+ ["A prompt list for \"break your own bot\"","Week 14","David, checked by Lilly"],
  ["Launch day: a room, and invitations to employers, BIST and managers","Invitations out by week 18 (w/c 24 May)","David"],
  ["Wayground starters","Every week","Lilly and Reece, taking turns"]
 ];
@@ -1333,16 +1360,92 @@ function assessMap(){
   const L = amapCount("Lilly"), R = amapCount("Reece"), T = L + R;
   const glance = `<div class="tablewrap"><table><thead><tr><th>Report</th><th>Due</th><th>Lead duty</th><th>Sections: Lilly</th><th>Sections: Reece</th></tr></thead><tbody>${STEPS.map(st => { const rows = AMAP[st.id]; return `<tr><td><b>${esc(repName(st))}</b></td><td>Week ${st.checkpoint.week}</td><td>${tagOf(dutyOf(st).num, st)}</td><td>${rows.filter(r => r[3] === "Lilly").length}</td><td>${rows.filter(r => r[3] === "Reece").length}</td></tr>`; }).join("")}</tbody></table></div>`;
   return `<div class="stack">
-    <div class="split" role="img" aria-label="Lilly writes ${L} of ${T} sections, Reece writes ${R}"><span class="s15" style="flex:${L}">Lilly: ${L} sections</span><span class="s2" style="flex:${R}">Reece: ${R} sections</span></div>
-    <p class="small-note">Lilly takes the AI, tools and build sections; Reece takes the business, process and people sections. David plans with them, sets the template and deadlines, and books internal verification. Jonathan's pack is there to borrow from, but nothing waits on it.</p>
+    <div class="split" role="img" aria-label="Lilly writes ${L} of ${T} sections, Reece writes ${R}"><span class="s15" style="flex:${L}">Lilly checks ${L} sections</span><span class="s2" style="flex:${R}">Reece checks ${R} sections</span></div>
+    <p class="small-note">David drafts every brief. Lilly checks and adjusts the AI, tools and build sections; Reece checks the business, process and people sections. David also sets the deadlines and books internal verification. Jonathan's pack is there to borrow from, but nothing waits on it.</p>
     <div class="flow">${BRIEFS.map(([b, r, when, st], i) => `<div class="node${i === 3 ? " end" : ""}"><b>${b} brief</b><span>${r}</span><span>${when}</span><span><span class="bstat ${st}">${st === "draft" ? "First draft written" : "To write"}</span></span></div>${i < 3 ? '<span class="to" aria-hidden="true">→</span>' : ""}`).join("")}</div>
     ${glance}</div>`;
 }
 function assessMapDetail(){
-  return `<ol class="points"><li><p><b>Agree what learners produce</b> for each section: David, Lilly and Reece, using this map.</p></li><li><p><b>Write the tasks,</b> tables and worked examples: Lilly and Reece, borrowing from Jonathan's pack where it helps.</p></li><li><p><b>Share the draft with Jonathan,</b> so his introductions line up with it.</p></li><li><p><b>Internal verification,</b> then issue.</p></li></ol>
-  ${STEPS.map(st => `<h3>${esc(repName(st))}, week ${st.checkpoint.week}</h3><div class="tablewrap"><table><thead><tr><th>Section</th><th>Counts towards</th><th>Useful from Jonathan's pack (optional)</th><th>Written by</th></tr></thead><tbody>${AMAP[st.id].map(([t, c, j, w]) => `<tr><td>${esc(t)}</td><td><div class="chips">${c.map(x => tagOf(x, st)).join("")}</div></td><td>${j ? esc(j) : '<span style="color:var(--muted)">Nothing</span>'}</td><td>${writer(w)}</td></tr>`).join("")}</tbody></table></div>`).join("")}
+  return `<ol class="points"><li><p><b>Agree what learners produce</b> for each section: David, Lilly and Reece, using this map.</p></li><li><p><b>David drafts the tasks,</b> tables and worked examples, borrowing from Jonathan's pack where it helps.</p></li><li><p><b>Lilly and Reece check</b> and adjust the sections for their own units.</p></li><li><p><b>Share the draft with Jonathan,</b> so his introductions line up with it.</p></li><li><p><b>Internal verification,</b> then issue.</p></li></ol>
+  ${STEPS.map(st => `<h3>${esc(repName(st))}, week ${st.checkpoint.week}</h3><div class="tablewrap"><table><thead><tr><th>Section</th><th>Counts towards</th><th>Useful from Jonathan's pack (optional)</th><th>Checked by</th></tr></thead><tbody>${AMAP[st.id].map(([t, c, j, w]) => `<tr><td>${esc(t)}</td><td><div class="chips">${c.map(x => tagOf(x, st)).join("")}</div></td><td>${j ? esc(j) : '<span style="color:var(--muted)">Nothing</span>'}</td><td>${writer(w)}</td></tr>`).join("")}</tbody></table></div>`).join("")}
   <p class="small-note">Worth asking Jonathan, though none of it holds up the briefs: which of his presentations exist, permission to borrow from his model Duty 3 report and Report on AI systems, and his portfolio tracker for recording the duty evidence.</p>`;
 }
+
+/* v3.1: team meeting, Tuesday 1 December 2026, 4.15. outcome: "" until the meeting, then the agreed answer */
+const MEETING = {
+  title: "Tuesday 1 December, 4.15",
+  who: "Lilly, Reece, Jonathan, Danny and Gill",
+  agenda: [
+    ["5 min","Why we're meeting","Agree the plan, and bring out any disagreements now rather than in January. What is already agreed stays agreed unless someone has a real problem.","#home","Start here"],
+    ["10 min","The plan in ten minutes","How it fits together and the same week every week, then My weeks for each person: does your week look right?","#mine","My weeks"],
+    ["25 min","Six decisions to settle today","About four minutes each, with a suggested answer to react to.","go:m-dec","Below"],
+    ["10 min","What we need from Danny and Gill","Help with the things only they can unblock. Their sign-off on the whole plan comes later.","go:m-asks","Below"],
+    ["5 min","Anything you can't live with?","Round the table, by name.","go:m-q","Below"],
+    ["5 min","Actions and next steps","Who does what by when, from the Before the Christmas break list.","#readiness","Launch plan"]
+  ],
+  decisions: [
+    ["Build tool and cloud AI service","Lilly recommends","A low/no-code tool with a cloud AI service, with Python as a stretch route for confident learners. If it is Microsoft Foundry, the build doubles as Azure exam practice.","IT needs the request before Christmas, so accounts work for the day-one build on 18 January.",""],
+    ["What each hand-in looks like","Lilly and Reece","Evidence packs: fill-in templates, tables, diagrams and screenshots, with short written answers instead of 1,500 to 2,000 word reports. The draft Discover brief shows how: Part B is eight short sections (the process, a flowchart, baseline, options, business case, risks, pilot and milestones) and one 300-word recommendation.","The Discover brief must be internally verified by 15 January. The internal verifier still needs to confirm the approach.",""],
+    ["Pre-course work","David","Cisco's Introduction to Modern AI (free, about 6 hours, with a badge) and a 30-minute \"spot a process\" note, sent with the offer letters. Not assessed. Run Lilly's baseline quiz at enrolment, before learners start the pre-course work.","It goes out with the offer letters before Christmas.",""],
+    ["Rules on AI use in assessed work","David, Lilly and Reece","Learners may use AI to research, explain ideas and check spelling and grammar, and the build itself uses AI tools. They must not hand in AI-written answers as their own. Every hand-in ends with a short note of the AI tools used and what for, and the signed declaration covers it.","It goes into the Discover brief and the week 1 induction.",""],
+    ["Engagement activities","Lilly and Reece","Agree the activities on each block page and who leads each one: the day-one build, the week 4 pitch, the discovery role-play, tool tasting, the Friday demos, break your own bot and the stakeholder update. All of them run in time that is already timetabled.","The day-one build needs the tool from decision 1 working on 18 January.",""],
+    ["How the evaluation works","David, with Lilly","David coordinates it, using Lilly's framework. Lilly writes the Unit 15 quiz questions, launches the pulse check in her workshops every other week, and reviews the findings with David at week 12 and the end. Reece writes the Unit 2 questions. Someone who does not teach the group observes.","The week 1 baseline quiz and forms need setting up by 15 January.",""]
+  ],
+  quick: [
+    ["Where Jonathan's slides go","In a Teams folder, a week before each introduction, so Lilly and Reece can plan their lessons around them."],
+    ["Who records the duty evidence","Lilly and Reece tick off the five duty sections as they mark. Jonathan checks the record at his week 18 and week 23 tutorials, which are already evidence checks."]
+  ],
+  asks: [
+    ["Pearson approval and registration","Check that Barnsley College's approval covers HN Digital Technologies under the England specification (Issue 3), how learners are registered, and what they receive for two units."],
+    ["Timetabling","Three days a week, the same pattern all year, with Jonathan's Monday morning session first. Two bank holiday Mondays (3 and 31 May) fall in teaching weeks."],
+    ["Staffing","Jonathan 3 hours a week (about 72 hours), Lilly and Reece 7.5 hours each (about 180 hours each), plus time for Lilly and Reece to write and verify the four briefs before each block."],
+    ["Placements and the project bank","Support from the placements team, so each learner's process comes from their placement, and a project bank of real processes ready by week 3 as the fallback."]
+  ],
+  questions: [
+    ["Jonathan",["Does the reordered sequence of introductions work with your materials?","Are you comfortable that the HNC evidence packs replace the duty reports?","Which of your presentations already exist?"]],
+    ["Lilly and Reece",["Are the brief deadlines realistic, with the Design brief due by 1 February while you are teaching?","Does your week on My weeks look right?"]],
+    ["Danny and Gill",["Is there anything in the plan that worries you, for funding, staffing or quality?"]],
+    ["Everyone",["Is there anything here you can't live with?"]]
+  ],
+  parked: [
+    ["For the internal verifier","One report for both qualifications, the Unit 2 learning outcomes split across reports, and the extra IP sessions."],
+    ["SudoCyber labs","David decides by week 10, with Lilly, once SudoCyber has said what they can offer."],
+    ["Launch day and an industry day","Both can wait until the spring."]
+  ]
+};
+function viewMeeting(){
+  const M = MEETING;
+  const go = (t, label) => t.startsWith("go:") ? `<button type="button" class="ag-go" data-go="${t.slice(3)}">${label} ↓</button>` : `<a class="ag-go" href="${t}">${label} →</a>`;
+  const agenda = `<div class="agenda">${M.agenda.map(([mn, t, d, link, label], i) => `<div class="ag-row"><span class="n">${i + 1}</span><span class="min">${mn}</span><p><b>${esc(t)}</b><span>${esc(d)}</span></p>${go(link, label)}</div>`).join("")}</div>`;
+  const agreed = `<div class="chips">${DECISIONS.agreed.map(d => `<span class="pill agreed">${esc(d[0])}</span>`).join("")}</div>`;
+  const decs = `<div class="d6grid">${M.decisions.map(([t, lead, sug, why, out], i) => `<article class="d6"><h3><i>${i + 1}</i>${esc(t)}</h3><span class="who6">Lead: ${esc(lead)}</span><p class="sug"><b>Suggested:</b> ${esc(sug)}</p><p class="why6"><b>Why now:</b> ${esc(why)}</p><p class="out6${out ? " ok" : ""}"><b>Outcome:</b> ${out ? esc(out) : "to record in the meeting"}</p></article>`).join("")}</div>
+    <h3 style="margin:16px 0 8px">If there is time: two quick ones</h3><div class="qlist">${M.quick.map(([t, d]) => `<div><b>${esc(t)}</b><span class="small-note">Suggested: ${esc(d)}</span></div>`).join("")}</div>`;
+  const asks = `<div class="grid">${M.asks.map(([t, d]) => `<div class="panel stack"><h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join("")}</div>`;
+  const qs = `<div class="qlist">${M.questions.map(([who, list]) => `<div><b>${esc(who)}</b><ul>${list.map(q => `<li>${esc(q)}</li>`).join("")}</ul></div>`).join("")}</div>`;
+  const parked = `<div class="qlist">${M.parked.map(([t, d]) => `<div><b>${esc(t)}</b><span class="small-note">${esc(d)}</span></div>`).join("")}</div>`;
+  return `<div class="wrap">
+    <section><span class="eyebrow">Team meeting</span><h1>${M.title}</h1><p class="lede">${M.who}. The aim is to agree the plan, and to bring out any disagreements now rather than in January.</p></section>
+    <section><h2>Agenda</h2>${agenda}</section>
+    <section><h2>Already agreed</h2><p class="small-note" style="margin-bottom:10px">Not up for discussion unless someone has a real problem. The detail is on <a href="#decisions">Decisions</a>.</p>${agreed}</section>
+    <section id="m-dec"><h2>Six decisions to settle today</h2>${decs}</section>
+    <section id="m-asks"><h2>What we need from Danny and Gill</h2><p class="small-note" style="margin-bottom:10px">Help with the things only they can unblock. Their sign-off on the whole plan comes later.</p>${asks}</section>
+    <section id="m-q"><h2>Anything you can't live with?</h2><p class="small-note" style="margin-bottom:10px">Ask each person by name.</p>${qs}</section>
+    <section><h2>Not for today</h2>${parked}</section>
+    <p class="small-note">After the meeting, agreed answers move to the agreed list on <a href="#decisions">Decisions</a>, and this page records the outcomes.</p>
+  </div>`;
+}
+
+/* v3.2: who does what in the evaluation: [level, what happens, when, who] */
+const EVAL_ROLES = [
+  ["1. Reaction","A 5-minute pulse check at the end of a workshop","Every other week","Lilly and Reece take turns to launch it"],
+  ["1. Reaction","A fuller feedback form, plus an independent observer","Weeks 8 and 24","David; the observer is someone who does not teach the group"],
+  ["2. Learning","A Wayground quiz on the Pass criteria","Enrolment and week 23","Lilly writes the Unit 15 questions and Reece the Unit 2 ones; David runs the enrolment quiz"],
+  ["2. Learning","The six reports","Throughout","Already happening"],
+  ["3. Behaviour","Eight workplace behaviours rated by the employer, the learner and staff","Weeks 1, 12 and 24","David, with the placements team"],
+  ["4. Results","1 to 3 measures for each placement project","Baseline in Report 1, then weeks 12, 14 and 24","Reece marks those sections; David collates them"],
+  ["Extra","Consent, success-case interviews and career surveys","Enrolment, week 24, then 3 and 6 months after","David"],
+  ["Review","What the findings show, and what to change","Week 12 and the end of the course","David and Lilly"]
+];
 
 /* ---------- HELPERS ---------- */
 const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
@@ -1586,7 +1689,7 @@ function blockStrip(list){
 
 /* ---------- VIEWS ---------- */
 const NAV = [
- ["home","Start here"],["weeks","Week by week"],["mine","My weeks"],
+ ["home","Start here"],["meeting","Team meeting"],["weeks","Week by week"],["mine","My weeks"],
  ["sep"],
  ...BLOCKS.map(b => [b.id, b.name, b.n]),
  ["sep"],
@@ -1615,7 +1718,7 @@ const PEOPLE = {
   jonathan: {name:"Jonathan", role:"Apprenticeship lecturer", cls:"p-appr", hours:"3 hours every week: one duty introduction, the first session of the week", match:/jonathan/i},
   lilly: {name:"Lilly", role:"Unit 15 lecturer", cls:"p-u15", hours:"7.5 hours every week: a 2.5-hour Unit 15 lesson and 5 hours of project workshops", match:/lilly/i, unit:"u15", focus:"the tools and the build"},
   reece: {name:"Reece", role:"Unit 2 lecturer", cls:"p-u2", hours:"7.5 hours every week: a 2.5-hour Unit 2 lesson and 5 hours of project workshops", match:/reece/i, unit:"u2", focus:"the business case, value and report writing"},
-  lead: {name:"David", role:"Course leader", cls:"", hours:"Not timetabled: supports the build, keeps the plan and runs the launch steps", match:/david/i}
+  lead: {name:"David", role:"Course leader", cls:"", hours:"Not timetabled: drafts the briefs, coordinates the evaluation, keeps the plan and runs the launch steps", match:/david/i}
 };
 let MINE = (() => { try { const k = localStorage.getItem("launchpadPerson"); return PEOPLE[k] ? k : "jonathan"; } catch (e) { return "jonathan"; } })();
 function viewMine(){
@@ -1664,6 +1767,7 @@ function viewHome(){
   const r = readinessCounts();
   const pages = [
     ["#weeks","Week by week","Every week on one page"],
+    ["#meeting","Team meeting","Agenda and decisions for 1 December"],
     ["#mine","My weeks","One person's sessions and deadlines"],
     ["#discover","The four blocks","One page per block"],
     ["#team","Team and hours","Who does what"],
@@ -1679,9 +1783,16 @@ function viewHome(){
       <span class="eyebrow">Start here</span>
       <h1>The AI Career Launchpad plan</h1>
       <p class="lede">A 24-week Level 4 course at Barnsley College, 18 January to 16 July 2027. Learners do one real AI project, and it counts towards two qualifications.</p>
-      ${nowChip()}
+      ${nowChip()} <a class="nowchip" href="#meeting">Team meeting: Tuesday 1 December, 4.15</a>
       <a class="nowchip pre" href="#launch" style="margin-left:8px;border-color:var(--u15)">New: SudoCyber labs proposal for Lilly, on the Launch page</a>
-      <div class="folds" style="margin-top:14px">${fold("What's new in version 3.0", "Updated 27 November 2026", `<ul class="newlist">
+      <div class="folds" style="margin-top:14px">${fold("What's new in version 3.2", "Updated 1 December 2026", `<ul class="newlist">
+        <li><b>Less on Lilly and Reece:</b> David now drafts all four briefs, and Lilly and Reece check and adjust the sections for their own units. See the Assessment page.</li>
+        <li><b>The evaluation:</b> David coordinates it and carries the admin. Lilly checks the set-up, writes the Unit 15 quiz questions, launches the pulse check every other week and reviews the findings with David at week 12 and the end. See Who does what on the Evaluation page.</li>
+        <li><b>David handles the set-up:</b> the IT request and accounts for the build tool, getting the course tool ready for day one, staff training, the "break your own bot" prompt list and the SudoCyber decision. Lilly still chooses the build tool.</li>
+        <li><b>Launch plan, Decisions and Team and hours</b> updated to match.</li></ul>`)}${fold("Version 3.1", "30 November 2026", `<ul class="newlist">
+        <li><b>Team meeting page</b> for Tuesday 1 December at 4.15: the agenda, what is already agreed, six decisions with suggested answers, what we need from Danny and Gill, and questions for each person. Outcomes get recorded there afterwards.</li>
+        <li><b>Decisions:</b> two new open decisions with suggested answers, the rules on AI use in assessed work and who records the duty evidence.</li>
+        <li><b>Launch plan:</b> the team meeting step is in progress.</li></ul>`)}${fold("Version 3.0", "27 November 2026", `<ul class="newlist">
         <li><b>Newer HNC specification:</b> the portal now follows Pearson's Digital Technologies for England specification (Issue 3, August 2026). Units 2 and 15 are the same units, with the same Pass, Merit and Distinction criteria, so nothing in the plan changes.</li>
         <li><b>Unit 15 wording:</b> P3, P4, P6, M2 and M3 now match the new specification word for word. The changes are tiny, such as "tools used for" and "performance of".</li>
         <li><b>Unit 2 learning outcome titles</b> have new opening verbs (LO1 and LO2 Explain, LO3 Discuss, LO4 Evaluate). The criteria are unchanged; briefs that quote the outcome titles need the new wording.</li>
@@ -1777,7 +1888,7 @@ function sudoSection(){
       <div class="sc-cnt"><div class="chips">${c.map(x => typeof x === "number" ? tagOf(x) : chip(x, x === "U15 M4", false)).join("")}</div>${c.includes("U15 M4") ? `<small class="small-note">M4 dashed: optional extension</small>` : ""}</div>
     </div>`).join("");
   return `<section class="sc" aria-labelledby="sc-h">
-    <div class="sc-top"><span class="sc-badge">Proposal: Lilly to decide by week 10 (w/c ${wc(10)})</span><span class="small-note">Not yet agreed. It only goes ahead if SudoCyber can offer beginner labs on securing AI.</span></div>
+    <div class="sc-top"><span class="sc-badge">Proposal: David to decide, with Lilly, by week 10 (w/c ${wc(10)})</span><span class="small-note">Not yet agreed. It only goes ahead if SudoCyber can offer beginner labs on securing AI.</span></div>
     <div><h2 id="sc-h">SudoCyber labs: how they could fit</h2><p class="small-note">Barnsley College has SudoRange licences. Three short solo labs would run inside Lilly's existing workshops, so no new hours. Each lab feeds a section learners already write; the marked write-up is the evidence, not the platform score.</p></div>
     <div class="tablewrap" style="padding:12px"><div class="sc-strip" role="img" aria-label="Labs in weeks 15, 16 and 17; optional security check in week 12">${strip}</div>
       <div class="cl-key"><span><i class="k-u15 solid"></i>SudoCyber lab</span><span><i class="k-u15"></i>Optional: security check of the build</span><span><i class="k-lead" style="width:22px;height:4px"></i>Report hand-in week</span></div></div>
@@ -1785,7 +1896,7 @@ function sudoSection(){
     <div><h3 style="margin-bottom:10px">Route to a decision</h3><div class="flow">
       <div class="node"><b>By 15 January</b><span>David asks SudoCyber what AI security labs they can offer, and what the licence covers</span></div><span class="to" aria-hidden="true">→</span>
       <div class="node"><b>February</b><span>Lilly tries one pilot lab</span></div><span class="to" aria-hidden="true">→</span>
-      <div class="node end"><b>Week 10, w/c ${wc(10)}</b><span>Lilly decides: in, extension only, or out</span></div><span class="to" aria-hidden="true">→</span>
+      <div class="node end"><b>Week 10, w/c ${wc(10)}</b><span>David decides with Lilly: in, extension only, or out</span></div><span class="to" aria-hidden="true">→</span>
       <div class="node"><b>Week 13, w/c ${wc(13)}</b><span>Written into the Launch brief and verified</span></div><span class="to" aria-hidden="true">→</span>
       <div class="node"><b>Weeks 15 to 17</b><span>Labs run in Lilly's workshops</span></div>
     </div></div>
@@ -1881,9 +1992,9 @@ function viewTeam(){
         <p class="small-note">None of it adds hours. The pitch and the Friday demos are short and not assessed. Only launch day needs real organising, and it doubles as evaluation evidence and recruitment.</p>`),
       fold("Each role in full", "What Jonathan, Lilly, Reece and David each do", `<div class="grid">
         <div class="panel stack" style="border-top:6px solid var(--appr)"><h3 class="p-appr">Jonathan, apprenticeship lecturer</h3><ul style="margin:0;padding-left:20px"><li>Introduces one duty in the first session of each week, 3 hours, using his own presentations</li><li>${introCount("intro")} weeks introduce a new duty, ${introCount("next")} take a duty to its next stage and ${introCount("tutorial")} are tutorials</li><li>Shares his slides at least a week ahead</li><li>Helps set up the duty evidence record. No HNC teaching or assessment</li></ul></div>
-        <div class="panel stack" style="border-top:6px solid var(--u15)"><h3 class="p-u15">Lilly, Unit 15 lecturer</h3><ul style="margin:0;padding-left:20px"><li>Teaches a 2.5-hour Unit 15 lesson every week and assesses the 9 Unit 15 Pass criteria</li><li>Runs 5 hours of project workshops every week, focusing on the tools and the build</li><li>Builds the Unit 15 lessons and workshop inputs, and writes ${amapCount("Lilly")} of the ${amapCount("Lilly") + amapCount("Reece")} report sections: the AI, tools and build sections</li><li>Prepares learners for the Azure exam in weeks 20 to 22</li></ul></div>
-        <div class="panel stack" style="border-top:6px solid var(--u2)"><h3 class="p-u2">Reece, Unit 2 lecturer</h3><ul style="margin:0;padding-left:20px"><li>Teaches a 2.5-hour Unit 2 lesson every week and assesses the 6 Unit 2 Pass criteria, including IP in weeks 15 to 18</li><li>Runs 5 hours of project workshops every week, focusing on the business case, value and report writing</li><li>Builds the Unit 2 lessons and workshop inputs, and writes ${amapCount("Reece")} of the ${amapCount("Lilly") + amapCount("Reece")} report sections: the business, process and people sections</li></ul></div>
-        <div class="panel stack" style="border-top:6px solid var(--line)"><h3>David, course leader</h3><ul style="margin:0;padding-left:20px"><li>Plans the course with Lilly and Reece, and supports them as they build it</li><li>Organises the week 4 pitch panel and launch day</li><li>Keeps the plan, this portal and the Decisions list up to date</li><li>Owns most of the Launch plan steps</li></ul></div>
+        <div class="panel stack" style="border-top:6px solid var(--u15)"><h3 class="p-u15">Lilly, Unit 15 lecturer</h3><ul style="margin:0;padding-left:20px"><li>Teaches a 2.5-hour Unit 15 lesson every week and assesses the 9 Unit 15 Pass criteria</li><li>Runs 5 hours of project workshops every week, focusing on the tools and the build</li><li>Builds the Unit 15 lessons and workshop inputs, and chooses the build tool</li><li>Checks and adjusts ${amapCount("Lilly")} of the ${amapCount("Lilly") + amapCount("Reece")} report sections in David's brief drafts: the AI, tools and build sections</li><li>Prepares learners for the Azure exam in weeks 20 to 22</li><li>Writes the Unit 15 quiz questions and reviews the evaluation findings with David</li></ul></div>
+        <div class="panel stack" style="border-top:6px solid var(--u2)"><h3 class="p-u2">Reece, Unit 2 lecturer</h3><ul style="margin:0;padding-left:20px"><li>Teaches a 2.5-hour Unit 2 lesson every week and assesses the 6 Unit 2 Pass criteria, including IP in weeks 15 to 18</li><li>Runs 5 hours of project workshops every week, focusing on the business case, value and report writing</li><li>Builds the Unit 2 lessons and workshop inputs, and writes the Unit 2 quiz questions</li><li>Checks and adjusts ${amapCount("Reece")} of the ${amapCount("Lilly") + amapCount("Reece")} report sections in David's brief drafts: the business, process and people sections</li></ul></div>
+        <div class="panel stack" style="border-top:6px solid var(--line)"><h3>David, course leader</h3><ul style="margin:0;padding-left:20px"><li>Plans the course with Lilly and Reece, and supports them as they build it</li><li>Organises the week 4 pitch panel and launch day</li><li>Keeps the plan, this portal and the Decisions list up to date</li><li>Drafts all four briefs, coordinates the evaluation, and handles IT requests, accounts and training</li><li>Owns most of the Launch plan steps</li></ul></div>
       </div><p class="small-note">Each HNC unit gets 2.5 hours a week for 24 weeks: 60 hours, Pearson's guided learning hours for a unit. In weeks 23 and 24 both run feedback, resubmission and catch-up workshops.</p>`),
       fold("What every introduction covers", "The same four things each week, so Lilly and Reece know what to build on", `<ol class="points">
         <li><p><b>What the duty is</b> and why it matters at work.</p></li>
@@ -1921,7 +2032,7 @@ function viewAssessment(){
   return `<div class="wrap">
     <section><span class="eyebrow">Assessment</span><h1>How learners are assessed</h1><p class="lede">Six reports. Each one counts for the apprenticeship duties and the HNC at the same time, so learners write one document, not two.</p></section>
     <section><h2>Six reports</h2>${r6}<p class="small-note" style="margin-top:10px">Each report has one lead duty (solid red tag) and a few supporting duties. Four briefs: one per block. Each report is an evidence pack: templates, tables, diagrams and screenshots, with short written answers.</p></section>
-    <section><h2>Who writes each brief</h2>${assessMap()}</section>
+    <section><h2>Who drafts and checks each brief</h2>${assessMap()}</section>
     <section><h2>How grading works</h2>
       <div class="ladder">
         <div class="step s1"><span class="gr">Pass</span><div class="need"><span>All P</span></div><p>The target for every learner.</p></div>
@@ -1956,7 +2067,7 @@ function viewAssessment(){
           <div class="part hdr"><b>Declaration</b><span>The learner signs to say the work is their own.</span></div>
         </div>
         <div class="stack">
-          <p class="note"><strong>One brief per block,</strong> written by Lilly and Reece with David's support, borrowing from Jonathan's materials where they help.</p>
+          <p class="note"><strong>One brief per block,</strong> drafted by David and checked by Lilly and Reece, borrowing from Jonathan's materials where they help.</p>
           <p class="note"><strong>Design and Launch briefs have two parts,</strong> one per report, each with its own hand-in date.</p>
           <p class="note"><strong>Supporting duties sit in the core section,</strong> so a learner aiming only for a Pass still covers all 15.</p>
         </div></div>`),
@@ -2042,7 +2153,7 @@ function viewMaterials(){
   const checks = [
     ["Learners are not employed apprentices","The assignments refer to the learner's job role. Launchpad learners use a process from their placement or the project bank, so the wording needs adjusting."],
     ["Report length (changed)","His Duty 1 assignment asks for a 1,500 to 2,000 word report, and his example reports run to 3,000 to 4,700 words. On the Launchpad each report is an evidence pack instead: templates, tables and diagrams with short written answers."],
-    ["Building the briefs","Lilly and Reece write each brief with David, borrowing his duty tasks where they help. His Duty 1 assignment is the starting point for the Discover brief, which is already drafted; see the Assessment page for what else in his pack is useful."],
+    ["Building the briefs","David drafts each brief, borrowing his duty tasks where they help, and Lilly and Reece check their sections. His Duty 1 assignment is the starting point for the Discover brief, which is already drafted; see the Assessment page for what else in his pack is useful."],
     ["Build approach","His case study is in Python. The plan assumes a low/no-code tool with a cloud AI service. Both fit Unit 15; see Decisions."],
     ["Submissions","Learners submit through Barnsley College systems, so contact details in his documents need updating."],
     ["Portfolio tracker","Organise it by the six reports. The standard lists no KSBs for Duty 15, so its row can be cleared."],
@@ -2084,7 +2195,7 @@ function viewEvaluation(){
   const E = (w,t) => ({w,t}), R = (w,t) => ({w,t,c:"rep"}), O = t => ({w:"↻",t,c:"loop"});
   const BOARD = [
     ["Reaction","reaction",[[],[O("Pulse check")],[E("W8","Form and observer"),O("Pulse check")],[O("Pulse check")],[O("Pulse check")],[E("W24","Form and observer")],[]]],
-    ["Learning","learning",[[E("W0","Question bank mapped to the Pass criteria")],[E("W1","Baseline quiz and attitude scale"),R("W4","Report 1")],[R("W7","Report 2"),R("W10","Report 3")],[R("W14","Report 4")],[R("W18","Report 5"),R("W22","Report 6")],[E("W23","End quiz and attitude scale")],[]]],
+    ["Learning","learning",[[E("W0","Question bank mapped to the Pass criteria"),E("W0","Baseline quiz at enrolment")],[E("W1","Attitude scale"),R("W4","Report 1")],[R("W7","Report 2"),R("W10","Report 3")],[R("W14","Report 4")],[R("W18","Report 5"),R("W22","Report 6")],[E("W23","End quiz and attitude scale")],[]]],
     ["Behaviour","behaviour",[[E("W0","Employer agreement and support checklist")],[E("W1","Baseline ratings"),O("Mentor log")],[O("Mentor log")],[E("W12","Midpoint ratings and checklist review")],[O("Mentor log")],[E("W24","End ratings")],[]]],
     ["Results","results",[[E("W0","Project and KPIs agreed")],[R("W4","KPI baseline in Report 1")],[],[E("W12","KPI check-in"),R("W14","Before and after results")],[],[E("W24","End values and employer statement")],[]]],
     ["Extra","extra",[[E("W0","Consent and applicant survey")],[],[],[],[],[E("W24","Success-case interviews and applicant survey")],[E("+3m","Career survey"),E("+6m","Career survey")]]]
@@ -2110,7 +2221,7 @@ function viewEvaluation(){
   ];
   const Q = {
     ok:[["What are the curriculum's learning outcomes?","The 15 Pass criteria and the KSBs of all 15 duties (see Mapping)."]],
-    sug:[["Who is the independent observer?","David, the course leader, who does not teach the group."],["Who owns the data and analysis?","Lilly as evaluation lead, with one spreadsheet keyed by learner ID."],["How much survey load is acceptable?","See the lighter options."]],
+    sug:[["Who is the independent observer?","Someone who does not teach the group, such as a member of the quality team."],["Who owns the data and analysis?","David coordinates, with one spreadsheet keyed by learner ID. Lilly reviews the findings with him at week 12 and the end."],["How much survey load is acceptable?","See the lighter options."]],
     op:[["Who chairs the week 0 meeting?",""],["Will employers commit in writing?","Ask as part of the placement agreement."],["What counts as a positive outcome?","For example a digital job, an apprenticeship or further study."],["How are quiz results linked to learners?","Assigned quiz nicknames are simplest."],["When does the career survey go out?","Suggested 3 and 6 months after week 24."],["Is an applicant comparison group feasible?","Decide after recruitment."],["Is there a later cohort to compare with?",""]]
   };
   const col = (k,t,items) => `<div class="col ${k}"><h3>${t}<span class="n">${items.length}</span></h3>${items.map(([a,b]) => `<div class="it"><b>${esc(a)}</b>${b?`<span>${esc(b)}</span>`:""}</div>`).join("")}</div>`;
@@ -2119,6 +2230,11 @@ function viewEvaluation(){
     <section><h2>Four levels</h2>
       <div class="levels">${levels.map(([n,name,ic,q,,w]) => `<div class="lvl"><div class="barcol"><b>${n}</b>${ICON[ic]}</div><div class="panel"><h3>${name}</h3><p class="q">${q}</p><span class="who">${w}</span></div></div>`).join("")}</div>
       <div class="arrowline">Harder to measure, and more dependent on placement employers</div>
+    </section>
+    <section><h2>Who does what</h2>
+      <p class="small-note" style="margin-bottom:10px">David coordinates the evaluation and carries the admin. Lilly is involved where her framework and subject knowledge matter most.</p>
+      <div class="tablewrap"><table><thead><tr><th>Level</th><th>What happens</th><th>When</th><th>Who</th></tr></thead><tbody>${EVAL_ROLES.map(r => `<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${r[3].replace(/Lilly/g, '<b class="p-u15">Lilly</b>').replace(/Reece/g, '<b class="p-u2">Reece</b>')}</td></tr>`).join("")}</tbody></table></div>
+      <p class="note" style="margin-top:12px"><strong>Lilly's part, about six hours across the course.</strong> Before 15 January: check the set-up matches her framework and write the Unit 15 quiz questions from the lessons she is already planning. During the course: launch the pulse check in her workshops every other week. At week 12 and the end of the course: review the findings with David and decide what to change.</p>
     </section>
     ${moreDetail([
       fold("How each level is measured", "The tools and timings for each level", `<div class="stack">${levels.map(([n,name,,q,d]) => `<p class="note"><strong>${n}. ${name}.</strong> ${d}</p>`).join("")}</div>`),
@@ -2192,7 +2308,7 @@ window.addEventListener("beforeprint", () => { const shut = [...document.querySe
 window.addEventListener("afterprint", () => { printOpened.forEach(d => d.open = false); printOpened = []; });
 
 /* ---------- ROUTER ---------- */
-const VIEWS = { home:viewHome, weeks:viewWeeks, mine:viewMine, team:viewTeam, assessment:viewAssessment, mapping:viewMapping, materials:viewMaterials, evaluation:viewEvaluation, readiness:viewReadiness, decisions:viewDecisions };
+const VIEWS = { home:viewHome, meeting:viewMeeting, weeks:viewWeeks, mine:viewMine, team:viewTeam, assessment:viewAssessment, mapping:viewMapping, materials:viewMaterials, evaluation:viewEvaluation, readiness:viewReadiness, decisions:viewDecisions };
 BLOCKS.forEach(b => VIEWS[b.id] = () => viewBlock(b));
 function renderNav(cur){
   document.getElementById("nav").innerHTML = NAV.map(n => n[0]==="sep" ? '<span class="sep" aria-hidden="true"></span>' :
