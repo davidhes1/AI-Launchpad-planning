@@ -736,7 +736,7 @@ table.covg th span { display: block; font-family: var(--body); font-weight: 400;
 .cg.lead { background: var(--line); color: var(--on-solid); border: 2px solid var(--line); }
 .cg.sup { border: 2px solid var(--line); color: var(--line); }
 
-/* launch plan stages */
+/* set-up checklist stages */
 .ph { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; position: relative; }
 .ph::before { content: ""; position: absolute; left: 8%; right: 8%; top: 16px; height: 6px; background: var(--rule); border-radius: 3px; }
 .ph-s { position: relative; display: grid; justify-items: center; text-align: center; gap: 3px; align-content: start; }
@@ -835,19 +835,110 @@ details.dq p { padding: 0 14px 12px 40px; font-size: 0.93rem; color: var(--muted
 .qlist { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
 .qlist > div { background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; padding: 12px 16px; display: grid; gap: 6px; align-content: start; }
 .qlist ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
+/* v3.3: search, open all, quick links, flash */
+.brand { flex-wrap: nowrap; align-items: center; }
+.brand strong { white-space: nowrap; }
+.brand span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.brand .search { margin-left: auto; position: relative; flex: 0 1 340px; min-width: 180px; }
+.brand .printbtn { flex: none; }
+@media (max-width: 900px) { .brand > span { display: none; } }
+@media (max-width: 760px) { .brand { flex-wrap: wrap; } .brand strong { margin-right: auto; } .brand .search { order: 3; flex-basis: 100%; margin-left: 0; } }
+.brand .search input { width: 100%; font: inherit; font-size: 0.92rem; padding: 6px 12px; border: 1.5px solid var(--rule); border-radius: 999px; background: var(--bg); color: var(--ink); }
+.brand .search input:focus { outline: 3px solid var(--line); outline-offset: 1px; background: var(--surface); }
+.qres { position: absolute; right: 0; top: calc(100% + 6px); width: min(620px, 92vw); max-height: 70vh; overflow: auto; background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,.18); z-index: 30; padding: 6px; }
+.qres a { display: grid; gap: 2px; padding: 8px 10px; border-radius: 8px; text-decoration: none; color: inherit; }
+.qres a:hover, .qres a.on { background: var(--bg); }
+.qres .qp { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--line); }
+.qres .qt { font-weight: 700; font-size: 0.95rem; }
+.qres .qs { font-size: 0.85rem; color: var(--muted); }
+.qres mark { background: var(--u15-soft); color: var(--ink); border-radius: 3px; padding: 0 2px; }
+.qres .qnone { padding: 10px; color: var(--muted); font-size: 0.92rem; }
+.brand .printbtn { margin-left: 0; }
+@keyframes flash { 0% { box-shadow: 0 0 0 4px var(--line); } 100% { box-shadow: 0 0 0 4px transparent; } }
+.flash { animation: flash 2.2s ease-out; border-radius: 10px; }
+.find { display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
+.find a { display: flex; gap: 10px; align-items: center; padding: 10px 14px; background: var(--surface); border: 1px solid var(--rule); border-left: 5px solid var(--line); border-radius: 10px; text-decoration: none; color: inherit; font-weight: 700; font-size: 0.95rem; }
+.find a:hover { border-color: var(--ink); border-left-color: var(--line); }
+.find a span { margin-left: auto; color: var(--line); }
+@media print { .search, #openall { display: none; } }
+/* v4.0: two-level navigation, report pages */
+.topnav a { font-size: 1rem; padding: 8px 14px; }
+.subnav { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 0 10px; border-top: 1px solid var(--rule); margin-top: 2px; }
+.subnav[hidden] { display: none; }
+@media (max-width: 760px) { .subnav { flex-wrap: nowrap; overflow-x: auto; } }
+.subnav a { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px; border: 1.5px solid var(--rule); background: var(--surface); color: var(--muted); font-weight: 700; font-size: 0.88rem; text-decoration: none; white-space: nowrap; }
+.subnav a:hover { color: var(--ink); border-color: var(--ink); }
+.subnav a[aria-current="page"] { background: var(--line); border-color: var(--line); color: var(--on-solid); }
+.subnav .num { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; border: 2px solid currentColor; font-size: 0.68rem; line-height: 1; }
+a.r6-s, a.fit-rep { text-decoration: none; color: inherit; }
+a.r6-s:hover b, a.fit-rep:hover b { text-decoration: underline; }
+a.fit-rep:hover { border-color: var(--ink); }
+.rlinks { display: grid; gap: 10px; }
+.rlinks a { display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: center; padding: 12px 16px; background: var(--surface); border: 1px solid var(--rule); border-left: 6px solid var(--line); border-radius: 12px; text-decoration: none; color: inherit; }
+.rlinks a:hover { border-color: var(--ink); border-left-color: var(--line); }
+.rlinks a span:not(.rnum) { display: grid; gap: 2px; }
+.rlinks small { color: var(--muted); font-size: 0.9rem; }
+.rlinks i { font-style: normal; color: var(--line); font-weight: 800; font-size: 1.2rem; }
+.rcard .golink { justify-self: start; }
+/* v4.1: personal home */
+.who-pick { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 12px; }
+.who-pick > span { font-weight: 700; font-size: 0.92rem; color: var(--muted); margin-right: 4px; }
+.who-pick button { font: inherit; font-weight: 700; font-size: 0.95rem; cursor: pointer; padding: 6px 16px; border-radius: 999px; border: 2px solid var(--rule); background: var(--surface); color: var(--ink); }
+.who-pick button:hover { border-color: var(--ink); }
+.who-pick button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--surface); }
+.who-first { background: var(--surface); border: 2px solid var(--line); border-radius: 14px; padding: 16px 20px; display: grid; gap: 6px; }
+.who-first h2 { margin: 0; }
+.dash { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); align-items: start; }
+.dash-card { background: var(--surface); border: 1px solid var(--rule); border-top: 5px solid var(--line); border-radius: 12px; padding: 14px 18px; display: grid; gap: 10px; align-content: start; }
+.dash-card h2 { font-size: 1.15rem; margin: 0; }
+.dash-card > a { font-weight: 700; color: var(--line); text-decoration: none; }
+.dash-card > a:hover { text-decoration: underline; }
+.jobs { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.jobs li { display: grid; gap: 2px; padding-bottom: 8px; border-bottom: 1px solid var(--rule); }
+.jobs li:last-child { border-bottom: 0; padding-bottom: 0; }
+.jobs li span { font-size: 0.88rem; color: var(--muted); }
+.wkcards { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+.wkcard { background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; padding: 14px 18px; display: grid; gap: 8px; align-content: start; }
+.wkcard .wkh { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.wkcard .wkh b { font-family: var(--display); font-size: 1.15rem; color: var(--line); }
+.wkcard .wkh span { color: var(--muted); font-size: 0.9rem; }
+.wkcard .row { display: grid; gap: 3px; padding-top: 8px; border-top: 1px solid var(--rule); }
+.wkcard .row .lab { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.myreps { display: grid; gap: 8px; }
+.myreps a { display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; padding: 10px 14px; border: 1px solid var(--rule); border-radius: 10px; text-decoration: none; color: inherit; background: var(--surface); }
+.myreps a:hover { border-color: var(--ink); }
+.myreps small { display: block; color: var(--muted); font-size: 0.86rem; }
+.myreps i { font-style: normal; color: var(--line); font-weight: 800; }
+/* v4.2: week pages, This week button */
+a.printbtn { text-decoration: none; display: inline-flex; align-items: center; }
+.brand #thisweek { background: var(--line); border-color: var(--line); color: var(--on-solid); flex: none; }
+.brand #thisweek:hover { filter: brightness(1.1); }
+td.wk a, .bs-h a, .cl-wk a, .wkcard .wkh a, .w3-wk a { color: inherit; text-decoration: none; }
+td.wk a:hover, .bs-h a:hover, .cl-wk a:hover, .wkcard .wkh a:hover, .w3-wk a:hover { text-decoration: underline; }
+.wk-strip { display: flex; flex-wrap: wrap; gap: 4px; }
+.wk-strip a { min-width: 30px; height: 30px; display: grid; place-items: center; border-radius: 8px; border: 1.5px solid var(--rule); background: var(--surface); color: var(--muted); font-weight: 700; font-size: 0.85rem; text-decoration: none; }
+.wk-strip a:hover { border-color: var(--ink); color: var(--ink); }
+.wk-strip a.now { border-color: var(--appr); color: var(--appr); }
+.wk-strip a[aria-current="page"] { background: var(--line); border-color: var(--line); color: var(--on-solid); }
+.sess { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); align-items: start; }
+.sess-c { background: var(--surface); border: 1px solid var(--rule); border-top: 6px solid var(--muted); border-radius: 12px; padding: 14px 16px; display: grid; gap: 8px; align-content: start; }
+.sess-c.appr { border-top-color: var(--appr); } .sess-c.u15 { border-top-color: var(--u15); } .sess-c.u2 { border-top-color: var(--u2); } .sess-c.proj { border-top-color: var(--line); }
+.sess-c h3 { margin: 0; font-size: 1.05rem; }
+.bh-n { display: inline-block; font-size: 0.78rem; font-weight: 700; color: var(--line); border: 1.5px dashed var(--line); border-radius: 8px; padding: 2px 9px; }
 </style>
 </head>
 <body>
 <button class="skip" type="button" id="skip">Skip to content</button>
 <header class="topbar">
   <div class="topbar-inner">
-    <div class="brand"><strong>AI Career Launchpad Level 4</strong><span>Barnsley College · staff planning portal · draft for discussion</span><button type="button" class="printbtn" onclick="window.print()">Print this page</button></div>
+    <div class="brand"><strong>AI Career Launchpad Level 4</strong><span>Barnsley College · staff planning portal · draft for discussion</span><div class="search" role="search"><input id="q" type="search" placeholder="Search, e.g. Merit, U15 P3, Lilly, Report 4" aria-label="Search the portal" autocomplete="off"><div id="qres" class="qres" hidden></div></div><a class="printbtn" id="thisweek" href="#week1">Week 1</a><button type="button" class="printbtn" id="openall">Open all</button><button type="button" class="printbtn" onclick="window.print()">Print</button></div>
     <nav id="nav" class="topnav" aria-label="Portal sections"></nav>
+    <nav id="subnav" class="subnav" aria-label="Pages in this section" hidden></nav>
   </div>
 </header>
 <main id="main" tabindex="-1"></main>
 <footer><div class="wrap">
-  <p>Draft proposal for the delivery team. Version 3.2, updated 1 December 2026. Nothing here is agreed until it appears under Decisions as agreed.</p>
+  <p>Draft proposal for the delivery team. Version 4.2, updated 1 December 2026. <a href="#changelog">Version history</a>. Nothing here is agreed until it appears under Decisions as agreed.</p>
   <p>Sources: Skills England ST1512 AI and Automation Practitioner (duties and KSBs as published in version 2.0; version 2.1 changed only the assessment plan); Pearson BTEC Higher Nationals in Digital Technologies for England specification, Issue 3, August 2026 (Units 2 and 15 are the same units in the 2021 version); Barnsley College 24-week duty planner; Jonathan's planner and materials (shared 19 November 2026); DSIT's requirement that all 15 duties are covered (November 2026); Microsoft Learn (Azure AI Fundamentals).</p>
 </div></footer>
 
@@ -1208,7 +1299,7 @@ const DECISIONS = {
   ["Unit 2 P6 (intellectual property)","No duty covers IP well. Plan 2 or 3 extra Unit 2 sessions in week 18.","assess"],
   ["How the build is done","Lilly recommends the tool, and David puts in the IT request and chases the accounts. The plan assumes a low/no-code tool with a cloud AI service. Jonathan's example project uses Python with AI code generation instead. Both fit the Unit 15 criteria: pick one, or offer Python as a stretch route. Choose before the Christmas break so IT can set up accounts, and Microsoft Foundry would double as Azure exam practice.","team"],
   ["Industry speakers and an industry day","Olivia (AI agents in practice, and tips on standing out in recruitment) is pencilled in for week 9, w/c 15 March, in Lilly's Unit 15 lesson on comparing tools. Decide whether to add an industry day with other experts, and when, before July.","team"],
-  ["Azure exam: week and set-up","Confirm the sitting: week 23 is suggested, with week 24 as a backup. Agree how the free exams are booked and whether learners sit them online or on site. The exam is AI-901: all questions, no live lab, but they are about building in Microsoft Foundry and reading simple Python. Decide whether the build uses Foundry (practice built in) or learners practise in Foundry in weeks 20 to 22, and how they get Azure access (see Assessment).","team"],
+  ["Azure exam: week and set-up","Confirm the sitting: week 23 is suggested, with week 24 as a backup. Agree how the free exams are booked and whether learners sit them online or on site. The exam is AI-901: all questions, no live lab, but they are about building in Microsoft Foundry and reading simple Python. Decide whether the build uses Foundry (practice built in) or learners practise in Foundry in weeks 20 to 22, and how they get Azure access (see Reports).","team"],
   ["The evaluation framework","Suggested: David coordinates the evaluation, using Lilly's Kirkpatrick framework, and carries the admin. Lilly checks the set-up, writes the Unit 15 quiz questions, launches the pulse check in her workshops every other week, and reviews the findings with David at week 12 and the end: about six hours across the course. Reece writes the Unit 2 quiz questions. Still to agree: who observes (someone who does not teach the group), and whether to take the lighter options. See Who does what on the Evaluation page.","team"],
   ["Placement projects","If every learner has a paid placement, the process they automate should come from it, so the Level 4 KPIs and the reports measure the same work. The project bank becomes a fallback.","team"],
   ["Pre-course work","Suggested: Cisco's Introduction to Modern AI (free, about 6 hours, with a badge) and a 30-minute \"spot a process\" note, sent with the offer letter. Optional: Microsoft Learn's Introduction to AI concepts or an AI Skills Hub course. Not assessed. It means Lilly's week 1 baseline quiz would measure learners after the pre-course work: either run the quiz at enrolment, or accept the higher starting point. See the Discover page.","team"],
@@ -1221,11 +1312,11 @@ const DECISIONS = {
 };
 
 /* [task, owner, when, status (done | doing | todo), note, Pearson requirement] */
-/* the launch plan: steps in the order they need doing. [step, owner, deadline, status (done | doing | todo), why, Pearson requirement] */
+/* the set-up checklist: steps in the order they need doing. [step, owner, deadline, status (done | doing | todo), why, Pearson requirement] */
 const READINESS = [
  { group:"Already done", when:"", items:[
   ["Draft the course plan","David","Done","done","This portal: all 15 duties, the six reports, one duty introduced each week, and dates from Monday 18 January 2027.",false],
-  ["Map who writes each report section","David","Done","done","Lilly 15 sections, Reece 13. See the Assessment page.",false],
+  ["Map who writes each report section","David","Done","done","Lilly 15 sections, Reece 13. See the Reports overview.",false],
   ["Draft the engagement plan","David","Done","done","Activities on each block page, from the day-one build to launch day.",false]
  ]},
  { group:"Now", when:"By Friday 4 December 2026", items:[
@@ -1233,7 +1324,7 @@ const READINESS = [
   ["Agree the plan with Jonathan","David","Done","done","Agreed 26 November: Jonathan delivers the weekly duty introductions as planned, one duty per session in project order.",false],
   ["Ask Jonathan which of his presentations exist, and for his portfolio tracker","David","By 4 December","todo","So his introductions line up with the briefs, and the duty evidence record can be built from his tracker. Nothing waits on it.",false],
   ["Ask DSIT what evidence they need for the 15 duties","David","Done","done","DSIT left it to us: the duties are evidenced through the HNC criteria, with short duty sections completing Duties 4, 6, 8, 9 and 10.",false],
-  ["Send DSIT a short note of the evidence approach","David","By 4 December","todo","The Mapping page has what it needs: where each duty is evidenced, and the five duties completed by their duty sections.",false],
+  ["Send DSIT a short note of the evidence approach","David","By 4 December","todo","The Duty coverage page has what it needs: where each duty is evidenced, and the five duties completed by their duty sections.",false],
   ["Confirm Barnsley College's Pearson approval covers the Higher Nationals in Digital Technologies","David, with the exams office","By 4 December","todo","The step with the longest lead time. Pearson has two versions: Digital Technologies for England (QN 603/7868/2, England only, the one this portal follows) and the 2021 version (QN 603/7166/3). Check which one the approval is for. Approval for HN Computing may not cover either; if it does not, apply straight away.",true],
   ["Decide who teaches Unit 2 and who teaches Unit 15","David","Done","done","Reece: Unit 2. Lilly: Unit 15.",false],
   ["Agree entry requirements and an initial skills check","David","Before interviews","todo","Pearson sets no formal entry requirements, but the college must make sure learners have a reasonable chance of success.",true]
@@ -1363,7 +1454,7 @@ function assessMap(){
     <div class="split" role="img" aria-label="Lilly writes ${L} of ${T} sections, Reece writes ${R}"><span class="s15" style="flex:${L}">Lilly checks ${L} sections</span><span class="s2" style="flex:${R}">Reece checks ${R} sections</span></div>
     <p class="small-note">David drafts every brief. Lilly checks and adjusts the AI, tools and build sections; Reece checks the business, process and people sections. David also sets the deadlines and books internal verification. Jonathan's pack is there to borrow from, but nothing waits on it.</p>
     <div class="flow">${BRIEFS.map(([b, r, when, st], i) => `<div class="node${i === 3 ? " end" : ""}"><b>${b} brief</b><span>${r}</span><span>${when}</span><span><span class="bstat ${st}">${st === "draft" ? "First draft written" : "To write"}</span></span></div>${i < 3 ? '<span class="to" aria-hidden="true">→</span>' : ""}`).join("")}</div>
-    ${glance}</div>`;
+    </div>`;
 }
 function assessMapDetail(){
   return `<ol class="points"><li><p><b>Agree what learners produce</b> for each section: David, Lilly and Reece, using this map.</p></li><li><p><b>David drafts the tasks,</b> tables and worked examples, borrowing from Jonathan's pack where it helps.</p></li><li><p><b>Lilly and Reece check</b> and adjust the sections for their own units.</p></li><li><p><b>Share the draft with Jonathan,</b> so his introductions line up with it.</p></li><li><p><b>Internal verification,</b> then issue.</p></li></ol>
@@ -1381,7 +1472,7 @@ const MEETING = {
     ["25 min","Six decisions to settle today","About four minutes each, with a suggested answer to react to.","go:m-dec","Below"],
     ["10 min","What we need from Danny and Gill","Help with the things only they can unblock. Their sign-off on the whole plan comes later.","go:m-asks","Below"],
     ["5 min","Anything you can't live with?","Round the table, by name.","go:m-q","Below"],
-    ["5 min","Actions and next steps","Who does what by when, from the Before the Christmas break list.","#readiness","Launch plan"]
+    ["5 min","Actions and next steps","Who does what by when, from the Before the Christmas break list.","#readiness","Set-up checklist"]
   ],
   decisions: [
     ["Build tool and cloud AI service","Lilly recommends","A low/no-code tool with a cloud AI service, with Python as a stretch route for confident learners. If it is Microsoft Foundry, the build doubles as Azure exam practice.","IT needs the request before Christmas, so accounts work for the day-one build on 18 January.",""],
@@ -1447,9 +1538,127 @@ const EVAL_ROLES = [
   ["Review","What the findings show, and what to change","Week 12 and the end of the course","David and Lilly"]
 ];
 
+/* v3.3: quick links on the home page: [question, link] */
+const FIND = [
+  ["Merit and Distinction, report by report", "#assessment/md"],
+  ["Each report in full", "#report1"],
+  ["What happens each week", "#weeks"],
+  ["Who drafts and checks each brief", "#assessment/who-briefs"],
+  ["What still needs deciding", "#decisions"],
+  ["Everything to do before we start", "#readiness"],
+  ["Jonathan's sessions, week by week", "#team/f-jonathan-s-sessions-week-by-week"],
+  ["The evaluation: who does what", "#evaluation/eval-who"],
+  ["Pre-course work", "#discover/precourse"],
+  ["The Azure exam", "#azure"]
+];
+/* Merit and Distinction by report, built from each report's extras */
+function mdTable(){
+  const g = (s, k) => s.extras.filter(c => c.split(" ")[1][0] === k);
+  const units = [["u15","Unit 15"],["u2","Unit 2"]];
+  const where = (u, k) => STEPS.filter(s => s.extras.some(c => CRIT[c].u === u && c.split(" ")[1][0] === k)).map(s => s.n);
+  return `<div class="tablewrap"><table><thead><tr><th>Report</th><th>Due</th><th>Merit</th><th>Distinction</th><th>Extra tasks</th></tr></thead><tbody>${STEPS.map(s => `<tr><td><b>${esc(repName(s))}</b></td><td>Week ${s.checkpoint.week}</td><td><div class="chips">${g(s,"M").map(c => chip(c,true,false)).join("")}</div></td><td><div class="chips">${g(s,"D").map(c => chip(c,true,false)).join("")}</div></td><td>${s.extras.map(c => `<span class="small-note"><b>${c}:</b> ${esc(s.extraTasks[c])}</span>`).join("<br>")}</td></tr>`).join("")}</tbody></table></div>
+    <p class="note" style="margin-top:12px"><strong>Optional, but every learner is encouraged to attempt them.</strong> A Merit or Distinction for a unit needs every criterion at that grade, so learners attempt the tasks in each report: ${units.map(([u, n]) => `${n} Merit in Reports ${listAnd(where(u,"M").map(String))}, ${n} Distinction in Reports ${listAnd(where(u,"D").map(String))}`).join("; ")}. They must attempt them first time, because a resubmission is capped at Pass.</p>`;
+}
+function viewChangelog(){
+  return `<div class="wrap"><section><span class="eyebrow">Version history</span><h1>What changed, and when</h1><p class="lede">Every update to the portal, newest first.</p>
+      <div class="folds" style="margin-top:14px">${fold("Version 4.1", "1 December 2026", `<ul class="newlist">
+        <li><b>A home page for each person:</b> choose Lilly, Reece, Jonathan or David to see your next jobs, your next two weeks, decisions waiting on you and the reports you check. It remembers who you are on this computer.</li>
+        <li><b>Planning record:</b> Duty coverage, Jonathan's materials and the Version history now sit in their own part of the menu, so the day-to-day pages are shorter.</li>
+        <li><b>My full plan</b> (was My weeks) sits under Home; Team and hours sits under Running the course.</li>
+        <li><b>Hover over any code,</b> such as U15 P3 or Duty 7, to see what it means.</li>
+        <li><b>Shorter pages:</b> the home page and the Reports overview have been cut down.</li></ul>`)}${fold("Version 4.0", "1 December 2026", `<ul class="newlist">
+        <li><b>A simpler menu in five parts:</b> Home, Weeks, Reports, People and Running the course. Each part has its own row of tabs underneath.</li>
+        <li><b>A page for each report:</b> what goes in it, who checks each section, the Pass criteria and what learners produce, the Merit and Distinction tasks, the duties, the brief and when it is taught.</li>
+        <li><b>Block pages are now under Weeks</b> and focus on teaching. The criteria and duties moved to the report pages, so nothing appears twice.</li>
+        <li><b>The Azure exam</b> has its own page under Reports.</li>
+        <li><b>Search, Open all and Where do I find…?</b> from version 3.3 are still here.</li></ul>`)}${fold("Version 3.3", "1 December 2026", `<ul class="newlist">
+        <li><b>Search</b> at the top of every page: type a word, a criterion code or a name to find every place it appears.</li>
+        <li><b>Where do I find…?</b> on this page: links straight to the things people look for most.</li>
+        <li><b>Merit and Distinction, report by report,</b> in one table on the Reports overview.</li>
+        <li><b>Open all</b> at the top opens every closed section on a page.</li>
+        <li><b>Clearer names:</b> Set-up checklist (was Launch plan), Duty coverage (was Mapping) and Jonathan's materials (was Materials).</li>
+        <li><b>Older updates</b> have moved to the <a href="#changelog">Version history</a>.</li></ul>`)}${fold("Version 3.2", "1 December 2026", `<ul class="newlist">
+        <li><b>Less on Lilly and Reece:</b> David now drafts all four briefs, and Lilly and Reece check and adjust the sections for their own units. See the Reports overview.</li>
+        <li><b>Merit and Distinction:</b> still optional, but every learner is encouraged to attempt them, and the briefs scaffold them like the Pass tasks. See Decisions.</li>
+        <li><b>The evaluation:</b> David coordinates it and carries the admin. Lilly checks the set-up, writes the Unit 15 quiz questions, launches the pulse check every other week and reviews the findings with David at week 12 and the end. See Who does what on the Evaluation page.</li>
+        <li><b>David handles the set-up:</b> the IT request and accounts for the build tool, getting the course tool ready for day one, staff training, the "break your own bot" prompt list and the SudoCyber decision. Lilly still chooses the build tool.</li>
+        <li><b>Set-up checklist, Decisions and Team and hours</b> updated to match.</li></ul>`)}${fold("Version 3.1", "30 November 2026", `<ul class="newlist">
+        <li><b>Team meeting page</b> for Tuesday 1 December at 4.15: the agenda, what is already agreed, six decisions with suggested answers, what we need from Danny and Gill, and questions for each person. Outcomes get recorded there afterwards.</li>
+        <li><b>Decisions:</b> two new open decisions with suggested answers, the rules on AI use in assessed work and who records the duty evidence.</li>
+        <li><b>Set-up checklist:</b> the team meeting step is in progress.</li></ul>`)}${fold("Version 3.0", "27 November 2026", `<ul class="newlist">
+        <li><b>Newer HNC specification:</b> the portal now follows Pearson's Digital Technologies for England specification (Issue 3, August 2026). Units 2 and 15 are the same units, with the same Pass, Merit and Distinction criteria, so nothing in the plan changes.</li>
+        <li><b>Unit 15 wording:</b> P3, P4, P6, M2 and M3 now match the new specification word for word. The changes are tiny, such as "tools used for" and "performance of".</li>
+        <li><b>Unit 2 learning outcome titles</b> have new opening verbs (LO1 and LO2 Explain, LO3 Discuss, LO4 Evaluate). The criteria are unchanged; briefs that quote the outcome titles need the new wording.</li>
+        <li><b>Set-up checklist:</b> the Pearson approval and registration steps now say which version to check for.</li></ul>`)}${fold("Version 2.9", "27 November 2026", `<ul class="newlist">
+        <li><b>SudoCyber labs:</b> a new open decision for Lilly. Barnsley College has SudoRange licences, and three short AI security labs could feed the risk assessment and upkeep plan in Report 5. Lilly decides by week 10, once SudoCyber has said what they can offer. The mapping diagram is on the <a href="#launch">Launch page</a>.</li>
+        <li><b>Set-up checklist:</b> two new steps. David asks SudoCyber what they can offer by 15 January; Lilly decides by week 10 (w/c 22 March).</li></ul>`)}${fold("Version 2.8", "26 November 2026", `<ul class="newlist">
+        <li><b>Shorter hand-ins:</b> each report is now an evidence pack of templates, tables, diagrams and screenshots, with short written answers instead of 1,500 to 2,000 words. See Decisions.</li>
+        <li><b>Discover brief improved:</b> checked against the specification's Essential Content for Unit 2 and Unit 15, with a return on investment, funding routes, milestones and Netflix as the Task 3 case study.</li>
+        <li><b>Decisions:</b> report length and how the build is done are no longer listed as decisions for Jonathan. Lilly and Reece decide the hand-ins, and Lilly recommends the build tool.</li></ul>`)}${fold("Version 2.7", "26 November 2026", `<ul class="newlist">
+        <li><b>Jonathan has agreed to deliver</b> the weekly duty introductions as planned. The Set-up checklist step is ticked off and the order of the introductions moves to agreed on Decisions.</li>
+        <li><b>Making it engaging:</b> activities on each block page, from the day-one build to the launch day showcase, each with a lead and what it counts towards. The five principles and the weekly routines are on Team and hours.</li>
+        <li><b>Who writes each brief:</b> on the Reports overview. Lilly writes ${amapCount("Lilly")} report sections and Reece ${amapCount("Reece")}, with deadlines for all four briefs. Jonathan's pack is optional source material.</li>
+        <li><b>Pre-course work</b> on the Discover page: Cisco's Introduction to Modern AI and a short spot-a-process note.</li>
+        <li><b>Discover brief:</b> a first draft is written, so the Set-up checklist step is in progress.</li>
+        <li><b>Week by week and My weeks</b> show the activities, and who leads each one.</li>
+        <li><b>Decisions:</b> who plans the course and writes the briefs is agreed; pre-course work and the engagement activities are open.</li></ul>`)}${fold("Version 2.6", "24 November 2026", `<ul class="newlist">
+        <li><b>My weeks:</b> pick Jonathan, Lilly, Reece or David to see only their sessions, steps and deadlines.</li>
+        <li><b>This week:</b> a countdown to the start now; once the course runs, the current week is highlighted everywhere.</li>
+        <li><b>Azure exam:</b> what it involves (questions only, no live lab) and what learners need to practise.</li>
+        <li><b>Print this page</b> prints every section, including the closed ones.</li>
+        <li><b>What happens next</b> on this page: the current launch stage and the next three steps.</li>
+        <li><b>Azure AI Fundamentals</b> on the Reports overview: why it is in the plan and how it maps to Unit 15.</li>
+        <li><b>Olivia's industry session</b> pencilled in for week 9, to confirm.</li>
+        <li><b>Lilly and Reece both teach every week:</b> a 2.5-hour lesson on their own unit and 5 hours of project workshops each. The same timetable all year.</li>
+        <li><b>Project time runs as workshops:</b> a short taught input, a set task, then a quick check.</li>
+        <li><b>Reece teaches Unit 2 and Lilly teaches Unit 15.</b></li>
+        <li><b>The duties are evidenced through the HNC criteria.</b> DSIT left the evidence to us; see Mapping.</li>
+        <li><b>Simpler pages.</b> Each page opens with a diagram; the detail is in closed sections like this one.</li>
+        <li><b>Optional Azure AI Fundamentals exam</b> in week 23, with week 24 as a backup. Free through a deal with Microsoft.</li>
+        <li><b>All 15 duties are covered,</b> as DSIT requires.</li>
+        <li><b>Jonathan introduces one duty each week;</b> Lilly and Reece build the course around it.</li>
+        <li><b>Set-up checklist and Week by week pages</b> with dates: week 1 starts Monday 18 January 2027.</li></ul>`)}</div></section></div>`;
+}
+
+/* v4.2: a page for each teaching week */
+const dueWeeks = t => { const m = String(t).match(/weeks? (\d+)(?: to (\d+))?/i); if (!m) return []; let a = +m[1], z = +(m[2] || m[1]); if (/^before/i.test(t)) { a = z = Math.max(1, a - 1); } return Array.from({length: z - a + 1}, (_, i) => a + i); };
+function viewWeek(w){
+  const it = introOf(w), wk = WEEKS[w], s = stepOfWeek(w), b = s.block, row = s.weekly.find(x => x[0] === w) || [], hand = s.checkpoint.week === w;
+  const notes = [];
+  if (hand) notes.push(`<span class="handin">Report ${s.n} handed in this week</span>`);
+  if (wk.exam) notes.push(`<span class="exam">${esc(wk.exam)}</span>`);
+  if (wk.industry) notes.push(`<span class="ind">Industry guest: ${esc(wk.industry)}</span>`);
+  holsIn(w).forEach(h => notes.push(`<span class="bh-n">Bank holiday: ${esc(fmtDay(h[0]))}</span>`));
+  breakAfter(w).forEach(br => notes.push(`<span class="bh-n">No teaching next week: ${esc(br[1])}</span>`));
+  const lesson = k => { const x = wk[k]; return `${x.crit.length ? `<div class="chips">${x.crit.map(c => chip(c)).join("")}</div>` : ""}<p>${esc(x.t)}</p>`; };
+  const sd = row[3] || [], acts = ENGAGE.filter(e => e[1].includes(w));
+  const jobs = READINESS.flatMap(g => g.items).filter(i => i[3] !== "done" && dueWeeks(i[2]).includes(w));
+  const strip = `<nav class="wk-strip" aria-label="All weeks">${Array.from({length: 24}, (_, i) => i + 1).map(n => `<a href="#week${n}"${n === w ? ' aria-current="page"' : ""}${isNow(n) ? ' class="now" title="This week"' : ""}>${n}</a>`).join("")}</nav>`;
+  return `<div class="wrap">
+    <section class="phase-hero">
+      ${strip}
+      <span class="eyebrow">Week ${w} of 24 · ${w <= 22 ? `<a href="#${b.id}">${b.name} block</a> · <a href="#report${s.n}">${esc(repName(s))}</a>` : "Feedback weeks"}</span>
+      <h1>Week ${w}${isNow(w) ? " " + NOWTAG : ""}</h1>
+      <p class="lede" style="margin-top:0">${esc(spanDates(w, w))}.${row[1] ? " " + esc(capFirst(row[1])) + "." : ""}</p>
+      ${notes.length ? `<div class="chips">${notes.join("")}</div>` : ""}
+    </section>
+    <section><h2>The week, step by step</h2><div class="sess">
+      <article class="sess-c appr"><span class="eyebrow">1 · Jonathan · 3 hours</span><h3>${it[1].length ? (it[2] === "next" ? "Next stage: " : "Introduces: ") + it[1].map(n => esc(dutyTitle(n))).join(", ") : "Tutorial and evidence check"}</h3>${it[1].length ? `<div class="chips">${it[1].map(n => tagOf(n, s)).join("")}</div>` : ""}<p>${esc(capFirst(it[3]))}</p><p class="small-note">Uses: ${esc(it[4])}</p></article>
+      <article class="sess-c u15"><span class="eyebrow">2 · Lilly · Unit 15 lesson · 2.5 hours</span>${lesson("u15")}</article>
+      <article class="sess-c u2"><span class="eyebrow">2 · Reece · Unit 2 lesson · 2.5 hours</span>${lesson("u2")}</article>
+      <article class="sess-c proj"><span class="eyebrow">3 · Project workshops · Lilly and Reece, 5 hours each</span><h3>${esc(wk.proj)}</h3>${sd.length ? `<div class="chips">${sd.map(n => tagOf(n, s)).join("")}</div><p class="small-note">Supporting duty work this week</p>` : ""}</article>
+    </div></section>
+    ${acts.length ? `<section><h2>Activities this week</h2><div class="eng-grid">${acts.map(engCard).join("")}</div></section>` : ""}
+    ${w <= 22 ? `<section><h2>The report learners are working on</h2><div class="rlinks"><a href="#report${s.n}"><span class="rnum">${s.n}</span><span><b>${esc(repName(s))}</b><small>${hand ? "Handed in this week" : `Hand in week ${s.checkpoint.week}, w/c ${wc(s.checkpoint.week)}`}: ${esc(s.checkpoint.title)}</small></span><i aria-hidden="true">→</i></a></div></section>` : `<section><h2>Feedback and resubmissions</h2><p>After the final hand-in at week 22, these weeks are for marking, internal verification and the one resubmission Pearson allows. A resubmission is capped at Pass.</p></section>`}
+    ${jobs.length ? `<section><h2>Set-up jobs due</h2><ol class="jobs">${jobs.map(i => `<li><b>${esc(i[0])}</b><span>${esc(i[1])} · ${esc(i[2])}</span></li>`).join("")}</ol></section>` : ""}
+    <nav class="pager" aria-label="Weeks">${w > 1 ? `<a href="#week${w - 1}">← Week ${w - 1}</a>` : `<a href="#weeks">← All 24 weeks</a>`}${w < 24 ? `<a href="#week${w + 1}">Week ${w + 1} →</a>` : `<a href="#weeks">All 24 weeks →</a>`}</nav>
+  </div>`;
+}
+
 /* ---------- HELPERS ---------- */
 const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
-const chip = (code, opt=false, label=true) => { const c = CRIT[code]; return `<span class="chip ${c.u}${opt?" opt":""}"><b>${code}</b>${label?" "+esc(c.s):""}</span>`; };
+const escA = t => esc(t).replace(/"/g, "&quot;");
+const chip = (code, opt=false, label=true) => { const c = CRIT[code]; return `<span class="chip ${c.u}${opt?" opt":""}" title="${code}: ${escA(c.t)}"><b>${code}</b>${label?" "+esc(c.s):""}</span>`; };
 const who = k => `<span class="${WHO[k].cls}">${WHO[k].name}</span>`;
 const L = {u15:"c-u15", u2:"c-u2"};
 const seg = (cls, text, n) => `<span class="seg ${cls}" style="flex:${n}"><span class="full">${text}</span><span class="short">${n}h</span></span>`;
@@ -1505,7 +1714,7 @@ const NOWTAG = `<span class="nowtag">This week</span>`;
 const spanDates = (a, z) => { const b = wkDay(a), e = wkDay(z, 4); return `${b.getUTCDate()} ${MONTH[b.getUTCMonth()]} to ${e.getUTCDate()} ${MONTH[e.getUTCMonth()]} ${e.getUTCFullYear()}`; };
 const weekSpan = w => { const [a,z] = String(w).split("-").map(Number); return [a, z || a]; };
 /* a tag for a report section: a duty number (solid for the report's lead duty) or an HNC criterion code */
-const tagOf = (t, s) => typeof t === "number" ? `<span class="chip dt${s && dutyOf(s).num === t ? " lead" : ""}"><b>Duty ${t}</b></span>` : chip(t, false, false);
+const tagOf = (t, s) => typeof t === "number" ? `<span class="chip dt${s && dutyOf(s).num === t ? " lead" : ""}" title="Duty ${t}: ${escA(dutyTitle(t))}"><b>Duty ${t}</b></span>` : chip(t, false, false);
 
 /* the whole course on one diagram: every duty, the weeks it is taught, grouped by the report it goes in */
 function timeline(){
@@ -1553,7 +1762,7 @@ function weekRow(w){
   const part = u => `<div class="hn2 ${u}"><span class="who-s">${WHO[u].name}, 2.5h</span>${wk[u].crit.length ? `<div class="chips">${wk[u].crit.map(c => chip(c,false,false)).join("")}</div>` : ""}<p>${esc(wk[u].t)}</p></div>`;
   const hnc = `<div class="c3 c-hnc" data-l="2. HNC lessons">${part("u15")}${part("u2")}</div>`;
   const proj = `<div class="c3 c-proj" data-l="3. Project workshops"><p>${esc(wk.proj)}</p>${sd.length ? `<div class="chips">${sd.map(n => tagOf(n, s)).join("")}</div>` : ""}${hand ? `<span class="handin">Report ${s.n} handed in</span>` : ""}${wk.exam ? `<span class="exam">${esc(wk.exam)}</span>` : ""}${wk.industry ? `<span class="ind">Industry guest: ${esc(wk.industry)}</span>` : ""}</div>`;
-  return `<div class="w3${hand ? " hand" : ""}${isNow(w) ? " now" : ""}"><div class="w3-wk"><b>Week ${w}</b>${isNow(w) ? NOWTAG : ""}<span class="wc">w/c ${wc(w)}</span><span>${w <= 22 ? esc(repName(s)) : "Feedback weeks"}</span>${holsIn(w).map(h => `<span class="bh">Bank holiday: ${esc(fmtDay(h[0]))}</span>`).join("")}</div>${intro}${hnc}${proj}</div>`;
+  return `<div class="w3${hand ? " hand" : ""}${isNow(w) ? " now" : ""}"><div class="w3-wk"><a href="#week${w}"><b>Week ${w}</b></a>${isNow(w) ? NOWTAG : ""}<span class="wc">w/c ${wc(w)}</span><span>${w <= 22 ? esc(repName(s)) : "Feedback weeks"}</span>${holsIn(w).map(h => `<span class="bh">Bank holiday: ${esc(fmtDay(h[0]))}</span>`).join("")}</div>${intro}${hnc}${proj}</div>`;
 }
 const breakRow = b => `<div class="w3 brk"><div class="w3-wk"><b>No teaching</b><span class="wc">w/c ${new Date(b[0]).getUTCDate()} ${MON[new Date(b[0]).getUTCMonth()]}</span></div><div class="brk-c">${esc(b[1])}: no teaching this week. Teaching week numbers carry on afterwards.</div></div>`;
 /* rows for a run of weeks, with any week off shown between them */
@@ -1603,7 +1812,8 @@ const readinessCounts = () => {
 
 /* ---------- GLANCE LAYER: diagrams first, detail in closed sections ---------- */
 /* a closed section: a title and a short hint; the detail shows when it is opened */
-const fold = (title, hint, body, open = false) => `<details class="fold"${open ? " open" : ""}><summary><span class="fold-t">${title}</span>${hint ? `<span class="fold-h">${hint}</span>` : ""}<span class="fold-i" aria-hidden="true"></span></summary><div class="fold-b">${body}</div></details>`;
+const slug = t => "f-" + String(t).replace(/<[^>]+>/g, "").toLowerCase().replace(/&[a-z]+;/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const fold = (title, hint, body, open = false) => `<details class="fold" id="${slug(title)}"${open ? " open" : ""}><summary><span class="fold-t">${title}</span>${hint ? `<span class="fold-h">${hint}</span>` : ""}<span class="fold-i" aria-hidden="true"></span></summary><div class="fold-b">${body}</div></details>`;
 const moreDetail = (items, title = "More detail") => `<section><h2 class="more-h">${title}</h2><div class="folds">${items.filter(Boolean).join("")}</div></section>`;
 const dutyTitle = n => leadStep(n) ? dutyOf(leadStep(n)).title : SUPPORT[n].title;
 const lastDay = () => { const e = wkDay(24, 4); return `${e.getUTCDate()} ${MONTH[e.getUTCMonth()]} ${e.getUTCFullYear()}`; };
@@ -1641,7 +1851,7 @@ const fitDiagram = () => `<div class="fit">
   </div>
   <span class="fit-arrow" aria-hidden="true">→</span>
   <div class="fit-col"><span class="fit-lab">They hand in</span>
-    <div class="fit-reps">${STEPS.map(s => `<div class="fit-rep"><i>${s.n}</i><b>${esc(s.name)}</b><small>week ${s.checkpoint.week}</small></div>`).join("")}</div>
+    <div class="fit-reps">${STEPS.map(s => `<a class="fit-rep" href="#report${s.n}"><i>${s.n}</i><b>${esc(s.name)}</b><small>week ${s.checkpoint.week}</small></a>`).join("")}</div>
   </div>
   <span class="fit-arrow" aria-hidden="true">→</span>
   <div class="fit-col"><span class="fit-lab">Each report counts for</span>
@@ -1660,7 +1870,7 @@ function courseLine(){
   const g = []; slots.forEach((s, i) => { if (!s.w) return; const m = wkDay(s.w).getUTCMonth(); if (g.length && g[g.length-1].m === m && g[g.length-1].z === i) g[g.length-1].z = i + 1; else g.push({m, a:i + 1, z:i + 1}); });
   const months = g.map(x => `<span class="cl-mon" style="grid-column:${x.a}/${x.z + 1}">${MON[x.m]}</span>`).join("");
   const bands = BLOCKS.map(b => { const [a, z] = weekSpan(b.weeks), end = b.id === "launch" ? 22 : z; return `<a class="cl-band" href="#${b.id}" style="grid-column:${col(a)}/${col(end) + 1}">${b.name}</a>`; }).join("") + `<span class="cl-band fb" style="grid-column:${col(23)}/${col(24) + 1}">Feedback</span>`;
-  const weeks = slots.map((s, i) => s.w ? `<span class="cl-wk${isNow(s.w) ? " now" : ""}" style="grid-column:${i + 1}"${isNow(s.w) ? ' title="This week"' : ""}>${s.w}</span>` : `<span class="cl-off" style="grid-column:${i + 1}" title="${esc(s.brk[1])}, ${offDate(s.brk)}: no teaching">${offLabel(s.brk)}</span>`).join("");
+  const weeks = slots.map((s, i) => s.w ? `<span class="cl-wk${isNow(s.w) ? " now" : ""}" style="grid-column:${i + 1}"${isNow(s.w) ? ' title="This week"' : ""}><a href="#week${s.w}">${s.w}</a></span>` : `<span class="cl-off" style="grid-column:${i + 1}" title="${esc(s.brk[1])}, ${offDate(s.brk)}: no teaching">${offLabel(s.brk)}</span>`).join("");
   const marks = STEPS.map(s => `<span class="cl-rep" style="grid-column:${col(s.checkpoint.week)}" title="${esc(repName(s))}, handed in week ${s.checkpoint.week}">${s.n}</span>`).join("") + `<span class="cl-exam" style="grid-column:${col(23)}/${col(24) + 1}" title="Optional Azure AI Fundamentals exam: week 23, with week 24 as a backup">Azure exam</span>` + `<span class="cl-ind" style="grid-column:${col(9)}" title="${esc(WEEKS[9].industry)}">Guest</span>`;
   return `<div class="tablewrap cl-wrap"><div class="cline" style="grid-template-columns:${cols}">
     <span class="cl-rl" style="grid-row:3">Week</span>${months}${bands}${weeks}${marks}</div></div>
@@ -1678,7 +1888,7 @@ function blockStrip(list){
     const c = i + 2;
     if (sl.brk) { h += `<span class="bs-off" style="grid-row:1/6;grid-column:${c}" title="${esc(sl.brk[1])}, ${offDate(sl.brk)}: no teaching">${sl.brk[1]}</span>`; return; }
     const w = sl.w, it = introOf(w), wk = WEEKS[w], s = stepOfWeek(w), hand = s.checkpoint.week === w;
-    h += `<span class="bs-h${isNow(w) ? " now" : ""}" ${at(1,c)}><b>Week ${w}</b><span>${isNow(w) ? "This week" : wc(w)}</span></span>`;
+    h += `<span class="bs-h${isNow(w) ? " now" : ""}" ${at(1,c)}><a href="#week${w}"><b>Week ${w}</b></a><span>${isNow(w) ? "This week" : wc(w)}</span></span>`;
     h += `<span class="bs-c ap" ${at(2,c)}>${it[1].length ? it[1].map(n => `<span title="${esc(introText(it))}">${tagOf(n, s)}</span><span class="bs-t">${esc(dutyTitle(n))}${it[2] === "next" ? ", next stage" : ""}</span>`).join("") : `<span class="bs-t">Tutorial and evidence check</span>`}</span>`;
     h += `<span class="bs-c" ${at(3,c)}>${unitCell(wk, "u15")}</span><span class="bs-c" ${at(4,c)}>${unitCell(wk, "u2")}</span>`;
     h += `<span class="bs-c" ${at(5,c)}>${hand ? `<span class="bs-hand" title="${esc(repName(s))} handed in">${s.n}</span>` : w === 23 ? `<small class="bs-ex">Azure exam</small>` : wk.industry ? `<small class="bs-ind" title="${esc(wk.industry)}">Industry guest</small>` : ""}</span>`;
@@ -1688,13 +1898,16 @@ function blockStrip(list){
 }
 
 /* ---------- VIEWS ---------- */
-const NAV = [
- ["home","Start here"],["meeting","Team meeting"],["weeks","Week by week"],["mine","My weeks"],
- ["sep"],
- ...BLOCKS.map(b => [b.id, b.name, b.n]),
- ["sep"],
- ["team","Team and hours"],["assessment","Assessment"],["mapping","Mapping"],["materials","Materials"],["evaluation","Evaluation"],["readiness","Launch plan"],["decisions","Decisions"]
+const GROUPS = [
+ {label:"Home", pages:[["home","Home"],["mine","My full plan"]]},
+ {label:"Weeks", pages:[["weeks","All 24 weeks"], ...BLOCKS.map(b => [b.id, b.name, b.n])]},
+ {label:"Reports", pages:[["assessment","Overview"], ...STEPS.map(s => ["report" + s.n, s.name, s.n]), ["azure","Azure exam"]]},
+ {label:"Running the course", pages:[["readiness","Set-up checklist"],["decisions","Decisions"],["team","Team and hours"],["evaluation","Evaluation"],["meeting","Team meeting"]]},
+ {label:"Planning record", pages:[["mapping","Duty coverage"],["materials","Jonathan's materials"],["changelog","Version history"]]}
 ];
+const NAV = GROUPS.flatMap(g => g.pages);
+const groupOf = id => /^week\d+$/.test(id) ? GROUPS[1] : (GROUPS.find(g => g.pages.some(p => p[0] === id)) || GROUPS[0]);
+const pageLabel = id => { if (/^week\d+$/.test(id)) return "Week " + id.slice(4); const p = NAV.find(x => x[0] === id); if (!p) return ""; if (/^report\d/.test(id)) return `Report ${p[2]}: ${p[1]}`; if (BLOCKS.some(b => b.id === id)) return `${p[1]} block`; if (id === "assessment") return "Reports"; return p[1]; };
 
 /* where the course is today */
 function nowChip(){
@@ -1711,7 +1924,7 @@ function nextUp(){
   const todo = READINESS.slice(cur).flatMap(x => x.items.filter(i => i[3] !== "done")).slice(0, 3);
   return `<div class="next"><div class="next-h"><span class="eyebrow">What happens next</span><b>${esc(g.group)}</b><span>${esc(g.when)}</span><span>${r.done} of ${r.total} launch steps done</span></div>
     <ol class="next-l">${todo.map(i => `<li><b>${esc(i[0])}</b><span>${esc(i[1])} · ${esc(i[2])}</span></li>`).join("")}</ol>
-    <a class="next-a" href="#readiness">See the full launch plan</a></div>`;
+    <a class="next-a" href="#readiness">See the full set-up checklist</a></div>`;
 }
 /* ---------- MY WEEKS: one person's plan ---------- */
 const PEOPLE = {
@@ -1720,27 +1933,28 @@ const PEOPLE = {
   reece: {name:"Reece", role:"Unit 2 lecturer", cls:"p-u2", hours:"7.5 hours every week: a 2.5-hour Unit 2 lesson and 5 hours of project workshops", match:/reece/i, unit:"u2", focus:"the business case, value and report writing"},
   lead: {name:"David", role:"Course leader", cls:"", hours:"Not timetabled: drafts the briefs, coordinates the evaluation, keeps the plan and runs the launch steps", match:/david/i}
 };
-let MINE = (() => { try { const k = localStorage.getItem("launchpadPerson"); return PEOPLE[k] ? k : "jonathan"; } catch (e) { return "jonathan"; } })();
+let MINE = (() => { try { const k = localStorage.getItem("launchpadPerson"); return PEOPLE[k] ? k : null; } catch (e) { return null; } })();
 function viewMine(){
-  const P = PEOPLE[MINE];
-  const picker = `<div class="filt" role="group" aria-label="Show the plan for">${Object.entries(PEOPLE).map(([k,p]) => `<button type="button" data-person="${k}" aria-pressed="${k === MINE}">${p.name}</button>`).join("")}</div>`;
+  const KEY = MINE || "lead";
+  const P = PEOPLE[KEY];
+  const picker = `<div class="filt" role="group" aria-label="Show the plan for">${Object.entries(PEOPLE).map(([k,p]) => `<button type="button" data-person="${k}" aria-pressed="${k === KEY}">${p.name}</button>`).join("")}</div>`;
   const ST = {doing:"In progress", todo:"To do"};
-  const steps = READINESS.flatMap(g => g.items.filter(i => i[3] !== "done" && (P.match.test(i[1]) || (MINE !== "lead" && P.match.test(i[0])))).map(i => [g, i]));
+  const steps = READINESS.flatMap(g => g.items.filter(i => i[3] !== "done" && (P.match.test(i[1]) || (KEY !== "lead" && P.match.test(i[0])))).map(i => [g, i]));
   const stepList = steps.length ? `<ol class="mine-steps">${steps.map(([g, i]) => `<li><b>${esc(i[0])}</b><span>${esc(i[2])}${i[1] && !/^(Jonathan|Lilly|Reece|David)$/i.test(i[1]) ? ` · ${esc(i[1])}` : ""} · ${ST[i[3]]}</span></li>`).join("")}</ol>` : `<p class="small-note">None at the moment.</p>`;
-  const decs = MINE === "lead" ? DECISIONS.open : DECISIONS.open.filter(d => (MINE === "jonathan" && d[2] === "appr") || P.match.test(d[0] + " " + d[1]));
+  const decs = KEY === "lead" ? DECISIONS.open : DECISIONS.open.filter(d => (KEY === "jonathan" && d[2] === "appr") || P.match.test(d[0] + " " + d[1]));
   const decList = decs.length ? `<ul class="mine-dec">${decs.map(d => `<li>${esc(d[0])}</li>`).join("")}</ul><a href="#decisions">See them on Decisions</a>` : `<p class="small-note">None at the moment.</p>`;
   const also = w => { const wk = WEEKS[w], s = stepOfWeek(w), out = [];
     if (s.checkpoint.week === w) out.push(`<span class="handin">Report ${s.n} due</span>`);
     if (wk.exam && w === 23) out.push(`<span class="exam">Azure exam</span>`); else if (wk.exam) out.push(`<span class="exam">Exam backup</span>`);
-    if (wk.industry) out.push(`<span class="ind">${MINE === "lilly" ? "Olivia's session uses your lesson (to confirm)" : "Industry guest (to confirm)"}</span>`);
+    if (wk.industry) out.push(`<span class="ind">${KEY === "lilly" ? "Olivia's session uses your lesson (to confirm)" : "Industry guest (to confirm)"}</span>`);
     engIn(w).filter(e => P.match.test(e[6])).forEach(e => out.push(`<span class="engt" title="${esc(e[4])}">You lead: ${esc(e[3])}</span>`));
     holsIn(w).forEach(h => out.push(`<span class="small-note">Bank holiday: ${esc(fmtDay(h[0]))}</span>`));
     return `<div class="stack" style="gap:4px">${out.join("")}</div>`; };
-  const wkCell = w => `<td class="wk"><b>${w}</b><span>${wc(w)}</span>${isNow(w) ? NOWTAG : ""}</td>`;
+  const wkCell = w => `<td class="wk"><a href="#week${w}"><b>${w}</b></a><span>${wc(w)}</span>${isNow(w) ? NOWTAG : ""}</td>`;
   const off = b => `<tr class="off"><td colspan="5">${offDate(b)}: ${esc(b[1])}, no teaching</td></tr>`;
   const rowsFor = fn => Array.from({length:24}, (_, i) => i + 1).map(w => fn(w) + breakAfter(w).map(off).join("")).join("");
   let table;
-  if (MINE === "jonathan") {
+  if (KEY === "jonathan") {
     table = `<thead><tr><th>Week</th><th>Session</th><th>Duty and what you cover</th><th>Your materials</th><th>Also this week</th></tr></thead><tbody>${rowsFor(w => { const it = introOf(w), s = stepOfWeek(w);
       return `<tr${isNow(w) ? ' class="now"' : ""}>${wkCell(w)}<td><span class="kind k-${it[2]}">${KIND_LABEL[it[2]]}</span></td><td>${it[1].length ? `<div class="chips">${it[1].map(n => tagOf(n, s)).join("")}</div>` : ""}<span class="dt-t">${esc(capFirst(it[3]))}</span></td><td><span class="dt-t">${esc(it[4])}</span></td><td>${also(w)}</td></tr>`; })}</tbody>`;
   } else if (P.unit) {
@@ -1750,88 +1964,47 @@ function viewMine(){
     const key = Array.from({length:24}, (_, i) => i + 1).filter(w => stepOfWeek(w).checkpoint.week === w || WEEKS[w].exam || WEEKS[w].industry || holsIn(w).length || engIn(w).some(e => /david/i.test(e[6])));
     table = `<thead><tr><th>Week</th><th>What happens</th></tr></thead><tbody>${key.map(w => `<tr${isNow(w) ? ' class="now"' : ""}>${wkCell(w)}<td>${also(w)}</td></tr>`).join("")}<tr class="off"><td colspan="2">Weeks off: Easter (w/c 29 March) and the training week (w/c 28 June)</td></tr></tbody>`;
   }
-  const stats = MINE === "jonathan" ? [[introCount("intro"), "new duties introduced"], [introCount("next"), "duties taken to their next stage"], [introCount("tutorial"), "tutorials with evidence checks"]]
+  const stats = KEY === "jonathan" ? [[introCount("intro"), "new duties introduced"], [introCount("next"), "duties taken to their next stage"], [introCount("tutorial"), "tutorials with evidence checks"]]
     : P.unit === "u15" ? [[9, "Unit 15 Pass criteria to teach and assess"], [3, "weeks of Azure exam preparation (20 to 22)"], ["180h", "over the 24 weeks"]]
     : P.unit === "u2" ? [[6, "Unit 2 Pass criteria to teach and assess"], [4, "weeks on IP (15 to 18)"], ["180h", "over the 24 weeks"]]
     : [[steps.length, "launch steps still to do"], [DECISIONS.open.length, "open decisions"], [6, "report hand-ins to organise"]];
   return `<div class="wrap">
-    <section><span class="eyebrow">My weeks</span><h1>One person's plan</h1><p class="lede">Choose a person to see only their sessions, steps and deadlines.</p>${picker}</section>
+    <section><span class="eyebrow">My full plan</span><h1>One person's full plan</h1><p class="lede">Choose a person to see only their sessions, steps and deadlines.</p>${picker}</section>
     <section class="mine-card"><div><b class="${P.cls}">${P.name}</b><span>${P.role}</span></div><p>${P.hours}${P.focus ? `. Workshop focus: ${P.focus}` : ""}.</p>
       <div class="stats">${stats.map(([n, t]) => `<div class="stat"><b>${n}</b><span>${t}</span></div>`).join("")}</div></section>
     <div class="grid"><section class="panel stack"><h2>Your launch steps</h2>${stepList}</section><section class="panel stack"><h2>Decisions involving you</h2>${decList}</section></div>
-    <section><h2>${MINE === "lead" ? "Key weeks" : "Your 24 weeks"}</h2><div class="tablewrap"><table class="wkt mine">${table}</table></div></section>
+    <section><h2>${KEY === "lead" ? "Key weeks" : "Your 24 weeks"}</h2><div class="tablewrap"><table class="wkt mine">${table}</table></div></section>
   </div>`;
 }
-document.addEventListener("click", e => { const b = e.target.closest("[data-person]"); if (!b) return; MINE = b.dataset.person; try { localStorage.setItem("launchpadPerson", MINE); } catch (err) {} document.getElementById("main").innerHTML = viewMine(); });
+document.addEventListener("click", e => { const b = e.target.closest("[data-person]"); if (!b) return; MINE = b.dataset.person || null; try { if (MINE) localStorage.setItem("launchpadPerson", MINE); else localStorage.removeItem("launchpadPerson"); } catch (err) {} route(); });
+/* v4.1: the weeks to show on the home page: this week and next, or the first two */
+const homeWeeks = () => NOW.state === "week" ? [NOW.w, NOW.w + 1].filter(w => w <= 24) : NOW.state === "off" ? [NOW.next, NOW.next + 1].filter(w => w && w <= 24) : NOW.state === "before" ? [1, 2] : [];
+function weekCard(w, key){
+  const P = PEOPLE[key], it = introOf(w), wk = WEEKS[w], s = stepOfWeek(w), rows = [];
+  const row = (lab, html) => rows.push(`<div class="row"><span class="lab">${lab}</span><div>${html}</div></div>`);
+  if (key === "jonathan") row("Your session", `${it[1].length ? `<div class="chips">${it[1].map(n => tagOf(n, s)).join("")}</div>` : ""}<p>${esc(capFirst(it[3]))}</p><p class="small-note">${esc(it[4])}</p>`);
+  if (P.unit) { const u = wk[P.unit]; row(`Your ${P.unit === "u15" ? "Unit 15" : "Unit 2"} lesson`, `${u.crit.length ? `<div class="chips">${u.crit.map(c => chip(c, false, false)).join("")}</div>` : ""}<p>${esc(u.t)}</p>`); row("Workshops", `<p>${esc(wk.proj)}</p>`); row("Jonathan introduces", `<p>${it[1].length ? it[1].map(n => esc(dutyTitle(n))).join(", ") : "Tutorial and evidence check"}</p>`); }
+  if (key === "lead") { row("Jonathan introduces", `<p>${it[1].length ? it[1].map(n => esc(dutyTitle(n))).join(", ") : "Tutorial and evidence check"}</p>`); row("Learners work on", `<p>${esc(wk.proj)}</p>`); }
+  const extra = [];
+  if (s.checkpoint.week === w) extra.push(`<span class="handin">Report ${s.n} due</span>`);
+  if (wk.exam && w === 23) extra.push(`<span class="exam">Azure exam</span>`);
+  if (wk.industry) extra.push(`<span class="ind">Industry guest (to confirm)</span>`);
+  engIn(w).filter(e => P.match.test(e[6])).forEach(e => extra.push(`<span class="engt">You lead: ${esc(e[3])}</span>`));
+  holsIn(w).forEach(h => extra.push(`<span class="small-note">Bank holiday: ${esc(fmtDay(h[0]))}</span>`));
+  if (extra.length) row("Also", `<div class="chips">${extra.join("")}</div>`);
+  return `<div class="wkcard"><div class="wkh"><a href="#week${w}"><b>Week ${w}</b></a><span>w/c ${wc(w)}${isNow(w) ? " · this week" : ""} · ${w <= 22 ? `${esc(repName(s))}` : "Feedback weeks"}</span></div>${rows.join("")}</div>`;
+}
 function viewHome(){
-  const r = readinessCounts();
-  const pages = [
-    ["#weeks","Week by week","Every week on one page"],
-    ["#meeting","Team meeting","Agenda and decisions for 1 December"],
-    ["#mine","My weeks","One person's sessions and deadlines"],
-    ["#discover","The four blocks","One page per block"],
-    ["#team","Team and hours","Who does what"],
-    ["#assessment","Assessment","The six reports and who writes them"],
-    ["#mapping","Mapping","Where each duty is covered"],
-    ["#materials","Materials","Jonathan's teaching pack"],
-    ["#evaluation","Evaluation","How we know it works"],
-    ["#readiness","Launch plan",`${r.done} of ${r.total} steps done`],
-    ["#decisions","Decisions",`${DECISIONS.agreed.length} agreed, ${DECISIONS.open.length} to decide`]
-  ];
-  return `<div class="wrap">
-    <section>
-      <span class="eyebrow">Start here</span>
-      <h1>The AI Career Launchpad plan</h1>
-      <p class="lede">A 24-week Level 4 course at Barnsley College, 18 January to 16 July 2027. Learners do one real AI project, and it counts towards two qualifications.</p>
-      ${nowChip()} <a class="nowchip" href="#meeting">Team meeting: Tuesday 1 December, 4.15</a>
-      <a class="nowchip pre" href="#launch" style="margin-left:8px;border-color:var(--u15)">New: SudoCyber labs proposal for Lilly, on the Launch page</a>
-      <div class="folds" style="margin-top:14px">${fold("What's new in version 3.2", "Updated 1 December 2026", `<ul class="newlist">
-        <li><b>Less on Lilly and Reece:</b> David now drafts all four briefs, and Lilly and Reece check and adjust the sections for their own units. See the Assessment page.</li>
-        <li><b>Merit and Distinction:</b> still optional, but every learner is encouraged to attempt them, and the briefs scaffold them like the Pass tasks. See Decisions.</li>
-        <li><b>The evaluation:</b> David coordinates it and carries the admin. Lilly checks the set-up, writes the Unit 15 quiz questions, launches the pulse check every other week and reviews the findings with David at week 12 and the end. See Who does what on the Evaluation page.</li>
-        <li><b>David handles the set-up:</b> the IT request and accounts for the build tool, getting the course tool ready for day one, staff training, the "break your own bot" prompt list and the SudoCyber decision. Lilly still chooses the build tool.</li>
-        <li><b>Launch plan, Decisions and Team and hours</b> updated to match.</li></ul>`)}${fold("Version 3.1", "30 November 2026", `<ul class="newlist">
-        <li><b>Team meeting page</b> for Tuesday 1 December at 4.15: the agenda, what is already agreed, six decisions with suggested answers, what we need from Danny and Gill, and questions for each person. Outcomes get recorded there afterwards.</li>
-        <li><b>Decisions:</b> two new open decisions with suggested answers, the rules on AI use in assessed work and who records the duty evidence.</li>
-        <li><b>Launch plan:</b> the team meeting step is in progress.</li></ul>`)}${fold("Version 3.0", "27 November 2026", `<ul class="newlist">
-        <li><b>Newer HNC specification:</b> the portal now follows Pearson's Digital Technologies for England specification (Issue 3, August 2026). Units 2 and 15 are the same units, with the same Pass, Merit and Distinction criteria, so nothing in the plan changes.</li>
-        <li><b>Unit 15 wording:</b> P3, P4, P6, M2 and M3 now match the new specification word for word. The changes are tiny, such as "tools used for" and "performance of".</li>
-        <li><b>Unit 2 learning outcome titles</b> have new opening verbs (LO1 and LO2 Explain, LO3 Discuss, LO4 Evaluate). The criteria are unchanged; briefs that quote the outcome titles need the new wording.</li>
-        <li><b>Launch plan:</b> the Pearson approval and registration steps now say which version to check for.</li></ul>`)}${fold("Version 2.9", "27 November 2026", `<ul class="newlist">
-        <li><b>SudoCyber labs:</b> a new open decision for Lilly. Barnsley College has SudoRange licences, and three short AI security labs could feed the risk assessment and upkeep plan in Report 5. Lilly decides by week 10, once SudoCyber has said what they can offer. The mapping diagram is on the <a href="#launch">Launch page</a>.</li>
-        <li><b>Launch plan:</b> two new steps. David asks SudoCyber what they can offer by 15 January; Lilly decides by week 10 (w/c 22 March).</li></ul>`)}${fold("Version 2.8", "26 November 2026", `<ul class="newlist">
-        <li><b>Shorter hand-ins:</b> each report is now an evidence pack of templates, tables, diagrams and screenshots, with short written answers instead of 1,500 to 2,000 words. See Decisions.</li>
-        <li><b>Discover brief improved:</b> checked against the specification's Essential Content for Unit 2 and Unit 15, with a return on investment, funding routes, milestones and Netflix as the Task 3 case study.</li>
-        <li><b>Decisions:</b> report length and how the build is done are no longer listed as decisions for Jonathan. Lilly and Reece decide the hand-ins, and Lilly recommends the build tool.</li></ul>`)}${fold("Version 2.7", "26 November 2026", `<ul class="newlist">
-        <li><b>Jonathan has agreed to deliver</b> the weekly duty introductions as planned. The Launch plan step is ticked off and the order of the introductions moves to agreed on Decisions.</li>
-        <li><b>Making it engaging:</b> activities on each block page, from the day-one build to the launch day showcase, each with a lead and what it counts towards. The five principles and the weekly routines are on Team and hours.</li>
-        <li><b>Who writes each brief:</b> on the Assessment page. Lilly writes ${amapCount("Lilly")} report sections and Reece ${amapCount("Reece")}, with deadlines for all four briefs. Jonathan's pack is optional source material.</li>
-        <li><b>Pre-course work</b> on the Discover page: Cisco's Introduction to Modern AI and a short spot-a-process note.</li>
-        <li><b>Discover brief:</b> a first draft is written, so the Launch plan step is in progress.</li>
-        <li><b>Week by week and My weeks</b> show the activities, and who leads each one.</li>
-        <li><b>Decisions:</b> who plans the course and writes the briefs is agreed; pre-course work and the engagement activities are open.</li></ul>`)}${fold("Version 2.6", "24 November 2026", `<ul class="newlist">
-        <li><b>My weeks:</b> pick Jonathan, Lilly, Reece or David to see only their sessions, steps and deadlines.</li>
-        <li><b>This week:</b> a countdown to the start now; once the course runs, the current week is highlighted everywhere.</li>
-        <li><b>Azure exam:</b> what it involves (questions only, no live lab) and what learners need to practise.</li>
-        <li><b>Print this page</b> prints every section, including the closed ones.</li>
-        <li><b>What happens next</b> on this page: the current launch stage and the next three steps.</li>
-        <li><b>Azure AI Fundamentals</b> on the Assessment page: why it is in the plan and how it maps to Unit 15.</li>
-        <li><b>Olivia's industry session</b> pencilled in for week 9, to confirm.</li>
-        <li><b>Lilly and Reece both teach every week:</b> a 2.5-hour lesson on their own unit and 5 hours of project workshops each. The same timetable all year.</li>
-        <li><b>Project time runs as workshops:</b> a short taught input, a set task, then a quick check.</li>
-        <li><b>Reece teaches Unit 2 and Lilly teaches Unit 15.</b></li>
-        <li><b>The duties are evidenced through the HNC criteria.</b> DSIT left the evidence to us; see Mapping.</li>
-        <li><b>Simpler pages.</b> Each page opens with a diagram; the detail is in closed sections like this one.</li>
-        <li><b>Optional Azure AI Fundamentals exam</b> in week 23, with week 24 as a backup. Free through a deal with Microsoft.</li>
-        <li><b>All 15 duties are covered,</b> as DSIT requires.</li>
-        <li><b>Jonathan introduces one duty each week;</b> Lilly and Reece build the course around it.</li>
-        <li><b>Launch plan and Week by week pages</b> with dates: week 1 starts Monday 18 January 2027.</li></ul>`)}</div>
-    </section>
-    <section>${nextUp()}</section>
-    <section><h2>How it fits together</h2>${fitDiagram()}</section>
-    <section><h2>The 24 weeks</h2>${courseLine()}</section>
-    <section><h2>Every week</h2>${weekBar()}<p class="small-note" style="margin-top:8px">Three days a week, about 18 hours. <a href="#weeks">See every week</a></p></section>
-    ${moreDetail([fold("Key terms", "Duty, KSB, criteria codes and the other words used here", `<dl class="terms">
+  const key = MINE, P = key ? PEOPLE[key] : null;
+  const picker = `<div class="who-pick" role="group" aria-label="Show the home page for"><span>${key ? "Showing the home page for" : "I am"}</span>${Object.entries(PEOPLE).map(([k, p]) => `<button type="button" data-person="${k}" aria-pressed="${k === key}">${p.name}</button>`).join("")}${key ? `<button type="button" data-person="">Everyone</button>` : ""}</div>`;
+  const about = moreDetail([
+    fold("What's new in version 4.2", "Updated 1 December 2026", `<ul class="newlist">
+        <li><b>A page for each week,</b> with Jonathan's introduction, both lessons, the workshop task, any activities, the report learners are working on, and any set-up jobs due. Click any week number anywhere to open it.</li>
+        <li><b>A week button in the top bar.</b> It shows Week 1 until the course starts, then This week.</li>
+        <li><b>Decisions:</b> the open decisions come first; the agreed ones are in one closed list at the bottom.</li>
+        <li><b>Shorter pages:</b> the SudoCyber proposal is in a closed section on the Launch page, and the Reports overview has lost a duplicate table.</li></ul> <p><a href="#changelog">Version history</a></p>`),
+    fold("About the course", "How it fits together, and the same week every week", `${fitDiagram()}<h3>Every week</h3>${weekBar()}<p class="small-note">Three days a week, about 18 hours.</p>`),
+    fold("Key terms", "Duty, KSB, criteria codes and the other words used here", `<dl class="terms">
       <dt>Duty</dt><dd>One of the 15 tasks in the AI and Automation Practitioner apprenticeship standard (ST1512). DSIT, a key funding partner, requires all 15 to be covered.</dd>
       <dt>Lead duty</dt><dd>One of six main duties, each with its own report. ${tagOf(1, STEPS[0])}</dd>
       <dt>Supporting duty</dt><dd>One of the other nine: a short section of a lead duty's report. ${tagOf(15)}</dd>
@@ -1840,11 +2013,40 @@ function viewHome(){
       <dt>Merit and Distinction</dt><dd>Optional extra tasks that every learner is encouraged to attempt, shown with a dashed outline. ${chip("U2 M1",true,false)}</dd>
       <dt>Block</dt><dd>One of the four stages of the project: Discover, Design, Build and Launch.</dd>
       <dt>Brief and report</dt><dd>A brief is the assignment learners are given, one per block. A report is what they hand in, six in all: an evidence pack of templates, tables, diagrams and screenshots, with only a little writing.</dd>
-    </dl>`)])}
-    <section><h2>Find your way</h2><div class="tiles">${pages.map(([h,t,d]) => `<a href="${h}"><b>${t}</b><span>${d}</span></a>`).join("")}</div></section>
+    </dl>`)
+  ], "About the plan");
+  const find = `<section><h2>Where do I find…?</h2><div class="find">${FIND.map(([t, h]) => `<a href="${h}">${t}<span aria-hidden="true">→</span></a>`).join("")}</div></section>`;
+  const weeks24 = `<section><h2>The 24 weeks</h2>${courseLine()}</section>`;
+  if (!P) return `<div class="wrap">
+    <section><span class="eyebrow">Home</span><h1>The AI Career Launchpad plan</h1><p class="lede">A 24-week Level 4 course at Barnsley College, 18 January to 16 July 2027. Learners do one real AI project, and it counts towards two qualifications.</p>
+      ${nowChip()} <a class="nowchip" href="#meeting">Team meeting: Tuesday 1 December, 4.15</a></section>
+    <section class="who-first"><h2>Who are you?</h2><p class="small-note">Choose your name to see your own jobs, your next two weeks and the reports you check. This computer will remember it.</p>${picker}</section>
+    <section>${nextUp()}</section>
+    ${find}
+    ${weeks24}
+    ${about}
+  </div>`;
+  const ST = {doing:"In progress", todo:"To do"};
+  const jobsAll = READINESS.flatMap(g => g.items.filter(i => i[3] !== "done" && (P.match.test(i[1]) || (key !== "lead" && P.match.test(i[0])))));
+  const jobs = jobsAll.slice(0, 5);
+  const decs = key === "lead" ? DECISIONS.open : DECISIONS.open.filter(d => (key === "jonathan" && d[2] === "appr") || P.match.test(d[0] + " " + d[1]));
+  const wks = homeWeeks();
+  const mine = key === "lilly" || key === "reece" ? STEPS.map(s => [s, AMAP[s.id].filter(r => r[3] === (key === "lilly" ? "Lilly" : "Reece")).length]).filter(x => x[1]) : key === "lead" ? STEPS.map(s => [s, 0]) : [];
+  const repList = mine.length ? `<div class="myreps">${mine.map(([s, n]) => { const br = BRIEF_OF(s); return `<a href="#report${s.n}"><span class="rnum">${s.n}</span><span><b>${esc(repName(s))}</b><small>${key === "lead" ? `${br[0]} brief: ${br[3] === "draft" ? "first draft written" : "to write"}` : `You check ${n} section${n > 1 ? "s" : ""}`} · hand in week ${s.checkpoint.week}</small></span><i aria-hidden="true">→</i></a>`; }).join("")}</div>` : "";
+  return `<div class="wrap">
+    <section><span class="eyebrow">Home · ${esc(P.role)}</span><h1>Hello ${esc(P.name)}</h1><p class="lede">${esc(P.hours)}.</p>
+      ${nowChip()} <a class="nowchip" href="#meeting">Team meeting: Tuesday 1 December, 4.15</a>${picker}</section>
+    <div class="dash">
+      <section class="dash-card"><h2>Your next jobs</h2>${jobs.length ? `<ol class="jobs">${jobs.map(i => `<li><b>${esc(i[0])}</b><span>${esc(i[2])} · ${ST[i[3]]}${!new RegExp("^" + P.name + "$", "i").test(i[1]) ? ` · ${esc(i[1])}` : ""}</span></li>`).join("")}</ol>` : `<p class="small-note">Nothing at the moment.</p>`}<a href="#mine">${jobsAll.length > 5 ? `All ${jobsAll.length} of your jobs` : "Your full plan"} →</a></section>
+      <section class="dash-card"><h2>Decisions waiting on you</h2>${decs.length ? `<ul class="jobs">${decs.slice(0, 6).map(d => `<li><b>${esc(d[0])}</b></li>`).join("")}</ul>` : `<p class="small-note">None at the moment.</p>`}<a href="#decisions">${decs.length > 6 ? `All ${decs.length} on Decisions` : "Decisions"} →</a></section>
+    </div>
+    ${wks.length ? `<section><h2>${NOW.state === "week" ? "This week and next" : "Your first two weeks"}</h2><div class="wkcards">${wks.map(w => weekCard(w, key)).join("")}</div><p class="small-note" style="margin-top:8px"><a href="#mine">Your full plan, all 24 weeks</a></p></section>` : ""}
+    ${repList ? `<section><h2>${key === "lead" ? "The six reports and their briefs" : "The reports you check"}</h2>${repList}</section>` : key === "jonathan" ? `<section><h2>Your sessions</h2><div class="myreps"><a href="#team/f-jonathan-s-sessions-week-by-week"><span class="rnum">24</span><span><b>Your sessions, week by week</b><small>One duty each Monday, in project order</small></span><i aria-hidden="true">→</i></a><a href="#materials"><span class="rnum">✓</span><span><b>How your materials are used</b><small>Which presentations each report draws on</small></span><i aria-hidden="true">→</i></a></div></section>` : ""}
+    ${find}
+    ${weeks24}
+    ${about}
   </div>`;
 }
-
 function viewWeeks(){
   const groups = BLOCKS.map(b => { const [a,z] = weekSpan(b.weeks); const end = b.id === "launch" ? 22 : z;
     return [`Block ${b.n}: ${b.name}`, `weeks ${a}-${end}`, Array.from({length: end - a + 1}, (_,i) => a + i), b.id]; }).concat([["Feedback", "weeks 23-24", [23,24], null]]);
@@ -1854,7 +2056,7 @@ function viewWeeks(){
     const un = u => wk[u].crit.length ? `<div class="chips">${wk[u].crit.map(c => chip(c)).join("")}</div>` : `<span class="dt-t">${esc(wk[u].s || wk[u].t)}</span>`;
     const hi = hand ? `<span class="handin">Report ${s.n}</span>` : wk.exam && w === 23 ? `<span class="exam">Azure exam</span>` : wk.exam ? `<span class="exam">Exam backup</span>` : wk.industry ? `<span class="ind" title="${esc(wk.industry)}">Industry guest</span>` : "";
     const eg = engIn(w).map(e => `<span class="engt" title="${esc(e[4])}">${esc(e[3])}${e[1].length === 2 && e[1][0] + 1 === e[1][1] && e[3] === "Discovery role-play" ? " (week 5 or 6)" : ""}</span>`).join("");
-    return `<tr${isNow(w) ? ' class="now"' : ""}><td class="wk"><b>${w}</b><span>${wc(w)}</span>${isNow(w) ? NOWTAG : ""}${holsIn(w).length ? `<span class="bh">bank holiday</span>` : ""}</td><td>${ap}</td><td>${un("u15")}</td><td>${un("u2")}</td><td>${hi}${hi && eg ? "<br>" : ""}${eg}</td></tr>`;
+    return `<tr${isNow(w) ? ' class="now"' : ""}><td class="wk"><a href="#week${w}"><b>${w}</b></a><span>${wc(w)}</span>${isNow(w) ? NOWTAG : ""}${holsIn(w).length ? `<span class="bh">bank holiday</span>` : ""}</td><td>${ap}</td><td>${un("u15")}</td><td>${un("u2")}</td><td>${hi}${hi && eg ? "<br>" : ""}${eg}</td></tr>`;
   };
   const off = b => `<tr class="off"><td colspan="5">${offDate(b)}: ${esc(b[1])}, no teaching</td></tr>`;
   const body = groups.map(([t, wks, list, id]) => `<tr class="grp"><td colspan="5">${id ? `<a href="#${id}">${t}</a>` : t} <span>${wks}</span></td></tr>` + list.map(w => row(w) + (w < 24 ? breakAfter(w).map(off).join("") : "")).join("")).join("");
@@ -1866,7 +2068,7 @@ function viewWeeks(){
     ${moreDetail([
       ...groups.map(([t, wks, list, id]) => fold(`${t} in full`, `${wks[0].toUpperCase() + wks.slice(1)}, ${spanDates(list[0], list[list.length - 1])}: all three steps`, `${W3_HEAD}<div class="w3-list">${weekRows(list)}</div>`)),
       fold("Dates and weeks off", "Easter week and training week", `<p>Week 1 starts on Monday 18 January 2027 and week 24 ends on Friday ${lastDay()}. There is no teaching in the Easter week (w/c 29 March) or the training week (w/c 28 June). Week numbers count teaching weeks only, so week 11 is w/c 5 April. Teaching carries on through February half-term.</p>`),
-      fold("Every duty on one chart", "When each duty is taught, grouped by report", timeline())
+
     ])}
   </div>`;
 }
@@ -1957,20 +2159,17 @@ function viewBlock(b){
       ${facts}
     </section>
     <section><h2>Week by week</h2>${blockStrip(list)}</section>
-    ${b.id === "discover" ? `<section><h2>Before week 1: pre-course work</h2><p class="small-note" style="margin-bottom:10px">Sent with the offer letter. About 7 hours over the Christmas break, not assessed.</p><div class="eng-grid">${PRECOURSE.map(([k, t, d, h, c]) => `<article class="eng l-${c}"><span class="eyebrow">${k} · ${h}</span><h3>${esc(t)}</h3><p>${esc(d)}</p></article>`).join("")}</div><p class="small-note" style="margin-top:8px">Lilly's week 1 baseline quiz would now measure learners after this work; see Decisions.</p></section>` : ""}
+    ${b.id === "discover" ? `<section id="precourse"><h2>Before week 1: pre-course work</h2><p class="small-note" style="margin-bottom:10px">Sent with the offer letter. About 7 hours over the Christmas break, not assessed.</p><div class="eng-grid">${PRECOURSE.map(([k, t, d, h, c]) => `<article class="eng l-${c}"><span class="eyebrow">${k} · ${h}</span><h3>${esc(t)}</h3><p>${esc(d)}</p></article>`).join("")}</div><p class="small-note" style="margin-top:8px">Lilly's week 1 baseline quiz would now measure learners after this work; see Decisions.</p></section>` : ""}
     <section><h2>Making it engaging</h2><p class="small-note" style="margin-bottom:10px">Each activity runs in time already timetabled and counts towards a report, a duty or the evaluation. <a href="#team">The five principles and the weekly routines</a> are on Team and hours.</p><div class="eng-grid">${ENGAGE.filter(e => e[0] === b.id).map(engCard).join("")}</div></section>
-    ${b.id === "launch" ? sudoSection() : ""}
-    <section><h2>What goes in ${two ? "the two reports" : "the report"}</h2><p class="small-note" style="margin-bottom:10px">Each line is a section of the report. The tags show what it counts towards.</p><div class="rgrid">${b.parts.map(s => reportCard(s, false, true)).join("")}</div></section>
+    <section><h2>${two ? "The two reports" : "The report"} in this block</h2><div class="rlinks">${b.parts.map(s => `<a href="#report${s.n}"><span class="rnum">${s.n}</span><span><b>${esc(repName(s))}</b><small>Hand in week ${s.checkpoint.week}, w/c ${wc(s.checkpoint.week)}: ${esc(s.checkpoint.title)}. The criteria, duties and brief are on its page.</small></span><i aria-hidden="true">→</i></a>`).join("")}</div></section>
     ${moreDetail([
+      b.id === "launch" ? fold("SudoCyber labs: a proposal", "Three short AI security labs that could feed Report 5. David decides with Lilly by week 10", sudoSection()) : "",
       fold("Every week in detail", "Jonathan's introduction, the HNC lessons and the project work, week by week", `${W3_HEAD}<div class="w3-list">${weekRows(list)}</div>`),
-      fold("The duties", `${b.parts.length} lead and ${blockSupport(b).length} supporting: what each one asks, the evidence and the KSBs`, `<p class="small-note">Lead duties (red top edge) have their own report. Supporting duties (grey top edge) are short sections of the same report.</p><div class="duty-grid">${leadCards}${supCards}</div>`),
-      fold("HNC criteria", `Pass for every learner; Merit and Distinction as optional extras that everyone is encouraged to attempt. Assessed by ${assessors.map(u => WHO[u].name).join(" and ")}`, `<h3>Pass: every learner</h3><div class="stack">${passCrit}</div>
-        <h3>Optional, but encouraged: Merit and Distinction</h3><p class="small-note">Every learner is encouraged to attempt these. A Merit needs every Merit criterion in the unit, across all four blocks. Learners must attempt these first time: work already at Pass cannot be resubmitted for a higher grade.</p><div class="grid">${extras}</div>`),
       fold("Jonathan's introductions", "His presentations for each week, shared a week ahead", `<div class="${two ? "grid" : "stack"}">${appr}</div>`),
-      azure ? fold("Azure AI Fundamentals exam", "Optional and free; how this block prepares for it", `<p>The larger part of the exam (55 to 60%) is building AI solutions in Microsoft Foundry. If the build in this block uses Foundry as its cloud AI service, the same work counts towards Duties 6, 7 and 8, Unit 15 P5 to P7, and exam practice.</p><p>Why the exam is in the plan, and how it maps to Unit 15: see <a href="#assessment">Assessment</a>.</p>`) : "",
+      azure ? fold("Azure AI Fundamentals exam", "Optional and free; how this block prepares for it", `<p>The larger part of the exam (55 to 60%) is building AI solutions in Microsoft Foundry. If the build in this block uses Foundry as its cloud AI service, the same work counts towards Duties 6, 7 and 8, Unit 15 P5 to P7, and exam practice.</p><p>Why the exam is in the plan, and how it maps to Unit 15: see <a href="#azure">Azure exam</a>.</p>`) : "",
       finish ? fold("Weeks 23 and 24", "Feedback, resubmissions and the optional Azure exam", `<p>After the final hand-in at week 22, these two weeks are for marking, internal verification and the one resubmission Pearson allows. A resubmission is capped at Pass. Learners who opt in sit the Azure exam in week 23, with week 24 as a backup.</p>`) : ""
     ])}
-    <nav class="pager" aria-label="Block pages">${prev ? `<a href="#${prev.id}">← Block ${prev.n}: ${prev.name}</a>` : `<a href="#home">← Start here</a>`}${next ? `<a href="#${next.id}">Block ${next.n}: ${next.name} →</a>` : `<a href="#team">Team and hours →</a>`}</nav>
+    <nav class="pager" aria-label="Block pages">${prev ? `<a href="#${prev.id}">← Block ${prev.n}: ${prev.name}</a>` : `<a href="#weeks">← All 24 weeks</a>`}${next ? `<a href="#${next.id}">Block ${next.n}: ${next.name} →</a>` : `<a href="#assessment">The six reports →</a>`}</nav>
   </div>`;
 }
 
@@ -1980,7 +2179,7 @@ function viewTeam(){
     return `<tr><td><b>Week ${w}</b><br><span class="small-note">w/c ${wc(w)}</span></td><td><span class="pill ${KIND[k][1]}">${KIND[k][0]}</span></td><td><div class="chips">${ds.map(n => tagOf(n, s)).join("")}</div></td><td>${esc(capFirst(t))}</td><td>${esc(m)}</td></tr>`; }).join("");
   const people = [["appr","Jonathan","Apprenticeship lecturer",72,"3h every week: one duty introduction"],["u15","Lilly","Unit 15 lecturer",180,"7.5h every week: Unit 15 lesson and workshops"],["u2","Reece","Unit 2 lecturer",180,"7.5h every week: Unit 2 lesson and workshops"]];
   const hours = `<div class="hrs">${people.map(([k,n,r,h,d]) => `<div class="hrs-row"><div class="hrs-who"><b class="${WHO[k].cls}">${n}</b><span>${r}</span></div><div class="hrs-bar"><span class="hb ${k}" style="width:${Math.round(h / 180 * 100)}%">about ${h}h</span></div><span class="hrs-d">${d}</span></div>`).join("")}
-    <div class="hrs-row"><div class="hrs-who"><b>David</b><span>Course leader</span></div><div class="hrs-bar"><span class="hb cl">Not timetabled</span></div><span class="hrs-d">Keeps the plan and runs the launch plan</span></div></div>`;
+    <div class="hrs-row"><div class="hrs-who"><b>David</b><span>Course leader</span></div><div class="hrs-bar"><span class="hb cl">Not timetabled</span></div><span class="hrs-d">Keeps the plan and runs the set-up checklist</span></div></div>`;
   return `<div class="wrap">
     <section><span class="eyebrow">Team and hours</span><h1>Who does what</h1><p class="lede">Jonathan introduces each duty. Lilly and Reece both teach every week: their own HNC unit, and half of the project workshops.</p></section>
     <section><h2>The same week, every week</h2>${staffWeek()}<p class="small-note" style="margin-top:8px">18 hours a week for all 24 weeks, so each person's timetable stays the same all year.</p></section>
@@ -1995,7 +2194,7 @@ function viewTeam(){
         <div class="panel stack" style="border-top:6px solid var(--appr)"><h3 class="p-appr">Jonathan, apprenticeship lecturer</h3><ul style="margin:0;padding-left:20px"><li>Introduces one duty in the first session of each week, 3 hours, using his own presentations</li><li>${introCount("intro")} weeks introduce a new duty, ${introCount("next")} take a duty to its next stage and ${introCount("tutorial")} are tutorials</li><li>Shares his slides at least a week ahead</li><li>Helps set up the duty evidence record. No HNC teaching or assessment</li></ul></div>
         <div class="panel stack" style="border-top:6px solid var(--u15)"><h3 class="p-u15">Lilly, Unit 15 lecturer</h3><ul style="margin:0;padding-left:20px"><li>Teaches a 2.5-hour Unit 15 lesson every week and assesses the 9 Unit 15 Pass criteria</li><li>Runs 5 hours of project workshops every week, focusing on the tools and the build</li><li>Builds the Unit 15 lessons and workshop inputs, and chooses the build tool</li><li>Checks and adjusts ${amapCount("Lilly")} of the ${amapCount("Lilly") + amapCount("Reece")} report sections in David's brief drafts: the AI, tools and build sections</li><li>Prepares learners for the Azure exam in weeks 20 to 22</li><li>Writes the Unit 15 quiz questions and reviews the evaluation findings with David</li></ul></div>
         <div class="panel stack" style="border-top:6px solid var(--u2)"><h3 class="p-u2">Reece, Unit 2 lecturer</h3><ul style="margin:0;padding-left:20px"><li>Teaches a 2.5-hour Unit 2 lesson every week and assesses the 6 Unit 2 Pass criteria, including IP in weeks 15 to 18</li><li>Runs 5 hours of project workshops every week, focusing on the business case, value and report writing</li><li>Builds the Unit 2 lessons and workshop inputs, and writes the Unit 2 quiz questions</li><li>Checks and adjusts ${amapCount("Reece")} of the ${amapCount("Lilly") + amapCount("Reece")} report sections in David's brief drafts: the business, process and people sections</li></ul></div>
-        <div class="panel stack" style="border-top:6px solid var(--line)"><h3>David, course leader</h3><ul style="margin:0;padding-left:20px"><li>Plans the course with Lilly and Reece, and supports them as they build it</li><li>Organises the week 4 pitch panel and launch day</li><li>Keeps the plan, this portal and the Decisions list up to date</li><li>Drafts all four briefs, coordinates the evaluation, and handles IT requests, accounts and training</li><li>Owns most of the Launch plan steps</li></ul></div>
+        <div class="panel stack" style="border-top:6px solid var(--line)"><h3>David, course leader</h3><ul style="margin:0;padding-left:20px"><li>Plans the course with Lilly and Reece, and supports them as they build it</li><li>Organises the week 4 pitch panel and launch day</li><li>Keeps the plan, this portal and the Decisions list up to date</li><li>Drafts all four briefs, coordinates the evaluation, and handles IT requests, accounts and training</li><li>Owns most of the Set-up checklist steps</li></ul></div>
       </div><p class="small-note">Each HNC unit gets 2.5 hours a week for 24 weeks: 60 hours, Pearson's guided learning hours for a unit. In weeks 23 and 24 both run feedback, resubmission and catch-up workshops.</p>`),
       fold("What every introduction covers", "The same four things each week, so Lilly and Reece know what to build on", `<ol class="points">
         <li><p><b>What the duty is</b> and why it matters at work.</p></li>
@@ -2029,11 +2228,12 @@ const azureRoute = () => `<div class="flow">
   <div class="node end"><b>Week 23</b><span>The exam, free to sit. Week 24 is a backup</span></div>
 </div>`;
 function viewAssessment(){
-  const r6 = `<div class="r6">${STEPS.map(s => `<div class="r6-s"><span class="r6-n">${s.n}</span><span class="r6-w">Week ${s.checkpoint.week}</span><b>${esc(s.name)}</b>${tagOf(dutyOf(s).num, s)}<span class="r6-sup">+ ${supportOf(s).length} supporting</span></div>`).join("")}<div class="r6-s fb"><span class="r6-n">✓</span><span class="r6-w">Weeks 23-24</span><b>Feedback</b><span class="r6-sup">Resubmissions</span></div></div>`;
+  const r6 = `<div class="r6">${STEPS.map(s => `<a class="r6-s" href="#report${s.n}"><span class="r6-n">${s.n}</span><span class="r6-w">Week ${s.checkpoint.week}</span><b>${esc(s.name)}</b>${tagOf(dutyOf(s).num, s)}<span class="r6-sup">+ ${supportOf(s).length} supporting</span></a>`).join("")}<div class="r6-s fb"><span class="r6-n">✓</span><span class="r6-w">Weeks 23-24</span><b>Feedback</b><span class="r6-sup">Resubmissions</span></div></div>`;
   return `<div class="wrap">
-    <section><span class="eyebrow">Assessment</span><h1>How learners are assessed</h1><p class="lede">Six reports. Each one counts for the apprenticeship duties and the HNC at the same time, so learners write one document, not two.</p></section>
-    <section><h2>Six reports</h2>${r6}<p class="small-note" style="margin-top:10px">Each report has one lead duty (solid red tag) and a few supporting duties. Four briefs: one per block. Each report is an evidence pack: templates, tables, diagrams and screenshots, with short written answers.</p></section>
-    <section><h2>Who drafts and checks each brief</h2>${assessMap()}</section>
+    <section><span class="eyebrow">Reports</span><h1>The six reports</h1><p class="lede">Each report counts for the apprenticeship duties and the HNC at the same time, so learners write one document, not two. Each one is an evidence pack: templates, tables, diagrams and screenshots, with short written answers.</p></section>
+    <section><h2>Six reports</h2>${r6}<p class="small-note" style="margin-top:10px">Click a report to open its page: what goes in it, who checks each section, the criteria, the duties and the brief.</p></section>
+    <section id="md"><h2>Merit and Distinction, report by report</h2>${mdTable()}</section>
+    <section id="who-briefs"><h2>Who drafts and checks each brief</h2>${assessMap()}</section>
     <section><h2>How grading works</h2>
       <div class="ladder">
         <div class="step s1"><span class="gr">Pass</span><div class="need"><span>All P</span></div><p>The target for every learner.</p></div>
@@ -2046,20 +2246,7 @@ function viewAssessment(){
         <div class="node"><b>One resubmission</b><span>Within a few weeks, or in weeks 23 and 24</span></div><span class="to" aria-hidden="true">→</span>
         <div class="node end"><b>Capped at Pass</b><span>It cannot be graded higher</span></div>
       </div></section>
-    <section id="azure"><h2>Optional: Azure AI Fundamentals</h2>
-      <p class="small-note" style="margin-bottom:10px">A Microsoft certificate learners can add on top of the HNC units and the duties. Why it is in the plan:</p>
-      <div class="stats why">
-        <div class="stat"><b>Pearson's pick</b><span>Pearson aligns Unit 15 with this certification</span></div>
-        <div class="stat"><b>Mostly taught already</b><span>Unit 15 covers the concepts; the Foundry practice fits in the build or exam preparation</span></div>
-        <div class="stat"><b>On their CV</b><span>A recognised Microsoft certificate, free through the Microsoft deal</span></div>
-        <div class="stat"><b>Optional</b><span>No HNC grade or duty depends on it</span></div>
-      </div></section>
-    <section><h3 style="margin-bottom:10px">How the exam maps to Unit 15</h3>${azureMap()}</section>
-    <section><h3 style="margin-bottom:10px">The route to the exam</h3>${azureRoute()}</section>
     ${moreDetail([
-      fold("Who writes each section", "Report by report, with what can be borrowed from Jonathan's pack", assessMapDetail()),
-      fold("What goes in each report", "Every section, and the duty or criterion it counts towards", `${TAG_KEY}<div class="rgrid">${STEPS.map(s => reportCard(s)).join("")}</div><p class="small-note">Duties 12 and 13 appear in two reports. Two Unit 2 learning outcomes are split across reports; see Decisions.</p>`),
-      fold("Every duty on one chart", "When each duty is taught and when each report is due", timeline()),
       fold("What a brief looks like", "Front page, core tasks, optional extras and declaration", `<div class="brief">
         <div class="doc"><span class="stamp">Internally verified</span>
           <div class="part hdr"><b>Front page</b><span>Hand-out date, a completion date for each report, a suggested length and the evidence required.</span></div>
@@ -2072,6 +2259,24 @@ function viewAssessment(){
           <p class="note"><strong>Design and Launch briefs have two parts,</strong> one per report, each with its own hand-in date.</p>
           <p class="note"><strong>Supporting duties sit in the core section,</strong> so a learner aiming only for a Pass still covers all 15.</p>
         </div></div>`),
+      fold("Grading and resubmission rules in full", "What Pearson allows", `<p>A Merit needs every Merit criterion in the unit, so one Merit task on its own does not change the grade. A report already at Pass or above cannot be resubmitted for a higher grade, so learners aiming for Merit or Distinction must attempt it first time. Each learner gets one resubmission per assignment, capped at Pass.</p>`)
+    ])}
+  </div>`;
+}
+function viewAzure(){
+  return `<div class="wrap">
+    <section><span class="eyebrow">Reports · optional extra</span><h1>Azure AI Fundamentals</h1><p class="lede">A free Microsoft exam in week 23, with week 24 as a backup, built on Unit 15. Optional: no HNC grade or duty depends on it.</p></section>
+    <section id="azure"><h2>Why it is in the plan</h2>
+      <p class="small-note" style="margin-bottom:10px">A Microsoft certificate learners can add on top of the HNC units and the duties. Why it is in the plan:</p>
+      <div class="stats why">
+        <div class="stat"><b>Pearson's pick</b><span>Pearson aligns Unit 15 with this certification</span></div>
+        <div class="stat"><b>Mostly taught already</b><span>Unit 15 covers the concepts; the Foundry practice fits in the build or exam preparation</span></div>
+        <div class="stat"><b>On their CV</b><span>A recognised Microsoft certificate, free through the Microsoft deal</span></div>
+        <div class="stat"><b>Optional</b><span>No HNC grade or duty depends on it</span></div>
+      </div></section>
+    <section><h3 style="margin-bottom:10px">How the exam maps to Unit 15</h3>${azureMap()}</section>
+    <section><h3 style="margin-bottom:10px">The route to the exam</h3>${azureRoute()}</section>
+    ${moreDetail([
       fold("Azure: how each exam skill maps", "The exam's skill areas against Unit 15, the duties and the weeks", `<div class="tablewrap"><table><thead><tr><th>Exam skill area</th><th>Part</th><th>Unit 15</th><th>Duties</th><th>Weeks</th></tr></thead><tbody>${AZ_MAP.map(([t,part,cs,ds,w]) => `<tr><td>${esc(t)}</td><td>${part}</td><td>${cs.length ? `<div class="chips">${cs.map(c => chip(c,false,false)).join("")}</div>` : '<span class="small-note">Not in the HNC</span>'}</td><td>${ds.length ? `<div class="chips">${ds.map(n => tagOf(n)).join("")}</div>` : ""}</td><td>${w}</td></tr>`).join("")}</tbody></table></div>
         <p class="small-note">Our mapping, from Microsoft's skills list for AI-901 (as of 15 April 2026). Unit 2 has no direct match: the exam does not cover business cases or digital transformation. Pearson publishes its own mapping on HN Global, which may still refer to the old exam, AI-900.</p>`),
       fold("Azure: what it needs from the plan", "The build, accounts, some Python and booking", `<ol class="points">
@@ -2087,8 +2292,44 @@ function viewAssessment(){
         <li>Microsoft's free practice assessment is now available on AI Skills Navigator.</li>
         <li>Pearson's specification says the unit must be taught with Azure for learners to be ready, and that passing the unit does not give the certificate: learners sit Microsoft's exam.</li>
         <li>Microsoft's exam page still lists AI-901 as beta, so check the details again in the spring.</li></ul>`),
-      fold("Grading and resubmission rules in full", "What Pearson allows", `<p>A Merit needs every Merit criterion in the unit, so one Merit task on its own does not change the grade. A report already at Pass or above cannot be resubmitted for a higher grade, so learners aiming for Merit or Distinction must attempt it first time. Each learner gets one resubmission per assignment, capped at Pass.</p>`)
     ])}
+  </div>`;
+}
+
+/* v4.0: one page per report */
+const BRIEF_OF = s => BRIEFS.find(b => b[0] === s.block.name);
+const leadCard = s => { const d = dutyOf(s); return `<article class="duty leadcard"><span class="tag">Lead duty ${d.num} · weeks ${d.weeks}</span><h3>${esc(d.title)}</h3><p>${esc(d.does)}</p><div class="wording"><span class="eyebrow">The duty in ST1512 (summarised)</span><span>${esc(d.wording)}</span></div><p class="ksb">KSBs: ${esc(d.ksb)}</p></article>`; };
+const supCard = (n, s) => { const sd = SUPPORT[n], pt = sd.parts[s.id], others = homesOf(n).filter(x => x !== s); return `<article class="duty sup"><span class="tag">Supporting duty ${n} · ${String(pt.weeks).includes("-") ? "weeks" : "week"} ${pt.weeks}</span><h3>${esc(sd.title)}</h3><p>${esc(pt.task)}</p><p class="small-note"><b>Evidence:</b> ${esc(pt.evidence)}</p><div class="wording"><span class="eyebrow">The duty in ST1512</span><span>${esc(sd.wording)}</span></div><p class="ksb">${sd.adds.length ? `Adds ${sd.adds.join(", ")}. ` : ""}${esc(sd.ksbNote)}</p>${others.length ? `<p class="small-note">Also in ${others.map(x => `<a href="#report${x.n}">Report ${x.n}</a>`).join(" and ")}.</p>` : ""}</article>`; };
+const apprPanel = s => { const a = s.appr; return `<div class="panel stack"><ul class="introlist">${s.weekly.map(r => introOf(r[0])).filter(Boolean).map(i => `<li><b>Week ${i[0]}:</b> ${esc(introText(i))}<br><span class="small-note">${esc(i[4])}</span></li>`).join("")}</ul>${a.ready.length ? `<div class="stack"><span class="eyebrow">Already in his pack</span><ul style="margin:0;padding-left:20px">${a.ready.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>` : ""}<p class="small-note">${esc(a.note)}</p></div>`; };
+function viewReport(s){
+  const d = dutyOf(s), sp = supportOf(s), br = BRIEF_OF(s), rows = AMAP[s.id], w = s.checkpoint.week;
+  const L = rows.filter(r => r[3] === "Lilly").length, R = rows.filter(r => r[3] === "Reece").length;
+  const prev = STEPS[s.n - 2], next = STEPS[s.n];
+  const checks = [L ? `Lilly checks ${L} section${L > 1 ? "s" : ""}` : "", R ? `Reece checks ${R} section${R > 1 ? "s" : ""}` : ""].filter(Boolean).join(" and ");
+  return `<div class="wrap">
+    <section class="phase-hero">
+      <span class="phase-step" aria-hidden="true">${STEPS.map(q => `<i class="${q.n <= s.n ? "on" : ""}"></i>`).join("")}</span>
+      <span class="eyebrow">Report ${s.n} of 6 · ${s.block.name} block · taught in weeks ${s.weeks}</span>
+      <h1>${esc(repName(s))}</h1>
+      <p class="lede" style="margin-top:0">${esc(s.summary)}</p>
+      <div class="facts">
+        <div><span class="eyebrow">Hand in</span><p><b>Week ${w}</b>, w/c ${wc(w)}</p><p class="small-note">${esc(s.checkpoint.title)}</p></div>
+        <div><span class="eyebrow">Duties</span><div class="chips">${tagOf(d.num, s)}${sp.map(n => tagOf(n)).join("")}</div></div>
+        <div><span class="eyebrow">Pass criteria</span><div class="chips">${passOf(s).map(c => chip(c, false, false)).join("")}</div></div>
+        <div><span class="eyebrow">Merit and Distinction (optional)</span><div class="chips">${s.extras.map(c => chip(c, true, false)).join("")}</div></div>
+        <div><span class="eyebrow">Brief</span><p><b>${br[0]} brief</b> (${br[1]}) <span class="bstat ${br[3]}">${br[3] === "draft" ? "First draft written" : "To write"}</span></p><p class="small-note">${esc(br[2])}. David drafts it; ${checks}.</p></div>
+      </div>
+      ${s.checkpoint.detail ? `<p class="small-note">${esc(s.checkpoint.detail)}</p>` : ""}
+    </section>
+    <section><h2>What goes in it</h2><p class="small-note" style="margin-bottom:10px">Each row is one section of the report. The tags show what it counts towards.</p>
+      <div class="tablewrap"><table><thead><tr><th>Section</th><th>Counts towards</th><th>Checked by</th><th>Useful from Jonathan's pack (optional)</th></tr></thead><tbody>${rows.map(([t, c, j, wr]) => `<tr><td>${esc(t)}</td><td><div class="chips">${c.map(x => tagOf(x, s)).join("")}</div></td><td>${writer(wr)}</td><td>${j ? esc(j) : '<span style="color:var(--muted)">Nothing</span>'}</td></tr>`).join("")}</tbody></table></div></section>
+    <section><h2>Pass criteria: what learners produce</h2><div class="stack">${Object.entries(d.pass).map(([c, ev]) => `<div class="crit">${chip(c)}<p class="q">${esc(CRIT[c].t)}</p><p class="ev"><b>Learners produce:</b> ${esc(ev)}</p></div>`).join("")}</div></section>
+    <section id="md"><h2>Merit and Distinction: optional, but encouraged</h2><p class="small-note" style="margin-bottom:10px">Every learner is encouraged to attempt these, in this hand-in: work already at Pass cannot be resubmitted for a higher grade. <a href="#assessment/md">All six reports</a></p><div class="grid">${s.extras.map(c => `<div class="extra">${chip(c, true)}<p class="q">${esc(CRIT[c].t)}</p><p><b>Extra task:</b> ${esc(s.extraTasks[c])}</p></div>`).join("")}</div></section>
+    <section><h2>The duties</h2><p class="small-note" style="margin-bottom:10px">The lead duty (red top edge) is what the report is built around. Supporting duties (grey top edge) are short sections of it.</p><div class="duty-grid">${leadCard(s)}${sp.map(n => supCard(n, s)).join("")}</div></section>
+    <section><h2>When it is taught</h2><div class="tablewrap"><table class="wkt"><thead><tr><th>Week</th><th>Focus</th><th>HNC criteria</th><th>Supporting duties</th></tr></thead><tbody>${s.weekly.map(r => `<tr${isNow(r[0]) ? ' class="now"' : ""}><td class="wk"><a href="#week${r[0]}"><b>${r[0]}</b></a><span>${wc(r[0])}</span></td><td>${esc(r[1])}</td><td><div class="chips">${(r[2] || []).map(c => chip(c, false, false)).join("")}</div></td><td><div class="chips">${(r[3] || []).map(n => tagOf(n, s)).join("")}</div></td></tr>`).join("")}</tbody></table></div>
+      <p class="small-note" style="margin-top:8px">The lessons, workshops and activities for these weeks are on the <a href="#${s.block.id}">${s.block.name} block</a> page.</p></section>
+    ${moreDetail([fold("Jonathan's introductions for these weeks", "His sessions, and what is already in his pack", apprPanel(s))])}
+    <nav class="pager" aria-label="Reports">${prev ? `<a href="#report${prev.n}">← ${esc(repName(prev))}</a>` : `<a href="#assessment">← All six reports</a>`}${next ? `<a href="#report${next.n}">${esc(repName(next))} →</a>` : `<a href="#assessment">All six reports →</a>`}</nav>
   </div>`;
 }
 
@@ -2120,11 +2361,11 @@ function viewMapping(){
   const head = `<tr><th></th><th></th><th class="grp" colspan="${MATRIX_COLS.length}">Pass: every learner</th><th class="grp mdl" colspan="${MD_COLS.length}">Merit and Distinction: optional</th></tr>
     <tr><th>Duty</th><th>Topic</th>${MATRIX_COLS.map(c=>`<th class="${CRIT[c].u}h" title="${esc(CRIT[c].t)}">${c.replace(" ","<br>")}</th>`).join("")}${MD_COLS.map((c,i)=>`<th class="${CRIT[c].u}h mdh${i===0?" mdl":""}" title="${esc(CRIT[c].t)}">${c.replace(" ","<br>")}</th>`).join("")}</tr>`;
   const body = MATRIX.map(([n,t,pass,md]) => `<tr class="${leadStep(n)?"kept":"sup"}"><td>Duty ${n}</td><td>${esc(t)}</td>${[...pass].map(ch => dot(ch)).join("")}${[...md].map((ch,i) => dot(ch, i===0 ? "mdl" : "")).join("")}</tr>`).join("");
-  const grid = `<div class="tablewrap"><table class="covg"><thead><tr><th>Duty</th>${STEPS.map(s => `<th>Report ${s.n}<span>${esc(s.name)}</span></th>`).join("")}<th>Evidence</th></tr></thead><tbody>${MATRIX.map(([n,t]) => `<tr><td><b>Duty ${n}</b> <span class="small-note">${esc(t)}</span></td>${STEPS.map(s => dutyOf(s).num === n ? `<td><span class="cg lead">Lead</span></td>` : SUPPORT[n] && SUPPORT[n].parts[s.id] ? `<td><span class="cg sup">Section</span></td>` : `<td></td>`).join("")}<td>${strongPass(n) ? `<span class="ev-c full">HNC criteria</span>` : `<span class="ev-c part">Criteria + duty section</span>`}</td></tr>`).join("")}</tbody></table></div>
+  const grid = `<div class="tablewrap"><table class="covg"><thead><tr><th>Duty</th>${STEPS.map(s => `<th><a href="#report${s.n}">Report ${s.n}</a><span>${esc(s.name)}</span></th>`).join("")}<th>Evidence</th></tr></thead><tbody>${MATRIX.map(([n,t]) => `<tr><td><b>Duty ${n}</b> <span class="small-note">${esc(t)}</span></td>${STEPS.map(s => dutyOf(s).num === n ? `<td><span class="cg lead">Lead</span></td>` : SUPPORT[n] && SUPPORT[n].parts[s.id] ? `<td><span class="cg sup">Section</span></td>` : `<td></td>`).join("")}<td>${strongPass(n) ? `<span class="ev-c full">HNC criteria</span>` : `<span class="ev-c part">Criteria + duty section</span>`}</td></tr>`).join("")}</tbody></table></div>
     <div class="cl-key"><span><i class="k-lead"></i>Lead duty: the report is built around it</span><span><i class="k-sec"></i>Supporting duty: a short section of the report</span></div>
     <p class="note" style="margin-top:12px"><strong>Evidence.</strong> The duties are evidenced through the HNC criteria assessed in the reports. The Pass criteria cover ${MATRIX.filter(r => strongPass(r[0])).length} duties fully. For Duties ${listAnd(MATRIX.filter(r => !strongPass(r[0])).map(r => String(r[0])))} they match only partly, so the duty's short section in the same report completes the evidence.</p>`;
   return `<div class="wrap">
-    <section><span class="eyebrow">Mapping</span><h1>Where everything is covered</h1><p class="lede">For anyone checking coverage, such as DSIT or the internal verifier. The duties are evidenced through the HNC criteria in the six reports.</p></section>
+    <section><span class="eyebrow">Duty coverage</span><h1>Where everything is covered</h1><p class="lede">For anyone checking coverage, such as DSIT or the internal verifier. The duties are evidenced through the HNC criteria in the six reports.</p></section>
     <section class="stats">
       <div class="stat"><b>15 of 15</b><span>apprenticeship duties</span></div>
       <div class="stat"><b>${ALL_KSB.size} of ${KSB_TOTAL}</b><span>knowledge, skills and behaviours</span></div>
@@ -2132,6 +2373,7 @@ function viewMapping(){
     </section>
     <section><h2>Every duty, and the report it goes in</h2>${grid}</section>
     ${moreDetail([
+      fold("Every duty on one chart", "When each duty is taught, grouped by report", timeline()),
       fold("All 15 duties in detail", "What learners do for each duty, its KSBs and how well it matches the HNC", `<div class="tablewrap"><table><thead><tr><th>Duty</th><th>Role</th><th style="min-width:180px">Evidenced in</th><th>What learners do</th><th>KSBs</th><th style="min-width:120px">HNC match</th></tr></thead><tbody>${dutyRows}</tbody></table></div>`),
       fold("How all 15 are covered", `${nStrongPass} duties match the HNC strongly at Pass, ${nStrongAny} with Merit and Distinction`, `<div class="stack">
         <p class="note"><strong>The lead duties carry the HNC.</strong> They are the best fit for 10 of the 15 Pass criteria. Four more come from Duties 15 and 12, supporting duties in the same reports. That makes 14 of 15; Unit 2 P6 (intellectual property) needs extra sessions.</p>
@@ -2154,14 +2396,14 @@ function viewMaterials(){
   const checks = [
     ["Learners are not employed apprentices","The assignments refer to the learner's job role. Launchpad learners use a process from their placement or the project bank, so the wording needs adjusting."],
     ["Report length (changed)","His Duty 1 assignment asks for a 1,500 to 2,000 word report, and his example reports run to 3,000 to 4,700 words. On the Launchpad each report is an evidence pack instead: templates, tables and diagrams with short written answers."],
-    ["Building the briefs","David drafts each brief, borrowing his duty tasks where they help, and Lilly and Reece check their sections. His Duty 1 assignment is the starting point for the Discover brief, which is already drafted; see the Assessment page for what else in his pack is useful."],
+    ["Building the briefs","David drafts each brief, borrowing his duty tasks where they help, and Lilly and Reece check their sections. His Duty 1 assignment is the starting point for the Discover brief, which is already drafted; see the Reports overview for what else in his pack is useful."],
     ["Build approach","His case study is in Python. The plan assumes a low/no-code tool with a cloud AI service. Both fit Unit 15; see Decisions."],
     ["Submissions","Learners submit through Barnsley College systems, so contact details in his documents need updating."],
     ["Portfolio tracker","Organise it by the six reports. The standard lists no KSBs for Duty 15, so its row can be cleared."],
     ["Teaching order (agreed)","His presentations run Duties 1 to 15. On the Launchpad they follow the project, as Jonathan has agreed, so Duty 15's AI trends come in week 2 and training (Duty 10) comes at the end."]
   ];
   return `<div class="wrap">
-    <section><span class="eyebrow">Materials</span><h1>Jonathan's materials</h1><p class="lede">His teaching pack was written for an 18-month online apprenticeship. On the Launchpad each presentation becomes one weekly introduction.</p></section>
+    <section><span class="eyebrow">Jonathan's materials</span><h1>Jonathan's materials</h1><p class="lede">His teaching pack was written for an 18-month online apprenticeship. On the Launchpad each presentation becomes one weekly introduction.</p></section>
     <section><h2>How his pack is used</h2><div class="flow">
       <div class="node" style="border-top:5px solid var(--appr)"><b>His pack</b><span>One presentation per duty, Duties 1 to 15 in order</span></div><span class="to" aria-hidden="true">→</span>
       <div class="node" style="border-top:5px solid var(--line)"><b>On the Launchpad</b><span>One duty a week, reordered to follow the project</span></div><span class="to" aria-hidden="true">→</span>
@@ -2221,7 +2463,7 @@ function viewEvaluation(){
     ["The duties' skills and behaviours","The 8 Level 3 behaviour items"]
   ];
   const Q = {
-    ok:[["What are the curriculum's learning outcomes?","The 15 Pass criteria and the KSBs of all 15 duties (see Mapping)."]],
+    ok:[["What are the curriculum's learning outcomes?","The 15 Pass criteria and the KSBs of all 15 duties (see Duty coverage)."]],
     sug:[["Who is the independent observer?","Someone who does not teach the group, such as a member of the quality team."],["Who owns the data and analysis?","David coordinates, with one spreadsheet keyed by learner ID. Lilly reviews the findings with him at week 12 and the end."],["How much survey load is acceptable?","See the lighter options."]],
     op:[["Who chairs the week 0 meeting?",""],["Will employers commit in writing?","Ask as part of the placement agreement."],["What counts as a positive outcome?","For example a digital job, an apprenticeship or further study."],["How are quiz results linked to learners?","Assigned quiz nicknames are simplest."],["When does the career survey go out?","Suggested 3 and 6 months after week 24."],["Is an applicant comparison group feasible?","Decide after recruitment."],["Is there a later cohort to compare with?",""]]
   };
@@ -2232,7 +2474,7 @@ function viewEvaluation(){
       <div class="levels">${levels.map(([n,name,ic,q,,w]) => `<div class="lvl"><div class="barcol"><b>${n}</b>${ICON[ic]}</div><div class="panel"><h3>${name}</h3><p class="q">${q}</p><span class="who">${w}</span></div></div>`).join("")}</div>
       <div class="arrowline">Harder to measure, and more dependent on placement employers</div>
     </section>
-    <section><h2>Who does what</h2>
+    <section id="eval-who"><h2>Who does what</h2>
       <p class="small-note" style="margin-bottom:10px">David coordinates the evaluation and carries the admin. Lilly is involved where her framework and subject knowledge matter most.</p>
       <div class="tablewrap"><table><thead><tr><th>Level</th><th>What happens</th><th>When</th><th>Who</th></tr></thead><tbody>${EVAL_ROLES.map(r => `<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${r[3].replace(/Lilly/g, '<b class="p-u15">Lilly</b>').replace(/Reece/g, '<b class="p-u2">Reece</b>')}</td></tr>`).join("")}</tbody></table></div>
       <p class="note" style="margin-top:12px"><strong>Lilly's part, about six hours across the course.</strong> Before 15 January: check the set-up matches her framework and write the Unit 15 quiz questions from the lessons she is already planning. During the course: launch the pulse check in her workshops every other week. At week 12 and the end of the course: review the findings with David and decide what to change.</p>
@@ -2274,7 +2516,7 @@ function viewReadiness(){
   const phases = `<div class="ph">${READINESS.map((g, i) => { const d = g.items.filter(x => x[3] === "done").length; return `<div class="ph-s${i < cur ? " past" : i === cur ? " cur" : ""}"><span class="ph-dot">${i < cur ? "✓" : g.items.length}</span><b>${esc(g.group)}</b><span>${esc(g.when || "")}</span></div>`; }).join("")}</div>
     <div class="cl-key"><span>The number is how many steps are in each stage</span></div>`;
   return `<div class="wrap">
-    <section><span class="eyebrow">Launch plan</span><h1>Getting it off the ground</h1><p class="lede">What has to happen, in order, to start on Monday 18 January 2027.</p></section>
+    <section><span class="eyebrow">Set-up checklist</span><h1>Getting it off the ground</h1><p class="lede">What has to happen, in order, to start on Monday 18 January 2027.</p></section>
     <section class="panel stack" aria-label="Progress">
       <div class="counts"><span><b>${r.done}</b>of ${r.total} steps done</span><span><b>${r.req}</b>Pearson requirements</span></div>
       <div class="progress" role="img" aria-label="${pct}% of steps done"><span style="width:${pct}%"></span></div>
@@ -2291,15 +2533,9 @@ function viewDecisions(){
   const groups = [["appr","To agree with Jonathan"],["assess","Assessment and Pearson"],["team","Team and delivery"]];
   const cnt = g => DECISIONS.open.filter(d=>d[2]===g).length;
   return `<div class="wrap">
-    <section><span class="eyebrow">Decisions</span><h1>Agreed, and still open</h1><p class="lede">Click any item to see the detail. Once something is agreed, it moves to the agreed list.</p></section>
-    <section class="dsum">
-      <button type="button" class="ag" data-go="d-agreed"><b>${DECISIONS.agreed.length}</b>agreed</button>
-      ${groups.filter(([g]) => cnt(g)).map(([g]) => `<button type="button" class="op" data-go="d-${g}"><b>${cnt(g)}</b>open: ${({appr:"with Jonathan",assess:"assessment and Pearson",team:"team and delivery"})[g]}</button>`).join("")}
-    </section>
-    <div class="dcols">
-      <section id="d-agreed"><div class="dhead"><h2>Agreed</h2><span class="n">${DECISIONS.agreed.length}</span></div><div class="dlist">${DECISIONS.agreed.map(d=>dq(d,"agreed")).join("")}</div></section>
-      <div>${groups.filter(([g]) => cnt(g)).map(([g,h]) => `<section id="d-${g}" style="margin-bottom:18px"><div class="dhead"><h2>Open: ${h}</h2><span class="n">${cnt(g)}</span></div><div class="dlist">${DECISIONS.open.filter(d=>d[2]===g).map(d=>dq(d,"open")).join("")}</div></section>`).join("")}</div>
-    </div>
+    <section><span class="eyebrow">Decisions</span><h1>Still to decide</h1><p class="lede">${DECISIONS.open.length} open decisions, grouped by who settles them. Open any one for the detail and the suggested answer. The ${DECISIONS.agreed.length} agreed decisions are at the bottom.</p></section>
+    ${groups.filter(([g]) => cnt(g)).map(([g,h]) => `<section id="d-${g}"><div class="dhead"><h2>${h}</h2><span class="n">${cnt(g)}</span></div><div class="dlist">${DECISIONS.open.filter(d=>d[2]===g).map(d=>dq(d,"open")).join("")}</div></section>`).join("")}
+    <section id="d-agreed"><h2 class="more-h">Already agreed</h2><div class="folds">${fold(`Agreed decisions (${DECISIONS.agreed.length})`, "Open the list, then any decision for the detail", `<div class="dlist">${DECISIONS.agreed.map(d=>dq(d,"agreed")).join("")}</div>`)}</div></section>
   </div>`;
 }
 
@@ -2309,22 +2545,35 @@ window.addEventListener("beforeprint", () => { const shut = [...document.querySe
 window.addEventListener("afterprint", () => { printOpened.forEach(d => d.open = false); printOpened = []; });
 
 /* ---------- ROUTER ---------- */
-const VIEWS = { home:viewHome, meeting:viewMeeting, weeks:viewWeeks, mine:viewMine, team:viewTeam, assessment:viewAssessment, mapping:viewMapping, materials:viewMaterials, evaluation:viewEvaluation, readiness:viewReadiness, decisions:viewDecisions };
+const VIEWS = { home:viewHome, changelog:viewChangelog, meeting:viewMeeting, weeks:viewWeeks, mine:viewMine, team:viewTeam, assessment:viewAssessment, mapping:viewMapping, materials:viewMaterials, evaluation:viewEvaluation, readiness:viewReadiness, decisions:viewDecisions };
 BLOCKS.forEach(b => VIEWS[b.id] = () => viewBlock(b));
+STEPS.forEach(st => VIEWS["report" + st.n] = () => viewReport(st));
+VIEWS.azure = viewAzure;
+for (let w = 1; w <= 24; w++) VIEWS["week" + w] = () => viewWeek(w);
+(() => { const a = document.getElementById("thisweek"); const w = NOW.state === "week" ? NOW.w : NOW.state === "off" ? NOW.next : NOW.state === "after" ? 24 : 1; a.href = "#week" + w; a.textContent = NOW.state === "week" ? "This week" : "Week " + w; a.title = NOW.state === "before" ? "The first week of the course" : "Go to the week page"; })();
 function renderNav(cur){
-  document.getElementById("nav").innerHTML = NAV.map(n => n[0]==="sep" ? '<span class="sep" aria-hidden="true"></span>' :
-    `<a href="#${n[0]}"${n[0]===cur?' aria-current="page"':''}>${n[2]?`<span class="num">${n[2]}</span>`:""}${n[1]}</a>`).join("");
+  const g = groupOf(cur);
+  document.getElementById("nav").innerHTML = GROUPS.map(x => `<a href="#${x.pages[0][0]}"${x === g ? ' aria-current="page"' : ""}>${x.label}</a>`).join("");
+  const sub = document.getElementById("subnav");
+  sub.hidden = g.pages.length < 2;
+  const tab = /^week\d+$/.test(cur) ? (+cur.slice(4) <= 22 ? stepOfWeek(+cur.slice(4)).block.id : "weeks") : cur;
+  sub.innerHTML = g.pages.map(p => `<a href="#${p[0]}"${p[0] === tab ? ' aria-current="page"' : ""}>${p[2] ? `<span class="num">${p[2]}</span>` : ""}${p[1]}</a>`).join("");
 }
+let PENDING = null;
+const openTo = el => { if (!el) return; let p = el; while (p) { if (p.tagName === "DETAILS") p.open = true; p = p.parentElement; } el.scrollIntoView({block:"center"}); el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash"); };
 function route(e){
-  const id = (location.hash || "").replace("#","");
+  const [id, anchor] = (location.hash || "").replace("#","").split("/");
   const cur = VIEWS[id] ? id : "home";
   renderNav(cur);
   const main = document.getElementById("main");
   main.innerHTML = VIEWS[cur]();
-  const label = (NAV.find(n => n[0] === cur) || [])[1];
+  const ob = document.getElementById("openall"); if (ob) ob.textContent = "Open all";
+  const label = pageLabel(cur);
   document.title = cur === "home" ? BASE_TITLE : `${label} · ${BASE_TITLE}`;
   const nowRow = cur === "weeks" ? main.querySelector("tr.now") : null;
-  if (nowRow) nowRow.scrollIntoView({block:"center"}); else window.scrollTo(0,0);
+  if (PENDING && PENDING.id === cur) { const el = main.querySelectorAll(UNIT_SEL)[PENDING.k]; PENDING = null; setTimeout(() => openTo(el), 30); }
+  else if (anchor) setTimeout(() => openTo(document.getElementById(anchor)), 30);
+  else if (nowRow) nowRow.scrollIntoView({block:"center"}); else window.scrollTo(0,0);
   const nav = document.getElementById("nav"), a = nav.querySelector('a[aria-current="page"]');
   if (a) {
     const nr = nav.getBoundingClientRect(), ar = a.getBoundingClientRect();
@@ -2335,6 +2584,82 @@ function route(e){
 document.getElementById("main").addEventListener("click", e => { const f = e.target.closest("[data-filter]"); if (f) { const m = document.getElementById("main"); m.dataset.filter = f.dataset.filter; m.querySelectorAll("[data-filter]").forEach(x => x.setAttribute("aria-pressed", String(x === f))); return; } const b = e.target.closest("[data-go]"); if (b) document.getElementById(b.dataset.go).scrollIntoView({behavior:"smooth", block:"start"}); });
 document.getElementById("skip").addEventListener("click", () => document.getElementById("main").focus());
 window.addEventListener("hashchange", route);
+
+/* ---------- SEARCH ---------- */
+const UNIT_SEL = "section[id], details.fold, details.dq, article, .panel, .task, tbody tr, .d6, .check, .crit, .extra, .stat, .col .it, .w3:not(.w3-head), .ag-row, .node, dl.terms dt";
+let SEARCH_INDEX = null;
+const txtOf = el => { const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); const out = []; let n; while ((n = w.nextNode())) out.push(n.nodeValue); return out.join(" ").replace(/\s+/g, " ").replace(/ ([,.:;])/g, "$1").trim(); };
+function buildIndex(){
+  const idx = [];
+  Object.keys(VIEWS).filter(id => id !== "changelog").forEach(id => {
+    let html; try { html = VIEWS[id](); } catch (err) { return; }
+    const t = document.createElement("template"); t.innerHTML = html;
+    const pageTitle = (t.content.querySelector("h1") || {}).textContent || "";
+    const label = pageLabel(id) || pageTitle;
+    [...t.content.querySelectorAll(UNIT_SEL)].forEach((el, k) => {
+      let text = txtOf(el);
+      if (el.matches("dl.terms dt") && el.nextElementSibling) text += " " + txtOf(el.nextElementSibling);
+      if (!text) return;
+      let title = "";
+      if (el.matches("details")) title = (el.querySelector("summary .fold-t") || el.querySelector("summary") || {}).textContent || "";
+      else if (el.matches("section")) title = txtOf(el.querySelector("h2,h1") || el);
+      else if (el.matches("dt")) title = txtOf(el);
+      else { const h = el.querySelector("h3, .task-what, b, td, th"); title = h ? txtOf(h).replace(/^[0-9✓]+ /, "") : text; }
+      const fd = el.parentElement && el.parentElement.closest("details.fold");
+      const sec = fd ? (fd.querySelector("summary .fold-t") || {}).textContent : ((el.closest("section") && el.closest("section").querySelector("h2,h1")) || {}).textContent;
+      idx.push({ id, k, label, text, lower: text.toLowerCase(), title: title.replace(/\s+/g, " ").trim().slice(0, 100), sec: (sec || pageTitle || "").trim(), el });
+    });
+  });
+  return idx;
+}
+const normQ = q => q.toLowerCase().replace(/\bm ?(and|&) ?ds?\b|\bm\/d\b|\bmds?\b/g, "merit").replace(/\s+/g, " ").trim();
+function snippet(text, terms){
+  const low = text.toLowerCase(); let at = -1; terms.forEach(t => { const i = low.indexOf(t); if (i >= 0 && (at < 0 || i < at)) at = i; });
+  const a = Math.max(0, at - 60), z = Math.min(text.length, a + 170);
+  let sn = (a > 0 ? "…" : "") + text.slice(a, z) + (z < text.length ? "…" : "");
+  sn = esc(sn); terms.forEach(t => { if (t.length > 1) sn = sn.replace(new RegExp("(" + t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")", "gi"), "<mark>$1</mark>"); });
+  return sn;
+}
+let QHITS = [], QSEL = -1;
+function runSearch(){
+  const box = document.getElementById("qres"), q = normQ(document.getElementById("q").value);
+  if (q.length < 2) { box.hidden = true; return; }
+  if (!SEARCH_INDEX) SEARCH_INDEX = buildIndex();
+  const terms = q.split(" ");
+  let hits = SEARCH_INDEX.filter(u => terms.every(t => u.lower.includes(t)));
+  hits = hits.filter(u => !hits.some(o => o !== u && o.id === u.id && u.el.contains(o.el)));
+  const score = u => (terms.every(t => u.title.toLowerCase().includes(t)) ? 2 : 0) + (u.el.matches("section[id]") ? 1 : 0);
+  hits.sort((a, b) => score(b) - score(a));
+  const pages = NAV.filter(([id]) => terms.every(t => (pageLabel(id) + " " + (groupOf(id).label)).toLowerCase().includes(t))).map(([id]) => ({ id, k: -1, label: groupOf(id).label, sec: "", title: "Go to the page: " + pageLabel(id), text: "" }));
+  QHITS = pages.concat(hits.slice(0, 40)); QSEL = -1;
+  box.innerHTML = QHITS.length ? `<div class="qnone">${hits.length} place${hits.length === 1 ? "" : "s"}${hits.length > 40 ? " (showing 40)" : ""}</div>` + QHITS.map((u, i) => `<a href="#${u.id}" data-hit="${i}"><span class="qp">${esc(u.label)}${u.sec && u.sec !== u.label ? " › " + esc(u.sec) : ""}</span><span class="qt">${esc(u.title)}</span>${u.text ? `<span class="qs">${snippet(u.text, terms)}</span>` : ""}</a>`).join("") : `<div class="qnone">Nothing found for "${esc(document.getElementById("q").value)}". Try one word, a criterion code like U15 P3, or a name.</div>`;
+  box.hidden = false;
+}
+function goHit(i){
+  const u = QHITS[i]; if (!u) return;
+  document.getElementById("qres").hidden = true;
+  PENDING = u.k >= 0 ? { id: u.id, k: u.k } : null;
+  if ((location.hash || "").replace("#", "") === u.id) route(); else location.hash = u.id;
+}
+let qTimer;
+const qInput = document.getElementById("q");
+qInput.addEventListener("input", () => { clearTimeout(qTimer); qTimer = setTimeout(runSearch, 120); });
+qInput.addEventListener("focus", () => { if (qInput.value.trim().length > 1) runSearch(); });
+qInput.addEventListener("keydown", e => {
+  const box = document.getElementById("qres"), links = [...box.querySelectorAll("a[data-hit]")];
+  if (e.key === "Escape") { box.hidden = true; qInput.blur(); return; }
+  if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); if (!links.length) return; QSEL = (QSEL + (e.key === "ArrowDown" ? 1 : -1) + links.length) % links.length; links.forEach((a, i) => a.classList.toggle("on", i === QSEL)); links[QSEL].scrollIntoView({block:"nearest"}); return; }
+  if (e.key === "Enter") { e.preventDefault(); goHit(QSEL >= 0 ? QSEL : 0); }
+});
+document.getElementById("qres").addEventListener("click", e => { const a = e.target.closest("a[data-hit]"); if (!a) return; e.preventDefault(); goHit(+a.dataset.hit); });
+document.addEventListener("click", e => { if (!e.target.closest(".search")) document.getElementById("qres").hidden = true; });
+document.addEventListener("click", e => { if (e.target.closest("[data-person]")) SEARCH_INDEX = null; });
+
+/* ---------- OPEN ALL ---------- */
+document.getElementById("openall").addEventListener("click", () => {
+  const b = document.getElementById("openall"), all = [...document.querySelectorAll("#main details")];
+  const open = all.some(d => !d.open); all.forEach(d => d.open = open); b.textContent = open ? "Close all" : "Open all";
+});
 route();
 </script>
 </body>
