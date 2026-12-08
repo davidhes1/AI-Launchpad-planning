@@ -1230,6 +1230,11 @@ a.tm6-l:hover { text-decoration: underline; }
 .stg .cnt { font-size: 0.86rem; font-weight: 700; margin-top: 2px; }
 .stg.done .cnt { color: var(--appr); }
 .stg.cur .cnt { color: var(--line); }
+.stg.part .dot { border-color: var(--appr); color: var(--appr); }
+.stg.part .cnt { color: var(--appr); }
+.stg.later .cnt { color: var(--muted); font-weight: 600; }
+.ptile.word b { font-size: 2.1rem; color: var(--appr); }
+.ptile b { color: var(--ink); }
 @media (max-width: 860px) {
   .stages { grid-template-columns: 1fr; gap: 18px; }
   .stg-line { left: 18px; right: auto; top: 20px; bottom: 20px; width: 5px; height: auto; background: linear-gradient(180deg, var(--appr) var(--fill), var(--rule) var(--fill)); }
@@ -1646,21 +1651,21 @@ const READINESS = [
   ["Draft the engagement plan","David","Done","done","Activities on each block page, from the day-one build to launch day.",false]
  ]},
  { group:"Now", when:"By Friday 4 December 2026", items:[
-  ["Share the plan with the team and book a meeting to agree it","David","Tuesday 1 December","doing","Meeting booked for Tuesday 1 December at 4.15 with Lilly, Reece, Jonathan, Danny and Gill. The agenda is on the Team meeting page. Danny and Gill's sign-off comes later. Record what is agreed on the Decisions page.",false],
+  ["Share the plan with the team and book a meeting to agree it","David","Done","done","Meeting held on Tuesday 1 December. The agenda is on the Team meeting page. Danny and Gill's sign-off comes later. Record what is agreed on the Decisions page.",false],
   ["Agree the plan with Jonathan","David","Done","done","Agreed 26 November: Jonathan delivers the weekly duty introductions as planned, one duty per session in project order.",false],
   ["Ask Jonathan which of his presentations exist, and for his portfolio tracker","David","By 4 December","todo","So his introductions line up with the briefs, and the duty evidence record can be built from his tracker. Nothing waits on it.",false],
   ["Ask DSIT what evidence they need for the 15 duties","David","Done","done","DSIT left it to us: the duties are evidenced through the HNC criteria, with short duty sections completing Duties 4, 6, 8, 9 and 10.",false],
   ["Send DSIT a short note of the evidence approach","David","By 4 December","todo","The Duty coverage page has what it needs: where each duty is evidenced, and the five duties completed by their duty sections.",false],
   ["Confirm Barnsley College's Pearson approval covers the Higher Nationals in Digital Technologies","David, with the exams office","By 4 December","todo","The step with the longest lead time. Pearson has two versions: Digital Technologies for England (QN 603/7868/2, England only, the one this portal follows) and the 2021 version (QN 603/7166/3). Check which one the approval is for. Approval for HN Computing may not cover either; if it does not, apply straight away.",true],
   ["Decide who teaches Unit 2 and who teaches Unit 15","David","Done","done","Reece: Unit 2. Lilly: Unit 15.",false],
-  ["Agree entry requirements and an initial skills check","David","Before interviews","todo","Pearson sets no formal entry requirements, but the college must make sure learners have a reasonable chance of success.",true]
+  ["Agree entry requirements and an initial skills check","David","Done","done","Pearson sets no formal entry requirements, but the college must make sure learners have a reasonable chance of success.",true]
  ]},
  { group:"Before the Christmas break", when:"December 2026", items:[
   ["Finish interviews and offer the 20 places","David","Before the break","todo","Use the agreed entry requirements and skills check.",false],
   ["Agree how learners are registered with Pearson, and what they receive for two units","David, with the exams office","Before the break","todo","Learners can only be assessed on a qualification they are registered on. Units 2 and 15 are the same in both versions, so the plan works with either; the briefs just need the right qualification title and number.",true],
   ["Choose the build tool and cloud AI service","Lilly","Before the break","todo","Her recommendation, so David can put the IT request in before Christmas.",false],
   ["Put in the IT request for the build tool, cloud AI service and learner accounts","David","Before the break","todo","IT needs time to set up accounts and licences. If the build uses Microsoft Foundry, it doubles as practice for the Azure exam.",false],
-  ["Send the timetable request: three days a week, with Jonathan's session first","David, with timetabling","Before the break","todo","The same pattern every week: Jonathan 3h, Lilly 7.5h and Reece 7.5h. Monday 3 May and Monday 31 May are bank holidays. If Monday is a teaching day, the sessions in weeks 15 and 19 need another slot.",false],
+  ["Send the timetable request: three days a week, with Jonathan's session first","David, with timetabling","Done","done","The same pattern every week: Jonathan 3h, Lilly 7.5h and Reece 7.5h. Monday 3 May and Monday 31 May are bank holidays. If Monday is a teaching day, the sessions in weeks 15 and 19 need another slot.",false],
   ["Start the placements: arrangements, projects and KPIs with each employer","David, with the placements team","Start before the break","todo","Each learner's process should come from their placement. Employers commit to the ratings and get the support checklist.",false],
   ["Start the project bank of real processes to automate","David","Start before the break","todo","A fallback for any learner whose placement cannot supply a suitable process. Needed by week 3.",false],
   ["Draft the Discover brief (Report 1)","David, checked by Lilly and Reece","Before the break","doing","First draft written on 26 November: Jonathan's Duty 1 assignment, pointed at a placement or project bank process, with the four Pass criteria, Duties 15 and 13 and optional Merit tasks built in. Part B is now a fill-in evidence pack, with about 400 words of writing in the whole brief. Lilly and Reece to review it, then agree the AI use rules and the Task 3 case study.",false],
@@ -2332,7 +2337,7 @@ function nextUp(){
   const cur = Math.max(0, READINESS.findIndex(g => g.items.some(i => i[3] !== "done")));
   const g = READINESS[cur];
   const todo = READINESS.slice(cur).flatMap(x => x.items.filter(i => i[3] !== "done")).slice(0, 3);
-  return `<div class="next"><div class="next-h"><span class="eyebrow">What happens next</span><b>${esc(g.group)}</b><span>${esc(g.when)}</span><span>${r.done} of ${r.total} launch steps done</span></div>
+  return `<div class="next"><div class="next-h"><span class="eyebrow">What happens next</span><b>${esc(g.group)}</b><span>${esc(g.when)}</span></div>
     <ol class="next-l">${todo.map(i => `<li><b>${esc(i[0])}</b><span>${esc(i[1])} · ${esc(i[2])}</span></li>`).join("")}</ol>
     <a class="next-a" href="#readiness">See the full set-up checklist</a></div>`;
 }
@@ -2429,23 +2434,27 @@ function viewHome(){
   const r = readinessCounts(), agreed = DECISIONS.agreed, open = DECISIONS.open;
   const cur = Math.max(0, READINESS.findIndex(g => g.items.some(i => i[3] !== "done")));
   const brDone = BRIEFS.filter(b => b[3] === "done").length, brDraft = BRIEFS.filter(b => b[3] === "draft").length;
-  const bar = segs => `<div class="pbar" role="img" aria-label="${segs.map(([n, , l]) => `${n} ${l}`).join(", ")}">${segs.filter(x => x[0]).map(([n, c]) => `<span class="${c}" style="flex:${n}"></span>`).join("")}</div>`;
+  /* each stage's deadline, so progress is judged against what is due now, not the whole list */
+  const STAGE_END = {"Already done": Date.UTC(2026, 10, 30), "Now": Date.UTC(2026, 11, 4), "Before the Christmas break": Date.UTC(2026, 11, 18), "Early January": Date.UTC(2027, 0, 15), "First four weeks": Date.UTC(2027, 1, 12), "During the course": Date.UTC(2027, 6, 16)};
+  const here = Math.max(0, READINESS.findIndex(g => (STAGE_END[g.group] || 0) >= TODAY));
+  const remaining = r.total - r.done, later = READINESS.slice(here + 1).reduce((t, g) => t + g.items.filter(x => x[3] !== "done").length, 0);
   const start = NOW.state === "before" ? (NOW.days < 7 ? [NOW.days, `day${NOW.days === 1 ? "" : "s"} until the course starts on Monday 18 January 2027`] : [Math.ceil(NOW.days / 7), "weeks until the course starts on Monday 18 January 2027"])
     : NOW.state === "week" ? [`Week ${NOW.w}`, "of 24 teaching weeks"] : NOW.state === "off" ? ["Week off", esc(NOW.name)] : ["Done", `The course ended on Friday ${lastDay()}`];
   const tiles = [
-    [`${start[0]}`, start[1], "", " first"],
-    [`${r.done}<small>of ${r.total}</small>`, `set-up steps done${r.doing ? `, ${r.doing} in progress` : ""}`, bar([[r.done, "d", "done"], [r.doing, "g", "in progress"], [r.todo, "t", "to do"]]), ""],
-    [`${agreed.length}<small>agreed</small>`, `planning decisions made, ${open.length} still open`, bar([[agreed.length, "d", "agreed"], [open.length, "t", "still open"]]), ""],
-    [`${brDone + brDraft}<small>of ${BRIEFS.length}</small>`, `assignment briefs drafted${brDone ? `, ${brDone} verified` : ""}`, bar([[brDone, "d", "verified"], [brDraft, "g", "drafted"], [BRIEFS.length - brDone - brDraft, "t", "to write"]]), ""]
+    [`${start[0]}`, start[1], " first"],
+    [`${agreed.length}`, `planning decisions agreed, including the delivery model, the six reports and the dates. ${open.length} more are being worked through.`, ""],
+    [`${r.done}`, `set-up steps done.${remaining && later * 2 > remaining ? " Most of the rest are not due until January or once the course is running." : ""}`, ""],
+    [brDraft + brDone ? "Drafted" : "To write", brDraft + brDone ? `The first assignment brief (Discover). The other ${BRIEFS.length - 1} are due once the course is running.` : "The first assignment brief (Discover), due before Christmas.", " word"]
   ];
-  const n = READINESS.length, fill = n > 1 ? Math.round(100 * cur / (n - 1)) : 0;
-  const stages = READINESS.map((g, i) => { const t = g.items.length, d = g.items.filter(x => x[3] === "done").length, state = d === t ? "done" : i === cur ? "cur" : "later";
-    return `<div class="stg ${state}"><span class="dot">${state === "done" ? "✓" : i + 1}</span>${state === "cur" ? '<span class="here">We are here</span>' : ""}<b>${esc(g.group === "Already done" ? "Groundwork" : g.group)}</b><span class="when">${esc(g.when || "Before the plan was shared")}</span><span class="cnt">${d} of ${t} done</span></div>`; }).join("");
+  const n = READINESS.length, fill = n > 1 ? Math.round(100 * here / (n - 1)) : 0;
+  const stages = READINESS.map((g, i) => { const t = g.items.length, d = g.items.filter(x => x[3] === "done").length;
+    const state = d === t ? "done" : i === here ? "cur" : i < here ? "part" : "later";
+    const cnt = d === t ? "Complete" : i > here ? `${t} steps, not due yet` : `${d} of ${t} done`;
+    return `<div class="stg ${state}"><span class="dot">${d === t ? "✓" : i + 1}</span>${i === here ? '<span class="here">We are here</span>' : ""}<b>${esc(g.group === "Already done" ? "Groundwork" : g.group)}</b><span class="when">${esc(g.when || "Before the plan was shared")}</span><span class="cnt">${cnt}</span></div>`; }).join("");
   return `<div class="wrap home3">
     <section class="prog-hero"><span class="eyebrow">AI Career Launchpad · Barnsley College · Level 4</span><h1>Planning progress</h1>
       <p class="lede">A new 24-week course in AI and automation for adults, starting Monday 18 January 2027. This page shows how far the planning has got. Updated ${PORTAL_UPDATED}.</p></section>
-    <section class="ptiles">${tiles.map(([big, label, b, cls]) => `<div class="ptile${cls}"><b>${big}</b><span>${label}</span>${b}</div>`).join("")}</section>
-    <div class="pkey"><span><i class="d"></i>Done or agreed</span><span><i class="g"></i>In progress or drafted</span><span><i class="t"></i>Still to do</span></div>
+    <section class="ptiles">${tiles.map(([big, label, cls]) => `<div class="ptile${cls}"><b>${big}</b><span>${label}</span></div>`).join("")}</section>
     <section><h2>Where the planning is</h2><div class="stages" style="--fill:${fill}%"><span class="stg-line" aria-hidden="true"></span>${stages}</div></section>
     <section>${nextUp()}</section>
     <section><h2>Agreed so far</h2><div class="agreed">${agreed.map(d => `<span>${esc(d[0])}</span>`).join("")}</div>
