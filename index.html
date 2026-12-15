@@ -1673,13 +1673,131 @@ summary{cursor:pointer}
 }
 @media screen and (max-width:405px){.filt[aria-label="Show the plan for"]{display:grid;grid-template-columns:1fr 1fr}}
 @media print{.paper-only{display:inline!important}}
+/* Staff overview */
+main .wrap.staff-desk {max-width:1250px;padding:29px 32px 31px;gap:22px}
+.desk-hero{display:grid;grid-template-columns:1fr minmax(205px,30%);gap:14px 28px;align-items:center}
+.desk-copy{min-width:0}
+.desk-kicker,.live-pane small{display:block;font-size:11px;font-weight:700;letter-spacing:1.32px;text-transform:uppercase;color:var(--line);margin-bottom:6px}
+.desk-copy h1{font-size:clamp(30px,3vw,39px)}
+.desk-copy p{font-size:15px;line-height:1.52;max-width:76ch;margin:9px 0 5px;color:var(--softink)}
+.desk-art{width:100%;max-width:327px;justify-self:center;color:#4d6998}
+.desk-link{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:630;line-height:1.4;color:var(--line);white-space:nowrap;text-decoration:none}
+.desk-link svg{height:15px;width:15px}
+.desk-link:hover{text-decoration:underline;text-underline-offset:3px}
+.desk-meta{display:flex;align-items:center;grid-column:1/-1;flex-wrap:wrap;gap:10px 0;color:var(--softink);font-size:13.5px;line-height:1.5;font-weight:530}
+.desk-meta a{display:flex;gap:8px;align-items:center;text-decoration:none}
+.desk-meta a:hover{color:var(--line)}
+.desk-meta a+a{margin-left:22px;border-left:1px solid var(--rule);padding-left:22px}
+.desk-meta svg{color:var(--muted);width:17px;height:17px}
+.desk-grid{display:grid;grid-template-columns:minmax(0,.96fr) minmax(0,1.04fr);gap:18px}
+.desk-panel{min-width:0;border-radius:15px;background:var(--surface);border:1px solid var(--rule);box-shadow:0 2px 5px var(--lift);padding:20px 24px 14px;display:flex;flex-direction:column}
+.desk-top{display:flex;justify-content:space-between;align-items:center;gap:6px 12px;flex-wrap:wrap;margin-bottom:8px}
+.desk-top h2{font-size:19px;letter-spacing:-.55px;margin:0}
+.desk-actions{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;justify-content:space-around;flex:1}
+.desk-actions li{margin:0;padding:0;flex:1;display:flex}
+.desk-actions a,.desk-news a{display:flex;align-items:center;width:100%;gap:13px;font-size:14px;text-decoration:none;line-height:1.35;padding:9px 0}
+.desk-actions li+li,.desk-news a+a{border-top:1px solid var(--rule)}
+.desk-num{display:grid;place-items:center;background:var(--office-bg);border-radius:8px;flex:0 0 29px;height:29px;color:var(--office-ink);font-size:13px;font-weight:700}
+.desk-actions b,.desk-news b,.desk-meter b,.live-pane b,.day-pair b{font-weight:620}
+.desk-actions small{display:block;font-size:12.5px;color:var(--muted);line-height:1.37;margin-top:2px}
+.desk-actions svg,.desk-meter svg,.desk-news svg,.live-due svg{margin-left:auto;color:var(--muted);width:15px;height:15px}
+.desk-actions a:hover b,.desk-news a:hover b,.desk-meter:hover>span:first-child,.live-pane a:hover strong,.live-pane a:hover b{color:var(--line);text-decoration:underline;text-underline-offset:3px}
+.desk-meter{display:grid;align-content:center;flex:1;gap:10px;text-decoration:none;padding:12px 0}
+.desk-meter>span{display:flex;align-items:center;gap:12px;font-size:14.5px}
+.desk-meter+.desk-meter{border-top:1px solid var(--rule)}
+.desk-meter>div{background:var(--office-bg);height:8px;border-radius:8px;overflow:hidden}
+.desk-meter i{display:block;height:100%;border-radius:8px}
+.desk-meter .meter-key{justify-content:space-between;font-size:13px;color:var(--muted)}
+.meter-key b{color:var(--ink)}
+.record-date{font-size:12px;color:var(--muted);margin:9px 0 3px}
+.day-pair{display:grid;grid-template-columns:minmax(76px,.79fr) minmax(0,1.72fr) minmax(84px,1fr);align-items:center;gap:7px;padding:8px 0;font-size:13px;color:var(--softink);flex:1}
+.day-pair+.day-pair{border-top:1px solid var(--rule)}
+.day-pair b{color:var(--ink)}
+.one-day{grid-column:2/-1}
+.day-head,.day-head b{font-size:12px;color:var(--muted);font-weight:550}
+.day-head{flex:none}
+.desk-news{display:flex;flex-direction:column;flex:1}
+.desk-news a{flex:1;gap:14px;color:var(--muted);font-size:13px}
+.desk-news b{display:block;color:var(--ink);margin-bottom:3px;font-size:14px}
+.desk-news time{align-self:flex-start;white-space:nowrap;flex:none;font-size:12px;min-width:43px;font-weight:550;margin-top:2px}
+.desk-extras{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.live-lead,.live-due{display:grid;align-content:center;flex:1;gap:4px;position:relative;padding:13px 0;text-decoration:none}
+.live-lead small,.live-due small{margin:0}
+.live-lead strong{font-size:21px;line-height:1.3;letter-spacing:-.55px}
+.live-lead span,.live-due span{color:var(--muted);font-size:13px}
+.live-due{border-top:1px solid var(--rule);padding-right:20px}
+.live-due svg{position:absolute;right:0;top:calc(50% - 8px)}
+.live-due b{line-height:1.3;font-size:17px}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .desk-art{color:#7693c3;--surface:#f1f6ff}}
+@media screen and (max-width:1050px){
+ main .wrap.staff-desk{padding-inline:22px}
+ .desk-panel{padding:17px 18px 12px}
+ .desk-grid{gap:14px}
+ .desk-meta a+a{margin-left:15px;padding-left:15px}
+ .day-pair{font-size:12.5px}
+ .desk-art{max-width:270px}
+ .desk-actions a{gap:10px}
+}
+@media screen and (max-width:870px){
+ .desk-grid{grid-template-columns:minmax(0,1fr)}
+ .desk-meta{display:grid;grid-template-columns:1fr 1fr}
+ .desk-meta a+a{margin-left:0;padding-left:0;border:0}
+ .desk-meter{padding:15px 0}
+ .day-pair{font-size:13px}
+ .desk-art{width:100%}
+ .desk-copy p{font-size:14px}
+ .desk-extras{grid-template-columns:1fr;gap:6px}
+ .desk-hero{gap:13px 10px}
+}
+@media screen and (max-width:650px){
+ main .wrap.staff-desk{padding:20px 15px 26px;gap:17px}
+ .desk-hero{display:block}
+ .desk-art{display:none}
+ .desk-meta{margin-top:14px;grid-template-columns:1fr 1fr;gap:8px;font-size:12px;line-height:1.38}
+ .desk-meta a{gap:6px}
+ .desk-meta svg{width:15px;height:15px}
+ .desk-top h2{font-size:17px;letter-spacing:-.4px}
+ .desk-panel{padding:16px 15px 10px;border-radius:12px}
+ .desk-actions li a,.desk-news a{padding:11px 0}
+ .desk-actions b{font-size:13.5px}
+ .desk-link{font-size:12.5px;gap:4px}
+ .day-pair{grid-template-columns:71px 1.42fr minmax(70px,1fr);font-size:12px;line-height:1.4;gap:5px}
+ .desk-news a{gap:10px}
+ .desk-meter{gap:6px;padding:11px 0}
+ .desk-meter>span{font-size:14px}
+ .desk-meter .meter-key,.desk-actions small{font-size:12px}
+ .desk-grid{gap:13px}
+ .record-date{font-size:11.5px}
+}
+@media screen and (max-width:390px){
+ .desk-meta a{align-items:flex-start}
+ .desk-meta svg{margin-top:1px}
+ .desk-panel{padding-inline:12px}
+ .desk-actions a{gap:8px}
+ .desk-num{height:24px;flex-basis:24px}
+ .desk-top h2{font-size:16px}
+ .desk-top{gap:8px}
+ .desk-copy h1{font-size:28px}
+}
+@media print{
+ main .wrap.staff-desk{padding:10px 0;gap:15px}
+ .desk-panel{padding:12px;break-inside:avoid}
+ .desk-meta a+a{padding-left:8px;margin-left:8px}
+ .desk-art{width:85%}
+ .desk-top h2{font-size:14px}
+ .desk-meta,.desk-link,.desk-actions a,.desk-actions small,.day-pair,.desk-news a,.desk-news b,.desk-meter>span,.desk-meter .meter-key,.record-date{font-size:9pt}
+ .desk-grid{gap:10px}
+ .desk-extras{display:none}
+ .desk-meta svg,.desk-actions svg,.desk-link svg,.desk-news svg,.desk-meter svg{display:none}
+}
+
 </style>
 </head>
 <body>
 <button class="skip" type="button" id="skip">Skip to content</button>
 <header class="site-head">
  <div class="head-inner">
-  <a href="#timetable" class="la-brand" aria-label="AI Career Launchpad timetable">
+  <a href="#home" class="la-brand" aria-label="AI Career Launchpad home">
     <svg width="38" height="38" viewBox="0 0 40 40" fill="none" aria-hidden="true">
       <rect width="40" height="40" rx="11" fill="#C30D35"/>
       <path d="M7 24 19 8h5l-12 16H7Z" fill="#FFB8C5"/>
@@ -1703,7 +1821,7 @@ summary{cursor:pointer}
 </header>
 <main id="main" tabindex="-1"></main>
 <dialog id="sessionDialog" aria-labelledby="sessionTitle"></dialog>
-<footer><div class="wrap compact-foot"><div><span>Staff portal</span><a href="#changelog">Draft v4.9</a><span>14 December 2026</span></div>
+<footer><div class="wrap compact-foot"><div><span>Staff portal</span><a href="#changelog">Draft v4.10</a><span>15 December 2026</span></div>
  <details><summary>Sources and status</summary><div class="credits">
  <p>Draft for the delivery team. See <a href="#decisions">Decisions</a> for what the team has agreed.</p>
  <p>Sources: Skills England ST1512 AI and Automation Practitioner (duties and KSBs as published in version 2.0; version 2.1 changed only the assessment plan); Pearson BTEC Higher Nationals in Digital Technologies for England specification, Issue 3, August 2026 (Units 2 and 15 are the same units in the 2021 version); Barnsley College 24-week duty planner; Jonathan's planner and materials (shared 19 November 2026); DSIT's requirement that all 15 duties are covered (November 2026); Microsoft Learn (Azure AI Fundamentals, and Agent Builder in Microsoft 365 Copilot); City &amp; Guilds (assessment methods for ST1512, for the next stage ideas).</p>
@@ -2400,7 +2518,7 @@ function mdTable(){
 }
 function viewChangelog(){
   return `<div class="wrap"><section><span class="eyebrow">Version history</span><h1>What changed, and when</h1><p class="lede">Every update to the portal, newest first.</p>
-      <div class="folds" style="margin-top:14px">${fold("Version 4.9", "14 December 2026", `<ul class="newlist"><li><a href="#timetable">Timetable</a> opens first. Choose any teaching week or open a session to see its details.</li><li><a href="#weeks">Week plans</a>, <a href="#mine">My plan</a>, <a href="#assessment">Reports</a> and <a href="#home">Planning</a> are available from the main menu. More opens the rest of the portal.</li><li>Session times, report deadlines and proposed staffing are unchanged.</li></ul>`, true)}${fold("Version 4.8.1", "14 December 2026", `<ul class="newlist">
+      <div class="folds" style="margin-top:14px">${fold("Version 4.10", "15 December 2026", `<ul class="newlist"><li><a href="#home">Home</a> brings the course overview, priorities and recent changes together. During term it shows the teaching week and the next report deadline.</li><li><a href="#timetable">Timetable</a> still opens the full interactive week. The <a href="#progress">planning record</a> is available under More.</li><li>The timetable, report dates and provisional Friday review arrangements are unchanged.</li></ul>`, true)}${fold("Version 4.9", "14 December 2026", `<ul class="newlist"><li><a href="#timetable">Timetable</a> opens first. Choose any teaching week or open a session to see its details.</li><li><a href="#weeks">Week plans</a>, <a href="#mine">My plan</a>, <a href="#assessment">Reports</a> and <a href="#progress">Planning</a> are available from the main menu. More opens the rest of the portal.</li><li>Session times, report deadlines and proposed staffing are unchanged.</li></ul>`)}${fold("Version 4.8.1", "14 December 2026", `<ul class="newlist">
         <li><b>Friday mornings.</b> David is the provisional lead for the 9:00 to 9:45 placement review. Reece takes Workshop A from 9:45. The <a href="#decisions/friday-lead">staffing decision</a> remains open.</li>
         <li><b>Staff hours.</b> The <a href="#team/friday-review">team comparison</a>, personal plans and week 1 detail now reflect the proposed handover. Learner hours and submission dates stay the same.</li>
         <li><b>Planning checks.</b> Week 19 flags the timing of higher grade support. The course overview distinguishes the two HNC units from the apprenticeship duties.</li></ul>`)}${fold("Version 4.8", "14 December 2026", `<ul class="newlist">
@@ -2667,9 +2785,13 @@ const reviewOptions = () => `<section id="friday-review" class="fri-review" aria
   </section>`;
 const wc = w => { const d = wkDay(w); return `${d.getUTCDate()} ${MON[d.getUTCMonth()]}`; };
 /* today, and where it falls in the course (add ?today=2027-03-10 to the address to preview a date) */
-const TODAY = (() => { const q = new URLSearchParams(location.search).get("today"); const d = q && /^\d{4}-\d{2}-\d{2}$/.test(q) ? new Date(q + "T12:00:00Z") : new Date(); return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()); })();
+const TODAY = (() => { const q = new URLSearchParams(location.search).get("today"); if(q && /^\d{4}-\d{2}-\d{2}$/.test(q) && Number.isFinite(Date.parse(q)))return Date.parse(q);
+ const bits=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/London",day:"numeric",month:"numeric",year:"numeric"}).formatToParts(new Date());
+ const part=k=>Number(bits.find(v=>v.type===k).value);
+ return Date.UTC(part("year"),part("month")-1,part("day")); })();
 const NOW = (() => {
   if (TODAY < TEACH[0]) return {state:"before", days:Math.round((TEACH[0] - TODAY) / DAY)};
+  if (TODAY > TEACH[23] + 4*DAY) return {state:"after"};
   for (let i = 0; i < 24; i++) if (TODAY >= TEACH[i] && TODAY < TEACH[i] + WEEK) return {state:"week", w:i + 1};
   const off = BREAKS.find(b => TODAY >= b[0] && TODAY < b[0] + WEEK);
   if (off) return {state:"off", name:off[1], next:TEACH.findIndex(t => t > TODAY) + 1};
@@ -2865,7 +2987,7 @@ function blockStrip(list){
 
 /* ---------- VIEWS ---------- */
 const GROUPS = [
- {label:"Planning", pages:[["timetable","Timetable"],["home","Planning progress"],["course","The course at a glance"]]},
+ {label:"Planning", pages:[["home","Home"],["timetable","Timetable"],["progress","Planning progress"],["course","The course at a glance"]]},
  {label:"Weeks", pages:[["weeks","Week plans"],["sow","Scheme of work"]], hidden:[...BLOCKS.map(b => [b.id, b.name + " block", "weeks"]), ["sow-lilly","Lilly's sessions","sow"], ["sow-reece","Reece's sessions","sow"], ["sow-week1","Week 1 in detail","sow"]]},
  {label:"Reports", pages:[["assessment","The six reports"],["azure","Azure exam"]], hidden:STEPS.map(s => ["report" + s.n, s.name, "assessment"])},
  {label:"Team", pages:[["team","Staff roles and hours"],["mine","My plan"],["evaluation","Evaluation"]]},
@@ -2984,14 +3106,14 @@ const homeExplore = () => `<div class="explore">${[
   ["#readiness", ICON.improve, "Getting ready", "What still needs doing before 18 January"]
 ].map(([h, ic, t, d]) => `<a href="${h}"><span class="ic">${ic}</span><b>${t}</b><span>${d}</span><span class="go" aria-hidden="true">→</span></a>`).join("")}</div>`;
 /* ---------- v4.6: FRONT PAGE, planning progress at a glance ---------- */
-const PORTAL_UPDATED = "14 December 2026";
-function viewHome(){
+const PORTAL_UPDATED = "15 December 2026";
+function viewProgress(){
   const r = readinessCounts(), agreed = DECISIONS.agreed, open = DECISIONS.open;
   const cur = Math.max(0, READINESS.findIndex(g => g.items.some(i => i[3] !== "done")));
   const brDone = BRIEFS.filter(b => b[3] === "done").length, brDraft = BRIEFS.filter(b => b[3] === "draft").length;
   /* each stage's deadline, so progress is judged against what is due now, not the whole list */
   const STAGE_END = {"Already done": Date.UTC(2026, 10, 30), "Now": Date.UTC(2026, 11, 4), "Before the Christmas break": Date.UTC(2026, 11, 18), "Early January": Date.UTC(2027, 0, 15), "First four weeks": Date.UTC(2027, 1, 12), "During the course": Date.UTC(2027, 6, 16)};
-  const here = Math.max(0, READINESS.findIndex(g => (STAGE_END[g.group] || 0) >= TODAY));
+  const here = NOW.state==="after" ? READINESS.length-1 : Math.max(0, READINESS.findIndex(g => (STAGE_END[g.group] || 0) >= TODAY));
   const remaining = r.total - r.done, later = READINESS.slice(here + 1).reduce((t, g) => t + g.items.filter(x => x[3] !== "done").length, 0);
   const start = NOW.state === "before" ? (NOW.days < 7 ? [NOW.days, `day${NOW.days === 1 ? "" : "s"} until the course starts on Monday 18 January 2027`] : [Math.ceil(NOW.days / 7), "weeks until the course starts on Monday 18 January 2027"])
     : NOW.state === "week" ? [`Week ${NOW.w}`, "of 24 teaching weeks"] : NOW.state === "off" ? ["Week off", esc(NOW.name)] : ["Done", `The course ended on Friday ${lastDay()}`];
@@ -3005,13 +3127,13 @@ function viewHome(){
   const stages = READINESS.map((g, i) => { const t = g.items.length, d = g.items.filter(x => x[3] === "done").length;
     const state = d === t ? "done" : i === here ? "cur" : i < here ? "part" : "later";
     const cnt = d === t ? "Complete" : i > here ? `${t} steps, not due yet` : `${d} of ${t} done`;
-    return `<div class="stg ${state}"><span class="dot">${d === t ? "✓" : i + 1}</span>${i === here ? '<span class="here">We are here</span>' : ""}<b>${esc(g.group === "Already done" ? "Groundwork" : g.group)}</b><span class="when">${esc(g.when || "Before the plan was shared")}</span><span class="cnt">${cnt}</span></div>`; }).join("");
+    return `<div class="stg ${state}"><span class="dot">${d === t ? "✓" : i + 1}</span>${i === here && NOW.state!=="after" ? '<span class="here">We are here</span>' : ""}<b>${esc(g.group === "Already done" ? "Groundwork" : g.group)}</b><span class="when">${esc(g.when || "Before the plan was shared")}</span><span class="cnt">${cnt}</span></div>`; }).join("");
   return `<div class="wrap home3">
     <section class="prog-hero"><span class="eyebrow">AI Career Launchpad · Barnsley College · Level 4</span><h1>Planning progress</h1>
-      <p class="lede">A new 24-week course in AI and automation for adults, starting Monday 18 January 2027. This page shows how far the planning has got. <a href="#changelog">Draft v4.9</a> · ${PORTAL_UPDATED}.</p></section>
+      <p class="lede">Set-up tasks and decisions as recorded on ${UPDATED}. <a href="#changelog">Draft v4.10</a> · ${PORTAL_UPDATED}.</p></section>
     <section class="ptiles">${tiles.map(([big, label, cls]) => `<div class="ptile${cls}"><b>${big}</b><span>${label}</span></div>`).join("")}</section>
     <section><h2>Where the planning is</h2><div class="stages" style="--fill:${fill}%"><span class="stg-line" aria-hidden="true"></span>${stages}</div></section>
-    <section>${nextUp()}</section>
+    ${NOW.state==="before"?`<section>${nextUp()}</section>`:""}
     <section>${fold("Agreed so far ("+agreed.length+")","",`<div class="agreed">${agreed.map(d => `<span>${esc(d[0])}</span>`).join("")}</div>`)}
       <p class="small-note" style="margin-top:12px"><b>For review</b> · David is pencilled in for the <a href="#team/friday-review">Friday review, 9:00 to 9:45</a>. Reece starts Workshop A at 9:45. <a href="#decisions">See all ${open.length} open decisions</a>.</p></section>
     <section><h2>Course information</h2><div class="explore three">${[
@@ -3025,7 +3147,7 @@ function viewCourse(){
   const key = null, P = null;
   const picker = `<div class="who-pick" role="group" aria-label="Show the home page for"><span>${key ? "Showing the home page for" : "I am"}</span>${Object.entries(PEOPLE).map(([k, p]) => `<button type="button" data-person="${k}" aria-pressed="${k === key}">${p.name}</button>`).join("")}${key ? `<button type="button" data-person="">Everyone</button>` : ""}</div>`;
   const about = moreDetail([
-    fold("What’s new in version 4.9", "Updated 14 December 2026", `<ul class="newlist"><li><a href="#timetable">Timetable</a> opens first. Choose any teaching week or open a session to see its details.</li><li><a href="#weeks">Week plans</a>, <a href="#mine">My plan</a>, <a href="#assessment">Reports</a> and <a href="#home">Planning</a> are available from the main menu. More opens the rest of the portal.</li><li>Session times, report deadlines and proposed staffing are unchanged.</li></ul><p><a href="#changelog">Version history</a></p>`),
+    fold("What’s new in version 4.10", "Updated 15 December 2026", `<ul class="newlist"><li><a href="#home">Home</a> brings the course overview, priorities and recent changes together. During term it shows the teaching week and the next report deadline.</li><li><a href="#timetable">Timetable</a> still opens the full interactive week. The <a href="#progress">planning record</a> is available under More.</li><li>The timetable, report dates and provisional Friday review arrangements are unchanged.</li></ul><p><a href="#changelog">Version history</a></p>`),
     fold("How the evidence fits together", "Two HNC units and 15 occupational duties", `${fitDiagram()}`),
     fold("Key terms", "Duty, KSB, criteria codes and the other words used here", `<dl class="terms">
       <dt>Duty</dt><dd>One of the 15 tasks in the AI and Automation Practitioner apprenticeship standard (ST1512). DSIT, a key funding partner, requires all 15 to be covered.</dd>
@@ -3538,7 +3660,7 @@ function viewReadiness(){
   const cur = Math.max(0, READINESS.findIndex(g => g.items.some(i => i[3] !== "done")));
   let n = 0;
   const tasks = g => `<div class="tasks">${g.items.map(([what,owner,when,st,note,pr]) => { n++; return `
-      <div class="task ${st}${mine(owner) ? " cl" : ""}">
+      <div id="task-${slug(what).slice(2)}" class="task ${st}${mine(owner) ? " cl" : ""}">
         <div class="task-main">
           <p class="task-what"><span class="stepn">${st === "done" ? "✓" : n - 1}</span>${esc(what)}</p>
           ${note ? `<p class="task-note">${esc(note)}</p>` : ""}
@@ -3980,7 +4102,180 @@ window.addEventListener("beforeprint", () => { const shut = [...document.querySe
 window.addEventListener("afterprint", () => { printOpened.forEach(d => d.open = false); printOpened = []; });
 
 /* ---------- ROUTER ---------- */
-const VIEWS = { timetable:viewTimetable, home:viewHome, changelog:viewChangelog, meeting:viewMeeting, weeks:viewWeeks, mine:viewMine, team:viewTeam, assessment:viewAssessment, mapping:viewMapping, materials:viewMaterials, evaluation:viewEvaluation, readiness:viewReadiness, decisions:viewDecisions };
+const deskArt=`<svg class="desk-art" viewBox="0 0 330 138" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
+ <defs>
+ <pattern id="deskDots" width="11" height="11" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r=".8" fill="currentColor" opacity=".22"/></pattern>
+ <linearGradient id="deskSheen" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#eef4ff"/><stop offset="1" stop-color="#c3d4f7"/></linearGradient>
+ </defs>
+ <rect x="2" y="8" width="326" height="125" fill="url(#deskDots)"/>
+ <g stroke="currentColor" stroke-width="1.55">
+  <path d="M8 62h32m-19 8h25M80 71h21q8 0 8-8V44q0-7 8-7h21m-58 42h23q11 0 11 10v6q0 8 8 8h14m-54-33h54m60 1h32q8 0 8-8v-4q0-9 9-9h19m-73 32h26q9 0 9 9v5q0 8 8 8h28m31-32h29m-24 7h13" opacity=".7"/>
+  <g fill="var(--surface)"><path d="M30 49l31-14 32 14v39L61 103 30 88Z" fill="url(#deskSheen)"/><path d="m30 49 31 15 32-15-32-14Z"/><path d="M61 64v39M30 61l31 15 32-15M30 74l31 15 32-15"/><path d="M49 58V48l18-8"/>
+   <path d="M118 53 165 30l47 23v32l-47 24-47-24Z" fill="#c2d6fa"/><path d="m118 74 47 23 47-23M118 63l47 24 47-24"/><path d="m118 53 47 24 47-24-47-23Z"/><path d="M165 77v32"/>
+   <path d="M135 48v11l30 15 30-15V48" fill="#99b7ec"/>
+   <path d="m135 48 30 15 30-15-30-15Z" fill="url(#deskSheen)"/>
+   <path d="m165 35 4 9 13 4-13 4-4 9-4-9-13-4 13-4Z" fill="#c31642" stroke="#aa163c"/>
+   <path d="M250 40v57l39 12V52Z" fill="#becff5"/>
+   <path d="M256 34v58l39 12V46Z" fill="url(#deskSheen)"/>
+   <path d="M263 29v57l39 12V50l-10-12Z"/><path d="m292 38 0 10 10 2M271 45l13 4m-13 6 22 7m-22 2 17 5m-17 4 11 4"/>
+   <circle cx="298" cy="86" r="13" fill="#c31642" stroke="#aa163c"/><path d="m292 86 4 4 8-9" stroke="white" stroke-width="2.5"/>
+  </g>
+  <path d="M148 22v-7m18 5V8m17 14v-8M90 99v9m-4-4h8m136-83v8m-4-4h8m-45 88v9m-4-5h8" opacity=".65"/>
+ </g>
+ <g fill="#c31642"><circle cx="109" cy="50" r="3"/><circle cx="113" cy="90" r="3"/><circle cx="236" cy="62" r="3"/><circle cx="226" cy="95" r="3"/></g>
+</svg>`;
+
+/* The staff home uses the same schedule, readiness record and assessment dates as the detail pages. */
+const deskLink=(href,label)=>`<a class="desk-link" href="${href}">${label} ${uiIcon("arrow")}</a>`;
+const deskHead=(text,href,label)=>`<div class="desk-top"><h2>${text}</h2>${deskLink(href,label)}</div>`;
+const deskTasks=()=>READINESS.flatMap((g,index)=>g.items.map(t=>({group:index,task:t,href:"#readiness/task-"+slug(t[0]).slice(2)})));
+const newsItems=[
+ ["15 Dec","Course overview","Home now brings together priorities, decisions and the week ahead.","#changelog"],
+ ["14 Dec","Weekly timetable","Open a session for details or select any of the 24 weeks.","#timetable"],
+ ["14 Dec","Friday review","David is the proposed lead from 09:00 to 09:45. Reece takes Workshop A at 09:45.","#decisions/friday-lead"]
+];
+function deskNews(){
+ return `<section class="desk-panel news-pane" id="updates">${deskHead("Latest updates","#changelog","History")}
+ <div class="desk-news">${newsItems.map(([d,h,t,url])=>`<a href="${url}"><time datetime="2026-12-${d.slice(0,2)}">${d}</time><span><b>${h}</b>${t}</span>${uiIcon("next")}</a>`).join("")}</div>
+ </section>`;
+}
+function deskStatus(){
+ const r=readinessCounts(),yes=DECISIONS.agreed.length,pending=DECISIONS.open.length;
+ const status=(label,url,n,total,tail,colour)=>`<a class="desk-meter" href="${url}">
+ <span><b>${label}</b>${uiIcon("next")}</span><div aria-hidden="true"><i style="width:${100*n/Math.max(1,total)}%;background:var(--${colour})"></i></div>
+ <span class="meter-key">${tail}</span></a>`;
+ return `<section id="progress" class="desk-panel progress-pane">${deskHead("Planning progress","#progress","Full record")}
+ ${status("Decisions","#decisions",yes,yes+pending,`<span><b>${yes}</b> agreed</span><span><b>${pending}</b> open</span>`,"jl")}
+ ${status("Set-up checklist","#readiness",r.done,r.total,`<span><b>${r.done} of ${r.total}</b> tasks complete</span><span><b>${r.doing}</b> in progress</span>`,"ll")}
+ <p class="record-date">Planning figures recorded ${UPDATED}.</p></section>`;
+}
+function deskRows(rows){
+ return `<ol class="desk-actions">${rows.map(([title,timing,href],i)=>`<li><a href="${href}"><span class="desk-num">${i+1}</span><span><b>${esc(title)}</b><small>${esc(timing)}</small></span>${uiIcon("next")}</a></li>`).join("")}</ol>`;
+}
+function deskBefore(){
+ const items=deskTasks().filter(t=>t.task[3]!=="done");
+ const jan=TODAY>=Date.UTC(2027,0,1);
+ const targets=jan?[
+  ["Set up the shared Teams","Set up the shared Teams folder"],
+  ["Share the slides for the first","Share the slides for Duties 1 and 15"],
+  ["Get the course tool ready","Test accounts for the first build"],
+  ["Internally verify the Discover","Verify the Discover brief"]
+ ]:[
+  ["Send DSIT","Send DSIT the evidence plan for all 15 duties"],
+  ["Agree how learners are registered","Confirm Pearson registration and certification"],
+  ["Choose the build tool","Choose the build tool and cloud AI service"],
+  ["Start the placements","Agree placement dates and projects with employers"]
+ ];
+ const selected=[];
+ for(const [prefix,short] of targets){
+  const row=items.find(o=>o.task[0].startsWith(prefix));
+  if(row)selected.push({...row,short});
+ }
+ for(const row of items){
+  if(selected.length>=4)break;
+  if(!selected.some(o=>o.href===row.href))selected.push(row);
+ }
+ const rows=selected.map(({task:[t,owner,when],href,short})=>[short||t,owner.replace(/;/g,",")+" · "+(when==="Meeting this week"?"Week of 14 December":when.replace("the break","Christmas")),href]);
+ return `<section id="priorities" class="desk-panel priority-pane">${deskHead("Next priorities","#readiness","All tasks")}
+ ${rows.length?deskRows(rows):"<p>The set-up checklist is complete.</p>"}</section>`;
+}
+function deskProgramme(w){
+ const days=calendarData(w);
+ const shortName=s=>s.id==="mon-am"?"Jonathan with Reece":s.id==="fri-review"?"David (provisional)":s.person;
+ const lines=days.map((d,i)=>{
+  const closed=d.slots.length===1, title=d.slots[0].title;
+  let text;
+  if(closed)text=`<span class="one-day">${esc(title)}${i===2&&!w?' · expected to start in week 3 or 4':i===2&&w<=2?' · arrangements to confirm':title==="Demo Day"?' · date to confirm':""}</span>`;
+  else{
+   const morning=d.slots.slice(0,-1).map(shortName).join(", then ");
+   text=`<span>${esc(morning)}</span><span>${esc(shortName(d.slots.at(-1)))}</span>`;
+  }
+  return `<div class="day-pair"><b>${["Mon","Tue","Wed & Thu","Fri"][i]}</b>${text}</div>`;
+ }).join("");
+ const note=w===24?"Confirm whether Demo Day is on Thursday or Friday.":w&&holDay(w,5)?"The college closes for Good Friday, so the Report 3 deadline moves to Tuesday.":w&&holDay(w,1)?"The college is closed on Monday. Changes to Lilly’s sessions are provisional.":"The proposed Friday handover is at 09:45.";
+ return `<section id="week-preview" class="desk-panel glimpse-pane">${deskHead(w?"Week "+w+" timetable":"Typical week",calLink(w),"Full timetable")}
+ <div class="day-pair day-head"><b>Day</b><span>09:00 to 12:00</span><span>13:00 to 16:30</span></div>${lines}
+ <p class="record-date">${note}</p></section>`;
+}
+function nextHandIn(){
+ const clock=new Date();
+ const simulated=/^\d{4}-\d{2}-\d{2}$/.test(new URLSearchParams(location.search).get("today")||"");
+ const minute=simulated?"00:00":clock.toLocaleTimeString("en-GB",{timeZone:"Europe/London",hour:"2-digit",minute:"2-digit",hourCycle:"h23"});
+ for(const s of STEPS){
+  const w=s.checkpoint.week, day=wkDay(w,w===10?1:4).getTime();
+  if(day>TODAY || (day===TODAY&&minute<"16:30"))return {s,day};
+ }
+ return null;
+}
+function deskTeaching(w,hand){
+ const off=NOW.state==="off", s=stepOfWeek(w);
+ const heading=w<=22?weekTitles[w-1]:w===23?"Feedback and resubmissions":"Course review and Demo Day";
+ const intro=off?esc(NOW.name)+" · No teaching this week":'Week '+w+' of 24 · '+(w<=22?esc(s.block.name):"Feedback");
+ const badge=off?"Next teaching week · Week "+w:"Week "+w;
+ const date=dayStamp(w,0)+" to "+dayStamp(w,4)+" 2027";
+ const assessment=hand?[`Report ${hand.s.n} · ${hand.s.name}`,`${hand.day===TODAY?"Today":fmtDay(hand.day)} at 16:30`,"#report"+hand.s.n]:w<23?["Feedback and resubmissions","Weeks 23 and 24","#week23"]:w===23?["Optional Azure exam","Week 23 · Back-up sitting in week 24","#azure"]:["Demo Day","15 or 16 July · Date to confirm","#week24"];
+ return `<section class="desk-panel live-pane" id="teaching">
+ ${deskHead(off?"After the break":"This week","#week"+w,"Week plan")}
+ <a class="live-lead" href="#week${w}"><small>${intro}</small><strong>${esc(heading)}</strong><span>${off?badge+" · ":""}${date}</span></a>
+ <a href="${assessment[2]}" class="live-due"><small>${hand?"Next hand-in":"Final weeks"}</small><b>${esc(assessment[0])}</b><span>${esc(assessment[1])}</span>${uiIcon("next")}</a>
+ </section>`;
+}
+function deskWeekTasks(w,hand){
+ const tasks=[];
+ const add=(a,b,url)=>{if(tasks.length<4&&!tasks.some(row=>row[2]===url))tasks.push([a,b,url]);};
+ const t=stepOfWeek(w);
+ if(w===1)add("Check logins and start the first build","Lilly · Monday afternoon","#sow-week1");
+ if(w<=4)add(w<=2?"Agree arrangements before placements start":"Check individual placement start dates","David and the placements team","#decisions/placement-start");
+ if(w===4)add("Check that the pitch panel can hear every learner","David · Review the time available","#week4");
+ if(w===10)add(hand?.s.n===3?"Finish Report 3 on Tuesday":"Review Report 3 submissions","Lilly and Reece · Tuesday hand-in before Easter","#report3");
+ if(w===11)add("Review placement notes from weeks 10 and 11","Friday · David provisionally leads","#team/friday-review");
+ if(holDay(w,1))add("Find a new slot for Duty "+introOf(w)[1][0],"Bank holiday Monday · Confirm cover with Jonathan","#week"+w);
+ if(w===19)add("Review the timing of Unit 15 support","Lilly · Report 5 was due in week 18","#sow-lilly/w19");
+ if(w===23||w===24){
+  add("Review feedback and resubmissions","Lilly and Reece · Check the assessment plan","#assessment");
+  add(w===23?"Check the optional Azure exam arrangements":"Check the back-up Azure exam sitting","Lilly and the exams office","#azure");
+  add("Confirm Demo Day arrangements","David · 15 or 16 July, subject to agreement","#week24");
+ }else{
+  if(t.checkpoint.week===w&&w!==10)add(hand?.s.n===t.n?"Check the evidence for Report "+t.n:"Review Report "+t.n+" submissions","Reece and Lilly · Friday hand-in","#report"+t.n);
+  const due=deskTasks().filter(o=>o.group>=4&&o.task[3]!=="done"&&dueWeeks(o.task[2]).includes(w));
+  for(const row of due.slice(0,2))add(row.task[0].split(":")[0],row.task[1].replace(/;/g,", ")+" · "+row.task[2].split(" (")[0],row.href);
+  if(!holDay(w,1))add(introOf(w)[2]==="tutorial"?"Check learner evidence":"Prepare "+(introOf(w)[2]==="next"?"the next stage of ":"")+"Duty "+introOf(w)[1].join(" and Duty "),"Jonathan · Monday morning","#week"+w);
+  for(const who of ["lilly","reece"]){
+   if(tasks.length>=3)break;
+   const session=SOW[who][w].find(x=>x[0]==="L");
+   add(session[1],capFirst(who)+" · "+slotOf(who,w,"L")[0],"#sow-"+who+"/w"+w);
+  }
+ }
+ return `<section class="desk-panel priority-pane" id="priorities">${deskHead(NOW.state==="off"?"Prepare for week "+w:"Teaching priorities","#mine","My plan")}${deskRows(tasks)}</section>`;
+}
+function deskWrapUp(){
+ return `<section class="desk-panel priority-pane" id="review">${deskHead("Course review","#evaluation","Evaluation")}
+ ${deskRows([["Review the evaluation findings","David and Lilly","#evaluation"],["Check the assessment record","Six reports and the assessment plan","#assessment"],["Review the duty evidence","All 15 occupational duties","#mapping"]])}</section>`;
+}
+function viewHome(){
+ const w=NOW.state==="after"?0:ttNow;
+ const hand=w?nextHandIn():null;
+ const after=NOW.state==="after";
+ const group=NOW.state==="before"?"16 of 20 places filled":"20 places";
+ const metadata=[["calendar","18 Jan to 16 Jul 2027","#weeks"],["clock","24 teaching weeks","#weeks"],["team",group,"#readiness/task-finish-interviews-and-offer-the-20-places"],["book","Pearson HNC Units 2&nbsp;and&nbsp;15","#course"]];
+ return `<div class="wrap staff-desk">
+  <section class="desk-hero">
+   <div class="desk-copy"><span class="desk-kicker">Level 4 · Staff overview</span><h1>AI Career Launchpad</h1>
+   <p>Each learner automates a real business process with AI. Six reports provide evidence for two HNC units and cover all 15 ST1512 duties at foundation level.</p>
+   ${deskLink("#course","Course overview")}</div>
+   ${deskArt}
+   <div class="desk-meta">${metadata.map(([icon,label,url])=>`<a href="${url}">${uiIcon(icon)}${label}</a>`).join("")}</div>
+  </section>
+  <div class="desk-grid">
+   ${w?deskTeaching(w,hand)+deskWeekTasks(w,hand):deskStatus()+(after?deskWrapUp():deskBefore())}
+   ${deskProgramme(w)}${deskNews()}
+  </div>
+  ${w?`<nav class="desk-extras" aria-label="Planning links">${sideLink("#progress","Planning progress","list")}${sideLink("#decisions","Decisions","chat")}${sideLink("#readiness","Set-up checklist","file")}</nav>`:""}
+ </div>`;
+}
+
+
+const VIEWS = { home:viewHome, timetable:viewTimetable, progress:viewProgress, changelog:viewChangelog, meeting:viewMeeting, weeks:viewWeeks, mine:viewMine, team:viewTeam, assessment:viewAssessment, mapping:viewMapping, materials:viewMaterials, evaluation:viewEvaluation, readiness:viewReadiness, decisions:viewDecisions };
 BLOCKS.forEach(b => VIEWS[b.id] = () => viewBlock(b));
 STEPS.forEach(st => VIEWS["report" + st.n] = () => viewReport(st));
 VIEWS.azure = viewAzure;
@@ -4016,16 +4311,16 @@ const typicalLink = "#timetable/typical";
 const calLink = w => w ? "#timetable/"+w : typicalLink;
 const sideLink = (to, label, icon='arrow') => `<a class="qui-link" href="${to}">${uiIcon(icon)}<span>${label}</span>${uiIcon('next')}</a>`;
 const topAreas = [
- ["timetable","Timetable"],["weeks","Week plans"],["mine","My plan"],["assessment","Reports"],["home","Planning"]
+ ["home","Home"],["timetable","Timetable"],["weeks","Week plans"],["mine","My plan"],["assessment","Reports"]
 ];
 const allAreas = [
  ["Course", [["course","Course overview"],["sow","Scheme of work"],["sow-week1","Week 1 in detail"],["mapping","Duty coverage"],["azure","Azure exam"]]],
- ["Team and planning",[["team","Staff roles and hours"],["readiness","Set-up checklist"],["decisions","Decisions"],["materials","Jonathan’s materials"],["evaluation","Evaluation"]]],
+ ["Team and planning",[["progress","Planning progress"],["team","Staff roles and hours"],["readiness","Set-up checklist"],["decisions","Decisions"],["materials","Jonathan’s materials"],["evaluation","Evaluation"]]],
  ["Reference",[["next","Ideas for later"],["meeting","Meeting archive"],["changelog","Version history"]]]
 ];
 function renderNav(cur){
   const nav=document.getElementById("nav"), tog=document.getElementById("moreBtn"), panel=document.getElementById("morePanel");
-  const current=cur==='sow-lilly'||cur==='sow-reece'||cur==='sow'||cur==='sow-week1'?'weeks':cur==='decisions'||cur==='readiness'?'home':parentOf(cur)||cur;
+  const current=cur==='sow-lilly'||cur==='sow-reece'||cur==='sow'||cur==='sow-week1'?'weeks':parentOf(cur)||cur;
   const item = ([id,label])=>`<a href="#${id}"${id===cur?' aria-current="page"':id===current?' class="in-section"':""}>${label}</a>`;
   nav.innerHTML=topAreas.map(item).join("");
   tog.innerHTML=`<span>More</span>${uiIcon("down")}${uiIcon("menu")}`;
@@ -4210,14 +4505,14 @@ document.addEventListener("focusin",e=>{
 function toolsFor(cur,hasDetails){
  const par=parentOf(cur);
  const related={
-  home:[['home','Progress'],['readiness','Checklist'],['decisions','Decisions']],
+  progress:[['progress','Progress'],['readiness','Checklist'],['decisions','Decisions']],
   weeks:[['weeks','All 24 weeks'],['sow','Scheme of work']],
   assessment:[['assessment','Reports'],['azure','Azure exam']],
   mine:[['mine','My plan'],['team','Team hours']],
   team:[['mine','My plan'],['team','Team hours']],
  };
- const items=related[cur]||related[({readiness:"home",decisions:"home",sow:"weeks",azure:"assessment"})[cur]];
- const nav=par?`<a href="#${par}">← ${esc(par==='weeks'?'Week plans':pageLabel(par))}</a>`:items?items.filter(([id])=>id!==cur || !["mine","assessment"].includes(cur)).map(([id,name])=>`<a href="#${id}"${cur===id?' aria-current="page"':''}>${name}${["mine","assessment"].includes(cur)?uiIcon("next"):""}</a>`).join(''):`<a href="#timetable">← Timetable</a>`;
+ const items=related[cur]||related[({readiness:"progress",decisions:"progress",sow:"weeks",azure:"assessment"})[cur]];
+ const nav=par?`<a href="#${par}">← ${esc(par==='weeks'?'Week plans':pageLabel(par))}</a>`:items?items.filter(([id])=>id!==cur || !["mine","assessment"].includes(cur)).map(([id,name])=>`<a href="#${id}"${cur===id?' aria-current="page"':''}>${name}${["mine","assessment"].includes(cur)?uiIcon("next"):""}</a>`).join(''):`<a href="#home">← Home</a>`;
  return `<div class="page-tools"><nav aria-label="Related pages" class="section-nav">${nav}</nav>
  <div>${hasDetails?`<button class="qui-btn" aria-label="Open all sections" id="openall" type="button">${uiIcon('expand')}<span>Open all</span></button>`:''}
  <button type="button" class="qui-btn" data-print aria-label="Print page">${uiIcon("print")}<span>Print</span></button></div></div>`;
@@ -4250,7 +4545,7 @@ let PENDING = null;
 const openTo = el => { if (!el) return; let p = el; while (p) { if (p.tagName === "DETAILS") p.open = true; p = p.parentElement; } el.scrollIntoView({block:el.getBoundingClientRect().height>window.innerHeight-180?"start":"center"}); el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash"); };
 function route(e){
   const [id, anchor] = (location.hash || "").replace("#","").split("/");
-  const cur = Object.hasOwn(VIEWS,id) ? id : "timetable";
+  const cur = Object.hasOwn(VIEWS,id) ? id : "home";
   const modal=document.getElementById("sessionDialog");
   if(modal.open)modal.close();
   toggleMore(false);
@@ -4259,7 +4554,7 @@ function route(e){
   const main=document.getElementById("main");
   delete main.dataset.filter;
   const page=cur==="timetable"?viewTimetable(calWeek(anchor)):VIEWS[cur]();
-  const tools=cur==="timetable"?"":toolsFor(cur, page.includes("<details"));
+  const tools=(cur==="timetable"||cur==="home")?"":toolsFor(cur, page.includes("<details"));
   main.innerHTML=tools+page;
   main.dataset.view=cur;
   const label = pageLabel(cur);
